@@ -3,7 +3,7 @@ Welcome to the JISA wiki! Very modern, wouldn't you say?
 
 ## What is JISA?
 JISA is a Java libary that I originally designed because I really really really did not want to use LabView. It is largely comprised of three parts:
-1. Instrument control via VIA
+1. Instrument control via VISA
 2. Dealing with experimental data
 3. Creating simple GUIs to control and observe experiments
 
