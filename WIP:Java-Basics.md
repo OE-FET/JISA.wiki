@@ -1,5 +1,5 @@
 # Java Basics
-This page is intended to give an overview of the basics of controlling instruments. This includes:
+This page is intended to give an overview of the basics of programming in Java. This includes:
 * Varaibles
 * Methods
 * Classes and objects
