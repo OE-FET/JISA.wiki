@@ -198,3 +198,5 @@ The same concept use here for SMU instruments also applies to every other device
 
 ### Petty, vengeful comment about Python
 Python can't do this. Yeah, take that.
+
+Although, in all seriousness, if you want to know why I wrote this in Java, it is for the four reasons listed above.
