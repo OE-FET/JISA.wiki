@@ -2,7 +2,7 @@
 This page is designed to give you an overview of how one establishes communications to a device using JISA as well as an overview of how the structure of the library works. Specifically:
 * Connecting to instruments
 * Basic control examples
-* Searching for devices using VISA
+* Searching for instruments using VISA
 * VISA and VISADevice classes
 * Abstract classes
 
@@ -73,4 +73,32 @@ for (SMU.DataPoint point : points) {                      | Loop through each da
         point.voltage                                     |
     );                                                    |
 }                                                         |
+```
+
+## Searching for instruments using VISA
+If you are unsure on the address of your device you can ask VISA to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
+```Java
+InstrumentAddress[] addresses = VISA.getInstruments();
+```
+
+You can then loop through this array and output the raw VISA address as a string using `.getVISAAddress()` like this:
+```Java
+for (InstrumentAddress address : addresses) {
+    System.out.println(address.getVISAAddress());
+}
+```
+
+This will output something like:
+```
+ASRL0::INSTR
+GPIB0::15::INSTR
+GPIB0::30::INSTR
+ASRL5::INSTR
+```
+
+You can then either work out from the raw VISA address which Address object and parameters you should use, or just copy and paste it into a `StrAddress` object:
+```Java
+K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
+// === OR ===
+K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
