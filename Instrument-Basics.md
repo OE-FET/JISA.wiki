@@ -101,3 +101,91 @@ K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
 // === OR ===
 K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
+
+## VISA and VISADevice classes
+The class `VISA` is completely static. Its purpose is to provide access to the native VISA library on the system, but wrapping it in a Java-friendly way. In general, you should never need to use/read/change this class, with the only exception being `VISA.getInstruments()`.
+
+It provides methods like:
+```Java
+// Open communications with an instrument
+long instrumentHandle = VISA.openInstrument("VISA::ADDRESS::INSTR");
+
+// Write to the instrument
+VISA.write(instrumentHandle, "Command to write to device");
+
+// Read from the instrument
+String response = VISA.read(instrumentHandle);
+
+// Close communications with the instrument
+VISA.closeInstrument(instrumentHandle);
+```
+Clearly this is quite cumbersome, therefore the `VISADevice` class is introduced to wrap this up nicely. Each `VISADevice` object represents an instrument and provides the basic read and write functions that are used to send all device commands and read device responses. All device classes (such as `K2450`, `K236`, `SR830` etc) derive from this class, extending upon it by implementing methods like `getVoltage()` which simply call the `write()` and `read()` methods inherited from `VISADevice` to carry out the requested action without you, the user, ever having to know the actual command to send to the instrument.
+
+For example, querying the instrument to measure voltage:
+```Java
+VISADevice instrument = new VISADevice(new GPIBAddress(0, 15));
+
+instrument.write("MEASURE:VOLT?");
+double voltage = instrument.readDouble();
+// === OR ===
+double voltage = instrument.queryDouble("MEASURE:VOLT?");
+```
+
+This is then neatly packaged into the `getVoltage()` method in the `K2450` class like so:
+```Java
+public class K2450 extends VISADevice {
+    ...
+    public double getVoltage() {
+        return queryDouble("MEASURE:VOLT?");
+    }
+    ...
+}
+```
+thus sparing the user from having to know that `MEASURE:VOLT?` is the command to query the voltage value for a Keithley 2450.
+
+## Abstract classes
+This simple model of direct inheritance is not actually quite how things are done. In our previous example, we wrote that the class `K2450` extends the `VISADevice` class directly. In fact, it does not. There is another class in-between: `SMU`. The reasons for this should become clear after explaining what `SMU` is.
+
+The class `SMU` is what is known as an "abstract" class. This means that it contains one or more methods that are themselves "abstract". If a method is abstract, it means that its name, return type and arguments are defined but it has no implementation (ie it has no code in it!). The result of this is that we cannot instantiate an SMU object since parts of it are missing!
+
+However, this has the effect that if we were to create a class that extends `SMU`, we will be forced to implement those abstract methods. For example, the first few abstract methods in `SMU` are:
+```Java
+public abstract class SMU extends VISADevice {
+    ...
+    public abstract double getVoltage() throws IOException, DeviceException;
+    public abstract double getCurrent() throws IOException, DeviceException;
+    public abstract void setVoltage(double voltage) throws IOException, DeviceException;
+    public abstract void setCurrent(double current) throws IOException, DeviceException;
+    ...
+}
+```
+(The `throws IOException, DeviceException` bits just define what kind of exceptions these methods are allowed to throw when implemented).
+
+The results is that now when we create the `K2450` class:
+```Java
+public class K2450 extends SMU { ... }
+```
+we will be required to implement the functions `getVoltage()`, `getCurrent()`, `setVoltage(...)`, `setCurrent(...)` or else we will get an error and our code will not compile or run.
+
+However, not all methods in `SMU` are abstract. Since it is implied and required that extending classes will implement all the abstract methods, non-abstract (referred to as "concrete") methods can be made that make calls to these not-yet existent methods to perform more complex functions, such as sweeps:
+
+```Java
+public DataPoint[] performSweep(Source source, double[] values, long delay) {
+    ...
+}
+```
+
+This all has four huge advantages:
+1. All `SMU` classes will have the same set of methods for users to use, meaning they only need to learn how to control one SMU to know how to control all SMUs
+
+2. Java can consider all the different `SMU` classes simply as `SMU` and can ignore the specifics of make/model etc, allowing for any SMU to be swapped out for a new one without having to change the rest of your code
+
+3. Future work to extend this library will be forced to comply with the standards set out by the `SMU` class, ensuring all future classes written by other authors are not half-arsed implementations that end up breaking people's code.
+
+4. Extending and properly implementing classes will get some standard functionality (like sweeps) for "free".
+
+The same concept use here for SMU instruments also applies to every other device type controlled by JISA. So far, these abstract classes are:
+* `SMU` : Source Measure Units
+* `LockIn` : Lock-in amplifiers
+* `DPLockIn` : Lock-in amplifiers with dual-phase features
+* `DCPower` : DC power supplies
