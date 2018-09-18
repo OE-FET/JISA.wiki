@@ -19,8 +19,8 @@ To manage these different protocols and to allow JISA to know which one you are 
 ```Java
 new GPIBAddress( boardNumber, addressNumber );
 new USBAddress( manufacturer, model, serial );
-new TCPIPAddress ( address );
-new SerialAddress ( comPortNumber );
+new TCPIPAddress( address );
+new SerialAddress( comPortNumber );
 ```
 
 For instance, if my instrument is connected via GPIB to the first GPIB card/adapter connected to the computer (ie board 0) and is set to be at address 15 then I would write:
