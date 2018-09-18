@@ -34,7 +34,7 @@ new TCPIPAddress("192.168.0.5");
 
 Once we have figured out which address object to use and what parameters to supply it with, we can move on to instantiating an object to represent the instrument itself. For example, let us say we want to connect to a Keithley 2450 SMU on GPIB board 0, address 15, we would use the K2450 class like so:
 ```Java
-K2450 smu = new K2450(new GPIBAddress(0,15));
+K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
 
 Provided nothing goes wrong here, your connection is now established and the object `smu` is ready to be used to control your SMU.
