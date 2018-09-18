@@ -44,7 +44,6 @@ The following is an example of something you might do using your newly instantia
 ```Java
 K2450 smu = new K2450(new GPIBAddress(0,15));             | Connect to instrument
                                                           |
-// Set the SMU to source 5 V and switch on the output     | 
 smu.setVoltage(5.0);                                      | Set to source 5 volts
 smu.turnOn();                                             | Turn on the output
                                                           |
