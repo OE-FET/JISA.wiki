@@ -199,4 +199,10 @@ The same concept use here for SMU instruments also applies to every other device
 ### Petty, vengeful comment about Python
 Python can't do this. Yeah, take that.
 
-Although, in all seriousness, if you want to know why I wrote this in Java, it is largely due to the power of abstract classes (as well as various ideological differences between Python and Java regarding code sanity and backwards compatibility)
+Although, in all seriousness, if you want to know why I wrote this in Java, it is largely due to the power of abstract classes, as well as various ideological differences between Python and Java regarding code sanity and backwards compatibility.
+
+Python has a "live and let live" attitude to coding. The idea being that if you make something that doesn't work with the rest of your framework, it's not going to force you to fix it. If it blows up, you're supposedly old enought to deal with it. This typically works very well for projects worked on by one person. This is because all people involved would need to be intimately familiar with what you've decided should be implemented in each class since it provides no standard way for you to define this. If someone who is unfamiliar with your code comes along, tries to extend your code and ends up missing one of these methods their class is supposed to implement (since Python provides no way of defining this nicely), then their code will likely work just fine up until a few months down the line when that function is called and everything blows up. Oops.
+
+Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. In fact, this is inherent in the philosophy of object orientation. Java developers also bend over backwards to maintain backwards compatibility with new version of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release.
+
+So to conclude, Bleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeerg.
