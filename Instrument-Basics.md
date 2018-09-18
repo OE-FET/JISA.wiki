@@ -172,7 +172,7 @@ public DataPoint[] performSweep(Source source, double[] values, long delay) {
     ...
 }
 
-public DataPoint[] performLogarithmicSweep(Source source, double min, double max, int numSteps, long delay) {
+public DataPoint[] performLinearSweep(Source source, double min, double max, int numSteps, long delay) {
     ...
 }
 
