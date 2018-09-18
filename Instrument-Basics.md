@@ -42,7 +42,7 @@ Provided nothing goes wrong here, your connection is now established and the obj
 ## Basic control examples
 The following is an example of something you might do using your newly instantiated K2450 object:
 ```Java
-K2450 smu = new K2450(new GPIBAddress(0,15));             | Connect to instrument
+K2450 smu = new K2450(new GPIBAddress(0, 15));            | Connect to instrument
                                                           |
 smu.setVoltage(5.0);                                      | Set to source 5 volts
 smu.turnOn();                                             | Turn on the output
