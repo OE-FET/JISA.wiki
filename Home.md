@@ -30,7 +30,7 @@ In the example above, we have told both the K2450 and K236 to source 5 V and mea
 
 The same applies for all other types of device implemented so far, including lock-in amplifiers and DC power supplies.
 
-## Handing Results
+## Handling Results
 JISA provides a class called ``ResultList`` designed to encapsulate experimental data generated using the instrument control structures. This provides a quick way to record data and then export it as a CSV file, MATLAB script or even an ASCII table.
 
 ```Java
