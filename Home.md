@@ -14,7 +14,7 @@ As an example, despite Keithley 236 and 2450 SMUs being wildly different from ea
 
 ```Java
 SMU smu1 = new K2450(new GPIBAddress(0, 15));
-SMU smu2 = new K236(new GPIBAddress(0,16));
+SMU smu2 = new K236(new GPIBAddress(0, 16));
 
 smu1.setVoltage(5.0);
 smu2.setVoltage(5.0);
