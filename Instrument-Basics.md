@@ -152,15 +152,13 @@ However, this has the effect that if we were to create a class that extends `SMU
 ```Java
 public abstract class SMU extends VISADevice {
     ...
-    public abstract double getVoltage() throws IOException, DeviceException;
-    public abstract double getCurrent() throws IOException, DeviceException;
-    public abstract void setVoltage(double voltage) throws IOException, DeviceException;
-    public abstract void setCurrent(double current) throws IOException, DeviceException;
+    public abstract double getVoltage();
+    public abstract double getCurrent();
+    public abstract void setVoltage(double voltage);
+    public abstract void setCurrent(double current);
     ...
 }
 ```
-(The `throws IOException, DeviceException` bits just define what kind of exceptions these methods are allowed to throw when implemented).
-
 The results is that now when we create the `K2450` class:
 ```Java
 public class K2450 extends SMU { ... }
@@ -171,6 +169,14 @@ However, not all methods in `SMU` are abstract. Since it is implied and required
 
 ```Java
 public DataPoint[] performSweep(Source source, double[] values, long delay) {
+    ...
+}
+
+public DataPoint[] performLogarithmicSweep(Source source, double min, double max, int numSteps, long delay) {
+    ...
+}
+
+public DataPoint[] performLogarithmicSweep(Source source, double min, double max, int numSteps, long delay) {
     ...
 }
 ```
@@ -189,3 +195,6 @@ The same concept use here for SMU instruments also applies to every other device
 * `LockIn` : Lock-in amplifiers
 * `DPLockIn` : Lock-in amplifiers with dual-phase features
 * `DCPower` : DC power supplies
+
+### Petty, vengeful comment about Python
+Python can't do this. Yeah, take that.
