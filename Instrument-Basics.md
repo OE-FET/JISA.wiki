@@ -42,36 +42,36 @@ Provided nothing goes wrong here, your connection is now established and the obj
 ## Basic control examples
 The following is an example of something you might do using your newly instantiated K2450 object:
 ```Java
-K2450 smu = new K2450(new GPIBAddress(0, 15));            | Connect to instrument
-                                                          |
-smu.setVoltage(5.0);                                      | Set to source 5 volts
-smu.turnOn();                                             | Turn on the output
-                                                          |
-double voltage = smu.getVoltage();                        | Ask SMU for a voltage measurement
-double current = smu.getCurrent();                        | Ask SMU for a current measurement
-                                                          |
-System.out.printf(                                        | Output the voltage and current to
-    "A current of %e A flows under a bias of %e V\n",     | the terminal. %e specifies to output
-    current,                                              | a number in scientific notation
-    voltage                                               |
-);                                                        |
-                                                          |
-SMU.DataPoint[] points = smu.performLinearSweep(          | Instruct the SMU to perform a linear sweep
-    SMU.Source.VOLTAGE,                                   | of voltage from 0 V to 20 V in 10 steps
-    0,                                                    | with a 500 ms delay before each measurement.
-    20,                                                   |
-    10,                                                   | Returns data as an array of SMU.DataPoint objects
-    500                                                   | each containing a current and voltage value
-);                                                        |
-                                                          |
-for (SMU.DataPoint point : points) {                      | Loop through each data point in the returned array
-                                                          |
-    System.out.printf(                                    | Output the data point to the terminal
-        "A current of %e flows under a bias of %e V\n",   |
-        point.current,                                    |
-        point.voltage                                     |
-    );                                                    |
-}                                                         |
+K2450 smu = new K2450(new GPIBAddress(0, 15));           // Connect to instrument
+                                                         //
+smu.setVoltage(5.0);                                     // Set to source 5 volts
+smu.turnOn();                                            // Turn on the output
+                                                         //
+double voltage = smu.getVoltage();                       // Ask SMU for a voltage measurement
+double current = smu.getCurrent();                       // Ask SMU for a current measurement
+                                                         //
+System.out.printf(                                       // Output the voltage and current to
+    "A current of %e A flows under a bias of %e V\n",    // the terminal. %e specifies to output
+    current,                                             // a number in scientific notation
+    voltage                                              //
+);                                                       //
+                                                         //
+SMU.DataPoint[] points = smu.performLinearSweep(         // Instruct the SMU to perform a linear sweep
+    SMU.Source.VOLTAGE,                                  // of voltage from 0 V to 20 V in 10 steps
+    0,                                                   // with a 500 ms delay before each measurement.
+    20,                                                  //
+    10,                                                  // Returns data as an array of SMU.DataPoint objects
+    500                                                  // each containing a current and voltage value
+);                                                       //
+                                                         //
+for (SMU.DataPoint point : points) {                     // Loop through each data point in the returned array
+                                                         //
+    System.out.printf(                                   // Output the data point to the terminal
+        "A current of %e flows under a bias of %e V\n",  //
+        point.current,                                   //
+        point.voltage                                    //
+    );                                                   //
+}                                                        //
 ```
 
 ## Searching for instruments using VISA
