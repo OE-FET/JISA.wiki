@@ -95,7 +95,7 @@ This results in
 
 <table>
     <thead>
-    <tr>
+    <tr style="background-color: none;">
         <th>Code</th>
         <th>Result</th>
     </tr>
@@ -103,9 +103,7 @@ This results in
     <tbody>
     <tr>
         <td>
-            <pre lang="java">
-bar.setProgress(1,10);
-            </pre>
+            <pre lang="java">bar.setProgress(1,10);</pre>
         </td>
         <td>
             <img src="https://i.imgur.com/ER0fx2t.png"/>
@@ -113,10 +111,8 @@ bar.setProgress(1,10);
     </tr>
     <tr>
         <td>
-            <pre lang="java">
-bar.setProgress(5,10);
-bar.setStatus("Half way there!");
-            </pre>
+            <pre lang="java">bar.setProgress(5,10);
+bar.setStatus("Half way there!");</pre>
         </td>
         <td>
             <img src="https://i.imgur.com/842BmGu.png"/>
@@ -124,10 +120,8 @@ bar.setStatus("Half way there!");
     </tr>
     <tr>
         <td>
-            <pre lang="java">
-bar.setProgress(10,10);
-bar.setStatus("All done!");
-            </pre>
+            <pre lang="java">bar.setProgress(10,10);
+bar.setStatus("All done!");</pre>
         </td>
         <td>
             <img src="https://i.imgur.com/ZkIq7Gu.png"/>
