@@ -9,7 +9,7 @@ LockIn lock = new SR830(new GPIBAddress(0,30));
 lock.setRefMode(LockIn.RefMode.INTERNAL);
 lock.setOscAmplitude(50e-3);
                                                  
-ResultList list = new ResultList("Frequency","Set Amplitude","Measured Amplitude","Error");
+ResultList list = new ResultList("Frequency","Amplitude","Measured Amplitude","Error");
 list.setUnits("Hz","V","V","%");
 
 Plot plot = new Plot("Results", list, 0, 3); 
@@ -45,7 +45,7 @@ lock.setOscAmplitude(50e-3);                    // Set oscillator amplitude to 5
                                                 //
 ResultList list= new ResultList(                // Create result list to store results
   "Frequency",                                  // Column 0 is for frequency
-  "Set Amplitude",                              // Column 1 is for oscillator amplitude
+  "Amplitude",                                  // Column 1 is for oscillator amplitude
   "Measured Amplitude",                         // Column 2 is for locked-on amplitude
   "Error"                                       // Column 3 is for percentage error
 );                                              //
@@ -91,7 +91,7 @@ When run the output is added in real-time to the plot window which ends up looki
 
 The CSV file looks like
 ```CSV
-Frequency [Hz],Set Amplitude [V],Measured Amplitude [V],Error [%]
+Frequency [Hz],Amplitude [V],Measured Amplitude [V],Error [%]
 0.100000,0.050000,0.048419,3.162278
 0.300000,0.050000,0.049087,1.825742
 0.500000,0.050000,0.049293,1.414214
