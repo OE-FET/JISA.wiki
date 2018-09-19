@@ -11,7 +11,8 @@ lock.setRefMode(LockIn.RefMode.INTERNAL)
 ResultList results = new ResultList("Frequency","Set Amplitude","Measured Amplitude","Error");
 results.setUnits("Hz","V","V","%");
 
-plot = PlotWindow.create("Results",results, 0, 3);    
+plot = PlotWindow.create("Results",results, 0, 3); 
+plot.show();   
                                                  
 for (double f = 0.1; f <= 10; f += 0.1) {        
                                                  
