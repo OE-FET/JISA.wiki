@@ -93,26 +93,45 @@ This results in
 
 ![](https://i.imgur.com/xm4koZD.png)
 
-Then calling
-
-```Java
+<table>
+    <thead>
+    <tr>
+        <th>Code</th>
+        <th>Result</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>
+            <pre lang="java">
 bar.setProgress(1,10);
-```
-
-Gives
-
-![](https://i.imgur.com/ER0fx2t.png)
-
-```Java
+            </pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/ER0fx2t.png"/>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <pre lang="java">
 bar.setProgress(5,10);
 bar.setStatus("Half way there!");
-```
-
-![](https://i.imgur.com/842BmGu.png)
-
-```Java
+            </pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/842BmGu.png"/>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <pre lang="java">
 bar.setProgress(10,10);
 bar.setStatus("All done!");
-```
-
-![](https://i.imgur.com/ZkIq7Gu.png)
+            </pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/ZkIq7Gu.png"/>
+        </td>
+    </tr>
+    </tbody>
+</table>
