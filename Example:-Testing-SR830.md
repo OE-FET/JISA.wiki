@@ -8,10 +8,10 @@ The lock-in was set up so that the output of its internal oscillator was connect
 LockIn lock = new SR830(new GPIBAddress(0,30));  
 lock.setRefMode(LockIn.RefMode.INTERNAL)         
                                                  
-ResultList results = new ResultList("Frequency","Set Amplitude","Measured Amplitude","Error");
-results.setUnits("Hz","V","V","%");
+ResultList list = new ResultList("Frequency","Set Amplitude","Measured Amplitude","Error");
+list.setUnits("Hz","V","V","%");
 
-plot = PlotWindow.create("Results",results, 0, 3); 
+plot = PlotWindow.create("Results", list, 0, 3); 
 plot.show();   
                                                  
 for (double f = 0.1; f <= 10; f += 0.1) {        
@@ -24,7 +24,7 @@ for (double f = 0.1; f <= 10; f += 0.1) {
   double ref = lock.getRefAmplitude();          
   double mes = lock.getLockedAmplitude();       
                                                 
-  results.addData(                              
+  list.addData(                              
     lock.getFrequency(),                         
     ref,                                         
     mes,                                         
@@ -33,7 +33,7 @@ for (double f = 0.1; f <= 10; f += 0.1) {
                                                  
 }                                                
                                                  
-results.output("SR830Errors.csv");
+list.output("SR830Errors.csv");
 ```
 
 ## The code with commentary
@@ -41,14 +41,14 @@ results.output("SR830Errors.csv");
 LockIn lock = new SR830(new GPIBAddress(0,30)); // The lock-in was connected via GPIB
 lock.setRefMode(LockIn.RefMode.INTERNAL)        // Use internal reference mode
                                                 //
-ResultList results = new ResultList(            // Create result list to store results
+ResultList list= new ResultList(                // Create result list to store results
   "Frequency",                                  // Column 0 is for frequency
   "Set Amplitude",                              // Column 1 is for oscillator amplitude
   "Measured Amplitude",                         // Column 2 is for locked-on amplitude
   "Error"                                       // Column 3 is for percentage error
 );                                              //
                                                 //
-results.setUnits(                               // Set the units of each column
+list.setUnits(                                  // Set the units of each column
   "Hz",                                         //
   "V",                                          //
   "V",                                          //
@@ -57,7 +57,7 @@ results.setUnits(                               // Set the units of each column
                                                 //
 PlotWindow plot = PlotWindow.create(            // Create a plot window to show results
   "Results",                                    //
-  results, 0, 3                                 // We want to plot column 3 against 0
+  lsit, 0, 3                                    // We want to plot column 3 against 0
 );                                              //
                                                 //
 plot.show();                                    // Show the plot window
@@ -72,7 +72,7 @@ for (double f = 0.1; f <= 10; f += 0.1) {       // Loop f from 0.1 to 10 in step
   double ref = lock.getRefAmplitude();          // Get the amplitude of reference signal
   double mes = lock.getLockedAmplitude();       // Get the amplitude of locked-on signal
                                                 //
-  results.addData(                              // Add the data to the result list
+  list.addData(                                 // Add the data to the result list
     lock.getFrequency(),                        // 
     ref,                                        //
     mes,                                        //
@@ -81,5 +81,5 @@ for (double f = 0.1; f <= 10; f += 0.1) {       // Loop f from 0.1 to 10 in step
                                                 //
 }                                               //
                                                 //
-results.output("SR830Errors.csv");              // Outputs the results as a CSV file
+list.output("SR830Errors.csv");                 // Outputs the results as a CSV file
 ```
