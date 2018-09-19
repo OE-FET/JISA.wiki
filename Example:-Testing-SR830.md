@@ -12,7 +12,7 @@ lock.setOscAmplitude(50e-3);
 ResultList list = new ResultList("Frequency","Set Amplitude","Measured Amplitude","Error");
 list.setUnits("Hz","V","V","%");
 
-PlotWindow plot = PlotWindow.create("Results", list, 0, 3); 
+Plot plot = new Plot("Results", list, 0, 3); 
 plot.show();   
                                                  
 for (double f = 0.2; f <= 10; f += 0.2) {        
@@ -57,10 +57,9 @@ list.setUnits(                                  // Set the units of each column
   "%"                                           //
 );                                              //
                                                 //
-PlotWindow plot = PlotWindow.create(            // Create a plot window to show results
-  "Results",                                    //
-  list, 0, 3                                    // We want to plot column 3 against 0
-);                                              //
+Plot plot = new Plot("Results", list, 0, 3);    // Create the plot window, we want it
+                                                // to plot column 3 on the y-axis vs
+                                                // column 0 on the x-axis
                                                 //
 plot.show();                                    // Show the plot window
                                                 //
