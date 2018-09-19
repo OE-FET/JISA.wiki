@@ -109,3 +109,10 @@ bar.setStatus("Half way there!");
 ```
 
 ![](https://i.imgur.com/842BmGu.png)
+
+```Java
+bar.setProgress(10,10);
+bar.setStatus("All done!");
+```
+
+![](https://i.imgur.com/ZkIq7Gu.png)
