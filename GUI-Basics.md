@@ -63,3 +63,49 @@ plot.watchList(list, 1, 0, "Frequency", Color.BLUE);
 This will tell the `Plot` to plot Current vs Voltage in red labelled as "Current" in the legend, and Frequency vs Voltage in blue labelled as "Frequency" in the legend.
 
 ![](https://i.imgur.com/pM3wBsd.png)
+
+## Progress
+In many cases, it is useful to display the current progress of an operation by use of a progress bar. This is easily implemented using JISA by use of the `Progress` class. Simple create a `Progress` object and `show()` it like so:
+```Java
+Progress bar = new Progress("Title Goes Here");
+bar.show();
+```
+then at any point you can update its value like so:
+```Java
+bar.setProgress( value, maxValue );
+```
+You can also change the title at any time by use of:
+```Java
+bar.setTitle("New Title");
+```
+and add an extra message to show underneath the bar (ie to tell the user what is currently happening) by use of:
+```Java
+bar.setStatus("Measuing voltage...");
+```
+To see this, consider the following code:
+```Java
+Progress bar = new Progress("Current Progress");
+bar.setStatus("This is a demo");
+bar.setProgress(0,10);
+bar.show();
+```
+This results in
+
+![](https://i.imgur.com/xm4koZD.png)
+
+Then calling
+
+```Java
+bar.setProgress(1,10);
+```
+
+Gives
+
+![](https://i.imgur.com/ER0fx2t.png)
+
+```Java
+bar.setProgress(5,10);
+bar.setStatus("Half way there!");
+```
+
+![](https://i.imgur.com/842BmGu.png)
