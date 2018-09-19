@@ -38,7 +38,7 @@ results.output("SR830Errors.csv");
 ## The code with commentary
 ```Java
 LockIn lock = new SR830(new GPIBAddress(0,30)); // The lock-in was connected via GPIB
-lock.setRefMode(LockIn.RefMode.INTERNAL)        // Tells the lock-in to use internal referencing
+lock.setRefMode(LockIn.RefMode.INTERNAL)        // Use internal reference mode
                                                 //
 ResultList results = new ResultList(            // Create result list to store results
   "Frequency",                                  // Column 0 is for frequency
@@ -64,9 +64,9 @@ plot.show();                                    // Show the plot window
 for (double f = 0.1; f <= 10; f += 0.1) {       // Loop f from 0.1 to 10 in steps of 0.1
                                                 //
   lock.setTimeConstant(3.0/f)                   // Make sure TC is ~ 3x period
-  lock.setOscFrequency(f);                      // Sets the frequency of the internal oscillator
+  lock.setOscFrequency(f);                      // Sets frequency of the internal oscillator
                                                 //
-  lock.waitForStableLock();                     // Makes program wait until the lock is stable
+  lock.waitForStableLock();                     // Makes program wait until lock is stable
                                                 //
   double ref = lock.getRefAmplitude();          // Get the amplitude of the reference signal
   double mes = lock.getLockedAmplitude();       // Get the amplitude of the locked-on signal
