@@ -64,12 +64,12 @@ plot.show();                                    // Show the plot window
 for (double f = 0.1; f <= 10; f += 0.1) {       // Loop f from 0.1 to 10 in steps of 0.1
                                                 //
   lock.setTimeConstant(3.0/f)                   // Make sure TC is ~ 3x period
-  lock.setOscFrequency(f);                      // Sets frequency of the internal oscillator
+  lock.setOscFrequency(f);                      // Sets frequency of internal oscillator
                                                 //
   lock.waitForStableLock();                     // Makes program wait until lock is stable
                                                 //
-  double ref = lock.getRefAmplitude();          // Get the amplitude of the reference signal
-  double mes = lock.getLockedAmplitude();       // Get the amplitude of the locked-on signal
+  double ref = lock.getRefAmplitude();          // Get the amplitude of reference signal
+  double mes = lock.getLockedAmplitude();       // Get the amplitude of locked-on signal
                                                 //
   results.addData(                              // Add the data to the result list
     lock.getFrequency(),                        // 
