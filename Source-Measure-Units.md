@@ -1,6 +1,8 @@
 # Source Measure Units
 This page is created from the JavaDoc of the `SMU` abstract class, detailing all the standard `SMU` methods, what they do (or should do if you are implementing an `SMU`-derived class).
 
+In plain English, this page details all the methods that you can use on any Source Measure Unit object, regardless of make and model.
+
 ## Abstract Methods
 These methods must be implemented in all classes extending `SMU`.
 ***
