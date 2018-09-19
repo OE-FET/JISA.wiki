@@ -57,7 +57,7 @@ list.setUnits(                                  // Set the units of each column
                                                 //
 PlotWindow plot = PlotWindow.create(            // Create a plot window to show results
   "Results",                                    //
-  lsit, 0, 3                                    // We want to plot column 3 against 0
+  list, 0, 3                                    // We want to plot column 3 against 0
 );                                              //
                                                 //
 plot.show();                                    // Show the plot window
