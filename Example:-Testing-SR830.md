@@ -16,7 +16,7 @@ plot.show();
                                                  
 for (double f = 0.1; f <= 10; f += 0.1) {        
                                                  
-  lock.setTimeConstant(3.0/f)                    
+  lock.setTimeConstant(3.0/f);
   lock.setOscFrequency(f);                      
                                                  
   lock.waitForStableLock();                     
@@ -64,7 +64,7 @@ plot.show();                                    // Show the plot window
                                                 //
 for (double f = 0.1; f <= 10; f += 0.1) {       // Loop f from 0.1 to 10 in steps of 0.1
                                                 //
-  lock.setTimeConstant(3.0/f)                   // Make sure TC is ~ 3x period
+  lock.setTimeConstant(3.0/f);                  // Make sure TC is ~ 3x period
   lock.setOscFrequency(f);                      // Sets frequency of internal oscillator
                                                 //
   lock.waitForStableLock();                     // Makes program wait until lock is stable
