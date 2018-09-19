@@ -53,7 +53,7 @@ This results in a plot like this:
 
 Alternatively, if you want to plot multiple things, you can create the `Plot` like so:
 ```Java
-Plot plot = new Plot("Title", "X-Axis Label", "Y-Axis Label");
+Plot plot = new Plot("My Plot Title", "X-Axis Label", "Y-Axis Label");
 ```
 Then add each data series manually:
 ```Java
