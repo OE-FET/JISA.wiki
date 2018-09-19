@@ -30,7 +30,7 @@ SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 
 SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
 ```
 
-In the example above, we have told both the K2450 and K236 to source 5 V and measure the resulting current. This is done using identical method calls on both despite the fact that the K236 and K2450 will implement these actions using fundamentally different approaches.
+In the example above, we have told both the K2450 and K236 to source 5 V and measure the resulting current before performing linear sweeps in voltage from 0 V to 10 V in 5 steps. This is done using identical method calls on both despite the fact that the K236 and K2450 will implement these actions using fundamentally different approaches.
 
 The same applies for all other types of device implemented so far, including lock-in amplifiers and DC power supplies.
 
