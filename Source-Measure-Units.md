@@ -167,7 +167,7 @@ Returns the value of whichever parameter is set as measure currently
    * `IOException` — Upon communications error
 ***
 ## Concrete Methods
-These are methods that have an implementation provided in `SMU`, this you do not need to provide your own implementation when extending `SMU`. However, you may wish to if the SMU you are writing for has a specific means of performing these tasks that would be more efficient than the manual approach taken by these methods.
+These are methods that have an implementation provided in `SMU`, thus you do not need to provide your own implementation when extending `SMU`. However, you may wish to if the SMU you are writing for has a specific means of performing these tasks that would be more efficient than the manual approach taken by these methods.
 ***
 ### Perform Linear Sweep
 ```Java
