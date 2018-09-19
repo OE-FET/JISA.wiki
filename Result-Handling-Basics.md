@@ -8,7 +8,7 @@ As an example, let's say that we will be recording values of Frequency, Voltage 
 ```Java
 ResultList results = new ResultList("Frequency", "Voltage", "Current");
 ```
-We now have our newly created (and empty) list `resluts`. If we want, we can tell it what the units of each column are like so:
+We now have our newly created (and empty) list `results`. If we want, we can tell it what the units of each column are like so:
 ```Java
 results.setUnits("Hz", "V", "A");
 ```
