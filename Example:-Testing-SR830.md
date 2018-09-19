@@ -6,12 +6,12 @@ The lock-in was set up so that the output of its internal oscillator was connect
 ## The code, just the code
 ```Java
 LockIn lock = new SR830(new GPIBAddress(0,30));  
-lock.setRefMode(LockIn.RefMode.INTERNAL)         
+lock.setRefMode(LockIn.RefMode.INTERNAL);
                                                  
 ResultList list = new ResultList("Frequency","Set Amplitude","Measured Amplitude","Error");
 list.setUnits("Hz","V","V","%");
 
-plot = PlotWindow.create("Results", list, 0, 3); 
+PlotWindow plot = PlotWindow.create("Results", list, 0, 3); 
 plot.show();   
                                                  
 for (double f = 0.1; f <= 10; f += 0.1) {        
@@ -39,7 +39,7 @@ list.output("SR830Errors.csv");
 ## The code with commentary
 ```Java
 LockIn lock = new SR830(new GPIBAddress(0,30)); // The lock-in was connected via GPIB
-lock.setRefMode(LockIn.RefMode.INTERNAL)        // Use internal reference mode
+lock.setRefMode(LockIn.RefMode.INTERNAL);       // Use internal reference mode
                                                 //
 ResultList list= new ResultList(                // Create result list to store results
   "Frequency",                                  // Column 0 is for frequency
