@@ -1,4 +1,10 @@
 # Source Measure Units
+```Java
+public abstract class SMU extends VISADevice
+```
+Abstract class to define the standard functionality of source measure units.
+***
+Abstract class
 This page is created from the JavaDoc of the `SMU` abstract class, detailing all the standard `SMU` methods, what they do (or should do if you are implementing an `SMU`-derived class).
 
 In plain English, this page details all the methods that you can use on any Source Measure Unit object, regardless of make and model.
@@ -287,15 +293,22 @@ These are structures provided by the `SMU` class used in the standard operation 
 ```Java
 public enum Source
 ```
+An enumeration of the different sourcing modes for an SMU.
 
-Enumeration of source modes
+* `VOLTAGE` - The SMU will source voltage
+* `CURRENT` - The SMU will source current
+
 ***
 ### DataPoint
 ```Java
 public class DataPoint
 ```
-
 Class to contain voltage-current data points
+
+* **Parameters:**
+   * `voltage` — A double containing the voltage value in the data-point
+   * `current` — A double containing the current value in the data-point
+
 ***
 ### ProgressMonitor
 ```Java
