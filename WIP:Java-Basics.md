@@ -79,7 +79,9 @@ public class MyClass {
 
 }
 ```
-which will mean when we create an object of `MyClass` now it will look like this:
+(we put `this.` before the `var1` and `var2` here to let Java know we're talking about the `var1` and `var2` defined in that object rather than the `var1` and `var2` that we defined as arguments in the constructor)
+
+This means that when we create an object of `MyClass` now it will look like this:
 ```Java
 MyClass myObject = new MyClass(5.4, 23.5);
 ```
@@ -133,3 +135,62 @@ public class Main {
 }
 ```
 Thus when this Java application is run it will output the line "Hello World!" to the terminal.
+## Example Program
+This is an example program that has two files in total, shown below:
+### `Main.java`
+```Java
+public class Main {
+
+  public static double  myNumber = 10;
+  public static Scanner input    = new Scanner(System.in);
+
+  public static void main() {
+
+    System.out.println("Welcome to my program!");
+    System.out.printf("My number for today is %d!\n", myNumber);
+    System.out.print("Enter your name: ");
+
+    String      name     = input.nextLine();
+    NameHandler handler  = new NameHandler(name);
+
+    System.out.println(handler.getGreeting());
+    System.out.println(handler.getMessage());
+    System.out.println(handler.getBye());
+
+  }
+
+}
+```
+### `NameHandler.java`
+```Java
+public class NameHandler {
+
+  private String name;
+
+  public NameHandler(String name) {
+    this.name = name;
+  }
+
+  public String getGreeting() {
+    return String.format("Hello %s!", name);
+  }
+
+  public String getMessage() {
+    return String.format("It is very nice to meet you indeed, %s.", name);
+  }
+
+  public String getBye() {
+    return String.format("It's time to go now though, goodbye %s!", name);
+  }
+
+}
+```
+Running the program will look like this:
+```
+Welcome to my program!
+My number for today is: 10!
+Enter your name: xxKoolDood11xx
+Hello xxKoolDood11xx!
+It is very nice to meet you indeed, xxKoolDood11xx.
+It's time to go now though, goodbye xxKoolDood11xx!
+```
