@@ -197,6 +197,16 @@ The same concept used here for SMU instruments also applies to every other devic
 * `DPLockIn` : Lock-in amplifiers with dual-phase features
 * `DCPower` : DC power supplies
 
+This interchangability extends even the the idea of SMUs with multiple channels. Such instruments extend the `MCSMU` class which in-turn extends `SMU`, offering all the same functions but requiring you to specify which channel you are referring to.
+
+To allow for the straight-forward exchange of multiple SMUs with a Multi-Channel SMU you can extract each channel from an `MCSMU` object as its own virtual `SMU` object like so:
+```Java
+MCSMU multiChannel = new new K2600(new GPIBAddress(0, 14));
+SMU   channel0     = multiChannel.getChannel(0);
+SMU   channel1     = multiChannel.getChannel(1);
+```
+thus allowing you to control each channel as if it was a separate SMU.
+
 ### Petty, vengeful comment about Python
 Python can't do this. Yeah, take that.
 
