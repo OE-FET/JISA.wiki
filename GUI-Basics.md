@@ -7,6 +7,29 @@ In general, you can build up a GUI using JISA by using pre-defined GUI elements 
 Note that data shown in these examples is all completely ficticious, mostly radomly generated since I didn't have any instruments connected to perform actual measurements.
 </aside>
 
+## Set-Up
+If you want to use GUI elements in your application you will need to first make a small change to you `Main` class. Specifically you will need to make it extend `GUI`, so that it now looks like:
+```Java
+public class Main extends GUI {
+
+  public static void run() throws Exception {
+
+  }
+
+  public static void main() {
+
+    try {
+      run();
+    } catch (Exception e) {
+      Util.exceptionHandler(e);
+    }
+
+  }
+
+}
+```
+The reason for this that GUIs operate on a different set of principles to command-line driven programs. They have to keep running waiting for the user to do something (like click a button) and not just quit when it has reached the end of whatever code it is currently running. By extending `GUI` we ensure this happens.
+
 ## Table
 The simplest of these GUI elements is `Table`. This is a window that will display the contents of a `ResultList` object in real-time as a table. Let's say we have a `ResultList` object called `list`,
 ```Java
@@ -169,7 +192,7 @@ grid.addToolbarButton("Button Text", () -> {
 
 Alternatively, if you have a function defined somewhere and you want it to run that when clicked you can simply write its name (including class name) like so:
 ```Java
-public class Main {
+public class Main extends GUI {
 
   public static void run() {
     ...
@@ -192,7 +215,7 @@ As an example, let's look at how we'd go about making a GUI much like the one ab
 
 ```Java
 
-public class Main extends JISAApplication {
+public class Main extends GUI {
 
   // Declare variable up here so that it's accessible in all methods
   static ResultList list;
