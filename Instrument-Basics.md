@@ -205,7 +205,23 @@ MCSMU multiChannel = new new K2600(new GPIBAddress(0, 14));
 SMU   channel0     = multiChannel.getChannel(0);
 SMU   channel1     = multiChannel.getChannel(1);
 ```
-thus allowing you to control each channel as if it was a separate SMU.
+thus allowing you to control each channel as if it was a separate SMU. The obvious advantage of this is that if we had two SMUs and at some point they get replaced with a two-channel SMU, the code will only require minimal change:
+```Java
+SMU smu1 = new K2450(new GPIBAddress(0,15));
+SMU smu2 = new K236(new GPIBAddress(0,16));
+
+SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
+SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
+```
+would only need to change to:
+```Java
+MCSMU smu  = new K2600(new GPIBAddress(0,14));
+SMU   smu1 = smu.getChannel(0);
+SMU   smu2 = smu.getChannel(1);
+
+SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
+SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
+```
 
 ### Petty, vengeful comment about Python
 Python can't do this. Yeah, take that.
