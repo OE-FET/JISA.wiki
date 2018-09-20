@@ -238,6 +238,16 @@ public class Main {
 
   }
 
+  public static void main() {
+
+    try {
+      run();
+    } catch (Exception e) {
+      Util.exceptionHandler(e);
+    }
+
+  }
+
 }
 ```
 Before pressing the button:
