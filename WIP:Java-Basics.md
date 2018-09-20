@@ -5,7 +5,7 @@ This page is intended to give an overview of the basics of programming in Java. 
 * Classes and objects
 * Layout of a Java program
 
-## Varaibles, objects and classes
+## Varaibles
 In Java, variables are "strongly typed", meaning whenever you declare a variable you must also declare what type of variable it is. Java has 8 different types you can use in total, listed below:
 ```Java
 int     integer              = 304;              // "Whole number"
@@ -40,7 +40,7 @@ void outputNumber(double number1) {
 ```
 
 ## Classes and objects
-Anything that has more complexity than one of the basic data types defined previously is represented as an "Object". These look just like variables in-code but can contain other variables/objects and method "inside" them, accessed by use of a dot: ``.``.
+Beyond simple variables we have "objects". These look just like variables in-code but can contain other variables/objects and methods "inside" them, accessed by use of a dot: ``.``.
 
 For example, let's suppose that ``myObject`` is an object and has two variables named ``var1`` and ``var2`` and a method called ``doTheThing()``, we would access them like so
 ```Java
@@ -48,4 +48,88 @@ myObject.doTheThing();
 myObject.var1;
 myObject.var2;
 ```
-The structure of an object is defined by its "class". 
+The structure of an object is defined by its "class". Classes are written like so:
+```Java
+public class MyClass {
+
+  public double var1;
+  public double var2;
+
+  public void doTheThing() {
+    // The thing is done here
+  }
+
+}
+```
+Here we have defined the class `MyClass` as having two variables `var1` and `var2` along with the method `doTheThing()`. This is actually the class used to create our object `myObject` from before. Creating an object from a class is called "instantiation" (since we're basically creating an "instance" of the class) and is done like so:
+```Java
+MyClass myObject = new MyClass();
+```
+As we can see, much like with variables, we need to state what "type" of object we have. The type of the object is simple which class it has been created from, so in our case it's `MyClass` as we have written above. On the right-hand side of the `=` we have `new MyClass()`. By writing this we are telling Java that we want `MyClass myObject` to be a new instance of `MyClass`. This is called a "constructor". You can define constructors in the class that take arguments like so:
+```Java
+public class MyClass {
+
+  public double var1;
+  public double var2;
+
+  public MyClass(double var1, double var2) {
+    this.var1 = var1;
+    this.var2 = var2;
+  }
+
+}
+```
+which will mean when we create an object of `MyClass` now it will look like this:
+```Java
+MyClass myObject = new MyClass(5.4, 23.5);
+```
+which will create a `MyClass` object and assign the values 5.4 and 23.5 to its `var1` and `var2` class variables respectively.
+
+The `public` keyword before each definition tells Java that we want things outside of this class to be able to access them. (The `public` in-front of the class defines that code written outside this program can also access this class). If, instead, you only want code written inside this class to be able to access them you would swap `public` for `private` like so:
+```Java
+public class MyClass {
+
+  private double var1;
+  private double var2;
+
+  private void doTheThing() {
+    // The thing is done here
+  }
+
+}
+```
+Further to `public` or `private`, you can also declare a method or variable as being `static` like so:
+```Java
+public class MyClass {
+
+  public static double var1;
+  public static double var2;
+
+  public static void doTheThing() {
+    // The thing is done here
+  }
+
+}
+```
+Variables and methods that are `static` no-longer belong to individual objects of the class but instead just belong to the class (ie there will only ever be one copy of them) and you access them like so:
+```Java
+MyClass.doThThing();
+MyClass.var1 = 15;
+MyClass.var2 = 30;
+```
+## Main Method
+We now know enough to be able to see how we can begin writing a program in Java. In Java, everything must be within a class, you can't just have code floating about in some random file. This raises the issue of how does Java know where to start, which lines of code does it run first?
+
+The answer is that Java looks for a static method called `main()` in your main class, normally called `Main` by default (although you can change this if you really want to). Therefore, you will have a file called `Main.java` which inside will look like so:
+```Java
+public class Main {
+
+  public static void main() {
+
+    System.out.println("Hello world!");
+
+  }
+
+}
+```
+Thus when this Java application is run it will output the line "Hello World!" to the terminal.
