@@ -242,7 +242,7 @@ Syntax-wise, it takes the best parts of the C++ syntax whilst removing all the c
 
 In essence the choice between them boils down to a trade-off:
 
-* Python has a slightly more gradual learning-curve in the short term, but will likely cause crappy, unreadable, broken code in the long-run.
+* Python has a slightly more gradual learning-curve in the short term, but will likely cause crappy, unreadable, broken code in the long-run as other people try to extend the library.
 
 * Java has a slightly steeper learning-curve in the short term, but will ensure the library has a long life and make sure extensions to it are consistent with the already existing code, even after those who originally worked on it are no-longer around to help.
 
