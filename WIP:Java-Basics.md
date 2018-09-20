@@ -175,10 +175,10 @@ Input is slightly more tricky since you need to know what sort of input you're w
 Scanner input = new Scanner(System.in);
 
 System.out.print("Enter a number: ");
-double number = input.nextDouble();   // Returns a double
+double number = input.nextDouble();   // Waits for the user to input a number
 
 System.out.print("Now enter some text: ");
-String text = input.nextLine();       // Returns a String
+String text = input.nextLine();       // Waits for the user to input a line of text
 ```
 ## Main Method
 We now know enough to be able to see how we can begin writing a program in Java. In Java, everything must be within a class, you can't just have code floating about in some random file. This raises the issue of how does Java know where to start, which lines of code does it run first?
