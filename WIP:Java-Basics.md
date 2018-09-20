@@ -5,6 +5,8 @@ This page is intended to give an overview of the basics of programming in Java. 
 * Classes and objects
 * Layout of a Java program
 
+We will assume that you are familiar with at least one other programming language and do not need the fundamental concepts of programming explained to you.
+
 ## Varaibles
 In Java, variables are "strongly typed", meaning whenever you declare a variable you must also declare what type of variable it is. Java has 8 different types you can use in total, listed below:
 ```Java
