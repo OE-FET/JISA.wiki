@@ -260,3 +260,22 @@ Hello xxKoolDood11xx!
 It is very nice to meet you indeed, xxKoolDood11xx.
 It's time to go now though, goodbye xxKoolDood11xx!
 ```
+## Comparisons
+Just like with most other languages Java lets you perform comparisons between variables using the standard operators:
+* `==` - "is equal to"
+* `!=` - "is not equal to"
+* `>` - "is greater than"
+* `>=` - "is greater than or equal to"
+* `<` - "is less than"
+* `<=` - "is less than or equal to"
+
+However, these can only be used on the 8 basic types of variables. Since `String` objects are not actually variables but objects, to check whether two strings are equal you must use the `.equals(...)` method like so:
+```Java
+String myString = "Fun times!";
+if (myString.equals("Fun times!")) {
+  System.out.println("The string says fun times!");
+} else {
+  System.out.println("The string does not say fun times!");
+}
+```
+Trying to use `myString == "Fun times!"` would not work.
