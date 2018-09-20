@@ -21,6 +21,8 @@ byte    oneByteOfData        = 100;              // A single byte (8 binary digi
 ```
 However, you are very unlikely to use anything outwise of `int`, `double` and `boolean` in the context of JISA.
 
+`String`s are technically not one of the basic variables, but are actually objects. However, since they are so important they get special treatment in Java, so they can sort of be thought of as being variables.
+
 ## Methods
 As well as defining what type a variable is, when defining a function/method you will also need to specify what type of variable it will return. For example, below is a method that takes two ``double`` arguments and returns their sum:
 ```Java
