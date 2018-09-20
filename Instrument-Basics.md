@@ -234,7 +234,7 @@ The reason for this is that Python has a very weak implementation of object orie
 
 (Not to mention that this simplified syntax somehow ends up being simply awful and its execution is one of the slowest and most inefficient on the planet.)
 
-Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. Implementing many OO structures like interfaces, abstract classes and methods, generic classes and it's self-documenting comment system "JavaDoc". Java developers also bend over backwards to maintain backwards compatibility (heh) with new versions of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release (see version 2.7 -> 3.0 fiasco).
+Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. Implementing many OO structures like interfaces, abstract classes and methods, generic classes and its self-documenting comment system "JavaDoc". Java developers also bend over backwards to maintain backwards compatibility (heh) with new versions of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release (see version 2.7 -> 3.0 fiasco).
 
 Java is also compiled. It first gets compiled to a generic machine code which then gets compiled to native machine code at run-time, thus maintaining platform independence whilst also boasting speeds equivalent to something written in C/C++. 
 
