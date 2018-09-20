@@ -279,3 +279,31 @@ if (myString.equals("Fun times!")) {
 }
 ```
 Trying to use `myString == "Fun times!"` would not work.
+
+## Passing Code as an Argument
+Particularly when working with a GUI, you will often need to define some code to run after something else has happened (for example, code to run when a button is clicked). In such cases you can do one of two things. The simplest is to define a method with the code in it and give a reference to that function.
+
+For example, let's assume there's a function call to add a button to a toolbar and it needs the text for the button and what to do when it's clicked:
+```Java
+public class Main {
+
+  public static void run() {
+     // ... code here ...
+     window.addToolbarButton("Do The Thing!", Main::doTheThing);
+     // ... code here ...
+  }
+
+  public static void doTheThing() {
+    // ... code to do the thing goes here ...
+  }
+
+}
+```
+Essentially we have told it that when the button is clicked, that it should run the method called `doTheThing` inside the class `Main`.
+
+Alternatively you can write the code directly in the argument by use of a so-called "lambda expression":
+```Java
+window.addToolbarButton("Do The Thing!", () -> {
+  // ... code to do the thing goes here ...
+});
+```
