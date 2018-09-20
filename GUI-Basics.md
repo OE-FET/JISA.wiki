@@ -129,3 +129,94 @@ bar.setStatus("All done!");</pre>
     </tr>
     </tbody>
 </table>
+
+## Class and Scope
+When writing a GUI for your experiment, it is often needed to consider the fact that your code is written inside a static method inside a class. Normally, this class will be called `Main` and the method that you're writing your code in is called `main()` or `run()`.
+
+## Grid
+If you have multiple GUI elements, it can be annoying to have each in a separate window. To remedy this, JISA provides the `Grid` class. This will take other GUI elements at display them in a signal window, in a tiled formation. This is done very easily like so:
+```Java
+// Create list to store results
+ResultList list = new ResultList("Frequency", "Voltage", "Current");
+list.setUnits("Hz", "V", "A");
+
+// Create GUI elements, but don't show() them yet
+Table    table = new Table("Results", list);
+Plot     plot  = new Plot("Results", list, 1, 2);
+Progress prog  = new Progress("Experiment Progress");
+
+// Create a grid, adding the elements in order
+Grid grid  = new Grid("Experiment Status", prog, table, plot);
+
+// Show the grid to show all the elements in the grid
+grid.show();
+```
+The results of which looks like:
+
+![](https://i.imgur.com/ssU4jHh.png)
+
+A `Grid` is also a good way of creating a GUI to control your experiment. You can add bottons to the top of the grid in a toolbar by using the `addToolbarButton(...)` method. Clearly you will need to define what you want the program to do when the button is clicked. This can be done in a couple of different ways. The first is to directly write the code you want to run when clicked like so:
+```Java
+grid.addToolbarButton("Button Text", () -> {
+  // Code to run when button is clicked goes here
+});
+```
+(the `() -> {}` is called a lambda expression)
+
+Alternatively, if you have a function define somewhere and you want it to run that when clicked you can simply write its name (including class name) like so:
+```Java
+public class Main {
+
+  public static void run() {
+    ...
+    grid.addToolbarButton("Button Text", Main::doTheThing);
+  }
+
+  public static void doTheThing() {
+    // The thing is done here
+  }
+
+  ...
+
+}
+```
+The end result looks like this:
+
+![](https://i.imgur.com/AscpovJ.png)
+
+As an example, let's look at how we'd go about making a GUI much like the one above that only causes the experiment to start when the button is pressed:
+
+```Java
+
+public class Main {
+
+  // Declare variable up here so that it's accessible in all methods
+  static ResultList list;
+  static Progress   bar;
+  static Table      table;
+  static Plot       plot;
+  static Grid       grid;
+
+  public static void run() throws Exception {
+
+    list  = new ResultList("Frequency", "Voltage", "Current");
+    list.setUnits("Hz", "V", "A");
+
+    bar   = new Progress("Experiment Progress");
+    table = new Table("Results", list);
+    plot  = new Plot("Plot of Results", list, 1, 2);
+    grid  = new Grid("Experiment Control", bar, table, plot);
+
+    grid.addToolbarButton("Start", Main::startExperiment);
+
+  }
+
+  public static void startExperiment() throws Exception {
+
+    
+
+  }
+
+}
+
+```
