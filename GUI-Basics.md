@@ -163,7 +163,7 @@ grid.addToolbarButton("Button Text", () -> {
 ```
 (the `() -> {}` is called a lambda expression)
 
-Alternatively, if you have a function define somewhere and you want it to run that when clicked you can simply write its name (including class name) like so:
+Alternatively, if you have a function defined somewhere and you want it to run that when clicked you can simply write its name (including class name) like so:
 ```Java
 public class Main {
 
