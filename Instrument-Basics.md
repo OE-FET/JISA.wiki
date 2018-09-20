@@ -230,9 +230,9 @@ Although, in all seriousness, if you want to know why I wrote this in Java as op
 
 Python has a "live and let live" attitude to coding. It works very well for projects with a single developer, allowing you quickly hack together a program to do what you want. However, it falls down when it comes to projects that are collaborative or in situations where you expect your code to be extended by someone else in the future. In this respect it is much like MATLAB. Personally, I have found that whenever I have come across something written in Python or MATLAB, it is usually easier for me to start from scratch than try to understand what's been written and extend it.
 
-The reason for this is that Python has a very weak implementation of object orientation. Part of the OO philosophy is designed to provide an in-code means of aiding collaborative work. To Python, this would be considered "hand-holding" and is thus not implemented.
+The reason for this is that Python has a very weak implementation of object orientation. Part of the OO philosophy is designed to provide an in-code means of aiding collaborative work. To Python, this would be considered "hand-holding" and is thus not implemented in favour of a simplified syntax.
 
-(Not to mention its syntax is simply awful and is one of the slowest and most inefficient languages on the planet.)
+(Not to mention that this simplified syntax somehow ends up being simply awful and its execution is one of the slowest and most inefficient on the planet.)
 
 Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. Implementing many OO structures like interfaces, abstract classes and methods, generic classes and it's self-documenting comment system "JavaDoc". Java developers also bend over backwards to maintain backwards compatibility (heh) with new versions of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release (see version 2.7 -> 3.0 fiasco).
 
