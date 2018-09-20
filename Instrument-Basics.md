@@ -236,4 +236,14 @@ The reason for this is that Python has a very weak implementation of object orie
 
 Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. Implementing many OO structures like interfaces, abstract classes and methods, generic classes and it's self-documenting comment system "JavaDoc". Java developers also bend over backwards to maintain backwards compatibility (heh) with new versions of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release (see version 2.7 -> 3.0 fiasco).
 
+Java is also compiled. It first gets compiled to a generic machine code which then gets compiled to native machine code at run-time, thus maintaining platform independence whilst also boasting speeds equivalent to something written in C/C++. 
+
+Syntax-wise, it takes the best parts of the C++ syntax whilst removing all the complications that normally come with such a low-level language, providing an experience that is really only slightly more complex than Python. It's in-built documenting system, called "JavaDoc", allows for documentation to be automatically generated as the code is written by use of special comments, further increasing the readability of code.
+
+In essence the choice between them boils down to a trade-off:
+
+* Python has a slightly more gradual learning-curve in the short term, but will likely cause crappy, unreadable, broken code in the long-run.
+
+* Java has a slightly steeper learning-curve in the short term, but will ensure the library has a long life and make sure extensions to it are consistent with the already existing code, even after those who originally worked on it are no-longer around to help.
+
 So to conclude, I LIKE JAVA OKAY.
