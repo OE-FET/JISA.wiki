@@ -3,6 +3,10 @@ This page is to give you an overview of how to build a simple GUI to observe the
 
 In general, you can build up a GUI using JISA by using pre-defined GUI elements or "blocks" which you can either have appear on the screen independently, or grouped together in a grid. They mostly centre around displaying the contents of a `ResultList` object so if you haven't done so already, take a look at the [Result Handling Basics](Result-Handling-Basics) page.
 
+<aside class="notice">
+Note that data shown in these examples is all completely ficticious, mostly radomly generated since I didn't have any instruments connected to perform actual measurements.
+</aside>
+
 ## Table
 The simplest of these GUI elements is `Table`. This is a window that will display the contents of a `ResultList` object in real-time as a table. Let's say we have a `ResultList` object called `list`,
 ```Java
