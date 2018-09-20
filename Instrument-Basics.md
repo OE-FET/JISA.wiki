@@ -226,10 +226,14 @@ SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 
 ### Petty, vengeful comment about Python
 Python can't do this. Yeah, take that.
 
-Although, in all seriousness, if you want to know why I wrote this in Java, it is largely due to the power of abstract classes, as well as various ideological differences between Python and Java regarding code sanity and backwards compatibility.
+Although, in all seriousness, if you want to know why I wrote this in Java as opposed to Python, it is largely due to the power of abstract classes, as well as various ideological differences between Python and Java regarding code sanity and backwards compatibility.
 
-Python has a "live and let live" attitude to coding. The idea being that if you make something that doesn't work with the rest of your framework, it's not going to force you to fix it. If it blows up, you're supposedly old enought to deal with it. This typically works very well for projects worked on by one person. This is because all people involved would need to be intimately familiar with what you've decided should be implemented in each class since it provides no standard way for you to define this. If someone who is unfamiliar with your code comes along, tries to extend your code and ends up missing one of these methods their class is supposed to implement (since Python provides no way of defining this nicely), then their code will likely work just fine up until a few months down the line when that function is called and everything blows up. Oops.
+Python has a "live and let live" attitude to coding. It works very well for projects with a single developer, allowing you quickly hack together a program to do what you want. However, it falls down when it comes to projects that are collaborative or in situations where you expect your code to be extended by someone else in the future. In this respect it is much like MATLAB. Personally, I have found that whenever I have come across something written in Python or MATLAB, it is usually easier for me to start from scratch than try to understand what's been written and extend it.
 
-Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. In fact, this is inherent in the philosophy of object orientation. Java developers also bend over backwards to maintain backwards compatibility with new version of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release.
+The reason for this is that Python has a very weak implementation of object orientation. Part of the OO philosophy is designed to provide an in-code means of aiding collaborative work. To Python, this would be considered "hand-holding" and is thus not implemented.
 
-So to conclude, Bleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeerg.
+(Not to mention its syntax is simply awful and is one of the slowest and most inefficient languages on the planet.)
+
+Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. Implementing many OO structures like interfaces, abstract classes and methods, generic classes and it's self-documenting comment system "JavaDoc". Java developers also bend over backwards to maintain backwards compatibility (heh) with new versions of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release (see version 2.7 -> 3.0 fiasco).
+
+So to conclude, I LIKE JAVA OKAY.
