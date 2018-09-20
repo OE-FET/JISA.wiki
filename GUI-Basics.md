@@ -196,8 +196,13 @@ public class Main {
   static Table      table;
   static Plot       plot;
   static Grid       grid;
+  static SR830      lockIn;
+  static K2450      smu;
 
   public static void run() throws Exception {
+
+    lockIn = new SR830(new GPIBAddress(0,30));
+    smu    = new K2450(new GPIBAddress(0,15));
 
     list  = new ResultList("Frequency", "Voltage", "Current");
     list.setUnits("Hz", "V", "A");
@@ -213,7 +218,18 @@ public class Main {
 
   public static void startExperiment() throws Exception {
 
-    
+    // Take 10 readings
+    for (int i = 0; i < 10; i++) {
+
+      list.addData(
+        lockIn.getFrequency(),
+        smu.getVoltage(),
+        smu.getCurrent()
+      );
+
+      bar.setProgress(i+1,10);
+
+    }
 
   }
 
