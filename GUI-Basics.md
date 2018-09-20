@@ -213,6 +213,7 @@ public class Main {
     grid  = new Grid("Experiment Control", bar, table, plot);
 
     grid.addToolbarButton("Start", Main::startExperiment);
+    grid.show();
 
   }
 
@@ -234,5 +235,11 @@ public class Main {
   }
 
 }
-
 ```
+Before pressing the button:
+
+![](https://i.imgur.com/clenjrY.png)
+
+After pressing the button:
+
+![](https://i.imgur.com/X1Ixz27.png)
