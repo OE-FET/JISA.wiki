@@ -119,27 +119,11 @@ MyClass.doThThing();
 MyClass.var1 = 15;
 MyClass.var2 = 30;
 ```
-## Main Method
-We now know enough to be able to see how we can begin writing a program in Java. In Java, everything must be within a class, you can't just have code floating about in some random file. This raises the issue of how does Java know where to start, which lines of code does it run first?
-
-The answer is that Java looks for a static method called `main()` in your main class, normally called `Main` by default (although you can change this if you really want to). Therefore, you will have a file called `Main.java` which inside will look like so:
-```Java
-public class Main {
-
-  public static void main() {
-
-    System.out.println("Hello world!");
-
-  }
-
-}
-```
-Thus when this Java application is run it will output the line "Hello World!" to the terminal.
 
 ## Input/Output From/To Terminal
 Programs running on a computer use what are called "streams" to deal with input and output. When writing a program to run in the terminal, there are three main streams: "in", "out" and "err". In sends what the user types into the terminal to the program, out sends what the program outputs to the terminal and err sends error messages from the program to the terminal (normally highlighted red when shown to the user).
 
-In Java, these are represented as `Stream` objects that you can access as `System.in`, `System.out`, `System.err`. The `out` and `err` streams are easy to work with. Quite simply, to send a line of text use the `println(...)` to write the text to the terminal then start a new line or just `print(...)` to send the text but not start a new line:
+In Java, these are represented as `Stream` objects that you can access as `System.in`, `System.out`, `System.err`. The `out` and `err` streams are easy to work with. Quite simply, to send a line of text use the `println(...)` method to write the text to the terminal then start a new line or just `print(...)` to send the text but not start a new line:
 ```Java
 System.out.println("A line of text to send to the terminal!");
 System.out.print("And another ");
@@ -196,6 +180,22 @@ double number = input.nextDouble();   // Returns a double
 System.out.print("Now enter some text: ");
 String text = input.nextLine();       // Returns a String
 ```
+## Main Method
+We now know enough to be able to see how we can begin writing a program in Java. In Java, everything must be within a class, you can't just have code floating about in some random file. This raises the issue of how does Java know where to start, which lines of code does it run first?
+
+The answer is that Java looks for a static method called `main()` in your main class, normally called `Main` by default (although you can change this if you really want to). Therefore, you will have a file called `Main.java` which inside will look like so:
+```Java
+public class Main {
+
+  public static void main() {
+
+    System.out.println("Hello world!");
+
+  }
+
+}
+```
+Thus when this Java application is run it will output the line "Hello World!" to the terminal.
 
 ## Example Program
 This is an example program that has two files in total, shown below:
