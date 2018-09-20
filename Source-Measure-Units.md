@@ -12,7 +12,7 @@ In plain English, this page details all the methods that you can use on any Sour
 ## Abstract Methods
 These methods must be implemented in all classes extending `SMU`.
 ***
-### Get Voltage
+### getVoltage
 ```Java
 public abstract double getVoltage() throws DeviceException, IOException
 ```
@@ -26,7 +26,7 @@ Returns the voltage either being applied or measured by the SMU.
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Get Current
+### getCurrent
 ```Java
 public abstract double getCurrent() throws DeviceException, IOException
 ```
@@ -40,7 +40,7 @@ Returns the current either being injected or measured by the SMU.
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Set Voltage
+### setVoltage
 ```Java
 public abstract void setVoltage(double voltage) throws DeviceException, IOException
 ```
@@ -54,7 +54,7 @@ Sets the voltage value to be applied by the SMU (switching to voltage source mod
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Set Current
+### setCurrent
 ```Java
 public abstract void setCurrent(double current) throws DeviceException, IOException
 ```
@@ -68,7 +68,7 @@ Sets the current value to be applied by the SMU (switching to current source mod
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Turn On
+### turnOn
 ```Java
 public abstract void turnOn() throws DeviceException, IOException
 ```
@@ -79,7 +79,7 @@ Turns the output of the SMU on
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Turn Off
+### turnOff
 ```Java
 public abstract void turnOff() throws DeviceException, IOException
 ```
@@ -90,7 +90,7 @@ Turns the output of the SMU off
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Is On
+### isOn
 ```Java
 public abstract boolean isOn() throws DeviceException, IOException
 ```
@@ -104,7 +104,7 @@ Checks whether the output of the SMU is currently enabled
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Set Source
+### setSource
 ```Java
 public abstract void setSource(Source source) throws DeviceException, IOException
 ```
@@ -118,7 +118,7 @@ Sets the source mode of the SMU (VOLTAGE or CURRENT)
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Get Source
+### getSource
 ```Java
 public abstract Source getSource() throws DeviceException, IOException
 ```
@@ -132,7 +132,7 @@ Returns the current source mode of the SMU (VOLTAGE OR CURRENT)
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Set Bias
+### setBias
 ```Java
 public abstract void setBias(double level) throws DeviceException, IOException
 ```
@@ -146,7 +146,7 @@ Sets the value for whichever parameter is currently being sourced
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Get Source Value
+### getSourceValue
 ```Java
 public abstract double getSourceValue() throws DeviceException, IOException
 ```
@@ -160,7 +160,7 @@ Returns the value of whichever parameter is set as source currently
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Get Measure Value
+### getMeasureValue
 ```Java
 public abstract double getMeasureValue() throws DeviceException, IOException
 ```
@@ -177,7 +177,7 @@ Returns the value of whichever parameter is set as measure currently
 ## Concrete Methods
 These are methods that have an implementation provided in `SMU`, thus you do not need to provide your own implementation when extending `SMU`. However, you may wish to if the SMU you are writing for has a specific means of performing these tasks that would be more efficient than the manual approach taken by these methods.
 ***
-### Perform Linear Sweep
+### performLinearSweep
 ```Java
 public DataPoint[] performLinearSweep(Source source, double min, double max, int numSteps, long delay) throws DeviceException, IOException
 ```
@@ -221,7 +221,7 @@ Performs a linear sweep of either VOLTAGE or CURRENT, returning the V-I data poi
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Perform Logarithmic Sweep
+### performLogarithmicSweep
 ```Java
 public DataPoint[] performLogarithmicSweep(Source source, double min, double max, int numSteps, long delay) throws DeviceException, IOException
 ```
@@ -265,7 +265,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 ***
-### Perform Sweep
+### performSweep
 ```Java
 public DataPoint[] performSweep(Source source, double[] values, long delay, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
