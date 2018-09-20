@@ -190,8 +190,9 @@ This all has four huge advantages:
 
 4. Extending and properly implementing classes will get some standard functionality (like sweeps) for "free".
 
-The same concept use here for SMU instruments also applies to every other device type controlled by JISA. So far, these abstract classes are:
+The same concept used here for SMU instruments also applies to every other device type controlled by JISA. So far, these abstract classes are:
 * `SMU` : Source Measure Units
+* `MCSMU` : Multiple-Channel Source Measure Units
 * `LockIn` : Lock-in amplifiers
 * `DPLockIn` : Lock-in amplifiers with dual-phase features
 * `DCPower` : DC power supplies
