@@ -192,7 +192,7 @@ As an example, let's look at how we'd go about making a GUI much like the one ab
 
 ```Java
 
-public class Main {
+public class Main extends JISAApplication {
 
   // Declare variable up here so that it's accessible in all methods
   static ResultList list;
