@@ -135,6 +135,68 @@ public class Main {
 }
 ```
 Thus when this Java application is run it will output the line "Hello World!" to the terminal.
+
+## Input/Output From/To Terminal
+Programs running on a computer use what are called "streams" to deal with input and output. When writing a program to run in the terminal, there are three main streams: "in", "out" and "err". In sends what the user types into the terminal to the program, out sends what the program outputs to the terminal and err sends error messages from the program to the terminal (normally highlighted red when shown to the user).
+
+In Java, these are represented as `Stream` objects that you can access as `System.in`, `System.out`, `System.err`. The `out` and `err` streams are easy to work with. Quite simply, to send a line of text use the `println(...)` to write the text to the terminal then start a new line or just `print(...)` to send the text but not start a new line:
+```Java
+System.out.println("A line of text to send to the terminal!");
+System.out.print("And another ");
+System.out.println("line of text!");
+
+System.err.println("An error or something!");
+System.err.print("Very");
+System.err.println(" scary :o");
+```
+this would result in the following being printed to the terminal:
+```diff
+  A line of text to send to the terminal!
+  And another line of text!
+- An error or something!
+- Very scary :o
+```
+If you want to insert a variable into the text you're outputting, try `printf(...)` like so:
+```Java
+int    wholeNumber = 10;
+double nonInteger  = 15.2;
+String text        = "doggo";
+
+System.out.printf(
+  "The thing about the number %d is that it is not %f, as was first told by %s\n",
+  wholeNumber, 
+  nonInteger, 
+  text
+);
+```
+which will output
+```
+The thing about the number 10 is that it is not 15.2, as was first told by doggo
+```
+Each `%...` is a placeholder. The letter after the `%` represents what type of variable we will be inserting here:
+* `%d` means "decimal integer goes here"
+* `%f` means "floating-point number goes here"
+* `%s` means "string/text goes here"
+* `\n` means "new line"
+
+You then specify which variables you want to replace those placeholders in-order as the rest of the arguments of `printf(...)`.
+
+You can do the same but have the text be returned as a `String` rather than be output by using `String.format(...)` like so:
+```Java
+String text = String.format("This is some %s!", "Text");
+```
+
+Input is slightly more tricky since you need to know what sort of input you're wanting from the user (ie a number or text?). However Java provides a class called `Scanner` that makes getting user input easy:
+```Java
+Scanner input = new Scanner(System.in);
+
+System.out.print("Enter a number: ");
+double number = input.nextDouble();   // Returns a double
+
+System.out.print("Now enter some text: ");
+String text = input.nextLine();       // Returns a String
+```
+
 ## Example Program
 This is an example program that has two files in total, shown below:
 ### `Main.java`
