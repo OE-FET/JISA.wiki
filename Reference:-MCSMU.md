@@ -1,6 +1,12 @@
 # Reference: Multi-Channel SMU (MCSMU)
+```Java
+public abstract class SMU extends VISADevice
+```
+Abstract class to define the standard functionality of source measure units with multiple channels.
+***
 This page was generated from the [JavaDoc](https://oe-fet.github.io/JISA/index.html?JISA/Devices/MCSMU.html) for the `MCSMU` class.
-## Documentation
+
+## All Methods
 
 ### getVoltage
 ```Java
@@ -442,6 +448,9 @@ Creates an MCSMU.Sweep object allowing the configuration and execution of a mult
 
  * **Returns:** Sweep
 ***
+
+## Enums and Sub-Classes
+Structures used by the `MCSMU` class.
 
 ### DataPoint
 ```Java
