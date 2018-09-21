@@ -69,7 +69,11 @@ Then name your project whatever you want and press "Finish". You can test that i
 
 ![](https://i.imgur.com/5JXNPZa.png)
 
-If it's working you should get an "error" window saying that you haven't written any code. This is caused by the line of code in `run()` that says:
+If it's working you should get an "error" window saying that you haven't written any code. 
+
+![](https://i.imgur.com/SNUlsMp.png)
+
+This is caused by the line of code in `run()` that says:
 ```Java
 GUI.error("No Code", "No Code!", "You haven't written any code!");
 ```
