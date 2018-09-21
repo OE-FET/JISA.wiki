@@ -61,7 +61,8 @@ SMU.DataPoint[] points = smu.performLinearSweep(         // Instruct the SMU to 
     0,                                                   // with a 500 ms delay before each measurement.
     20,                                                  //
     10,                                                  // Returns data as an array of SMU.DataPoint objects
-    500                                                  // each containing a current and voltage value
+    500,                                                 // each containing a current and voltage value
+    false                                                // "false" indicates sweep is one-way
 );                                                       //
                                                          //
 for (SMU.DataPoint point : points) {                     // Loop through each data point in the returned array
