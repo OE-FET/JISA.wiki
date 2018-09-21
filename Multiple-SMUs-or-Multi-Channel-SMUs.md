@@ -21,7 +21,7 @@ With having multiple channels comes the ability to perform nested sweeps (ie swe
 
 For example, if we wanted to linearly sweep channel 1 from 0 V to 20 V in 5 steps but at each step sweep channel 0 from 0 V to 8 V in 4 steps (both with a 500 ms delay) we would do the following:
 ```Java
-MCSMU.Sweep sweep = smu.createSweep();
+MCSMU.Sweep sweep = smu.createMultiSweep();
 
 sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500);
 sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500);
@@ -56,7 +56,7 @@ SMUCluster cluster = new SMUCluster(
 ```
 This example creates an `SMUCluster` made up of a K236 and a K2450. `SMUCluster` is a type of `MCSMU` so now you can use functionality like the multi-channel sweep to perform the same sweep as we did with the multi-channel SMU but using two separate SMUs this time:
 ```Java
-MCSMU.Sweep sweep = cluster.createSweep();
+MCSMU.Sweep sweep = cluster.createMultiSweep();
 
 sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500);
 sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500);
