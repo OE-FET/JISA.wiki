@@ -211,8 +211,8 @@ thus allowing you to control each channel as if it was a separate SMU. The obvio
 SMU smu1 = new K2450(new GPIBAddress(0,15));
 SMU smu2 = new K236(new GPIBAddress(0,16));
 
-SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+SMU.DataPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+SMU.DataPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 would only need to change to:
 ```Java
@@ -220,8 +220,8 @@ MCSMU smu  = new K2600(new GPIBAddress(0,14));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);
 
-SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+SMU.DataPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+SMU.DataPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 
 ### Petty, vengeful comment about Python
