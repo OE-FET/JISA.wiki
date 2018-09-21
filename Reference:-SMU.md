@@ -1,4 +1,4 @@
-# Source Measure Units
+# Reference: SMU
 ```Java
 public abstract class SMU extends VISADevice
 ```
