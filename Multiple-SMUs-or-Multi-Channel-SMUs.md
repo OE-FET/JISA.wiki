@@ -8,7 +8,9 @@ For this reason `JISA` has the ability to:
 ## Multiple-Channel SMUs
 SMUs that have multiple channels all extend the `MCSMU` abstract class. This in-turn extends the `SMU` class. Devices implemented as an `MCSMU` thus provide all the same functions as `SMU` devices. In-fact, if you treat an `MCSMU` as simply being an `SMU` then it will simply assume that you are referring to the first channel of the instrument.
 
-The differences largely come down to the fact that you can now specify which channel you are referring to when calling all the standard `SMU` functions. For example if I wanted to set the voltage on channel 0 (ie first channel) and set the current on channel 1:
+The differences largely come down to the fact that you can now specify which channel you are referring to when calling all the standard `SMU` functions. Each channel is assigned a number, starting at 0. So an SMU with 3 channels would have channel numbers 0, 1 and 2.
+
+For example if I wanted to set the voltage on channel 0 (ie first channel) and set the current on channel 1:
 ```Java
 smu.setVoltage(0, 5.3);   // Set voltage on channel 0 to 5.3 V
 smu.setCurrent(1, 50e-3); // Set current on channel 1 to 50 mA
