@@ -4,7 +4,7 @@ public abstract class LockIn extends VISADevice
 ```
 Abstract class to define the standard functionality of lock-in amplifiers
 ***
-This page has been generated from the JavaDoc of the abstract `LockIn` class. Its purpose is to provide an overview of the methods shared by all classes extending from it. Simply put, this page details the functions shared by all Lock-In Amplifier classes.
+This page has been generated from the [JavaDoc](https://oe-fet.github.io/JISA/index.html?JISA/Devices/LockIn.html) of the abstract `LockIn` class. Its purpose is to provide an overview of the methods shared by all classes extending from it. Simply put, this page details the functions shared by all Lock-In Amplifier classes.
 
 ## Abstract Methods
 This section details methods that the abstract class `LockIn` requires all extending (non-abstract) classes to implement. That is to say for users of this library all `LockIn` based classes will provide these functions and for developers any `LockIn` derived class that you create **must** implement these (otherwise your class will not compile).
