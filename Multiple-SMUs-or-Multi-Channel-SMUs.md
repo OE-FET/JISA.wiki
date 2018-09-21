@@ -32,10 +32,10 @@ This returns an array of Multi-Channel `DataPoint` objects. Each one represents 
 ```Java
 for (MCSMU.DataPoint point : points) {
 
-  double vChannel1 = point.voltages[0]; // Voltage of channel first added to sweep (channel 1)
-  double vChannel0 = point.voltages[1]; // Voltage of channel second added to sweep (channel 0)
-  double iChannel1 = point.currents[0]; // Current of channel first added to sweep (channel 1)
-  double iChannel0 = point.currents[1]; // Current of channel second added to sweep (channel 0)
+  double vChannel1 = point.getChannel(1).voltage; // Voltage of channel 1
+  double vChannel0 = point.getChannel(0).voltage; // Voltage of channel 0
+  double iChannel1 = point.getChannel(1).current; // Current of channel 1
+  double iChannel0 = point.getChannel(0).current; // Current of channel 0
 
 }
 ```
