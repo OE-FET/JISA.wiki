@@ -56,7 +56,7 @@ System.out.printf(                                       // Output the voltage a
     voltage                                              //
 );                                                       //
                                                          //
-SMU.DataPoint[] points = smu.performLinearSweep(         // Instruct the SMU to perform a linear sweep
+SMU.DataPoint[] points = smu.doLinearSweep(              // Instruct the SMU to perform a linear sweep
     SMU.Source.VOLTAGE,                                  // of voltage from 0 V to 20 V in 10 steps
     0,                                                   // with a 500 ms delay before each measurement.
     20,                                                  //
@@ -169,15 +169,15 @@ we will be required to implement the functions `getVoltage()`, `getCurrent()`, `
 However, not all methods in `SMU` are abstract. Since it is implied and required that extending classes will implement all the abstract methods, non-abstract (referred to as "concrete") methods can be made that make calls to these not-yet existent methods to perform more complex functions, such as sweeps:
 
 ```Java
-public DataPoint[] performSweep(Source source, double[] values, long delay) {
+public DataPoint[] doSweep(Source source, double[] values, long delay, boolean symmetric) {
     ...
 }
 
-public DataPoint[] performLinearSweep(Source source, double min, double max, int numSteps, long delay) {
+public DataPoint[] doLinearSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
     ...
 }
 
-public DataPoint[] performLogarithmicSweep(Source source, double min, double max, int numSteps, long delay) {
+public DataPoint[] doLogarithmicSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
     ...
 }
 ```
@@ -211,8 +211,8 @@ thus allowing you to control each channel as if it was a separate SMU. The obvio
 SMU smu1 = new K2450(new GPIBAddress(0,15));
 SMU smu2 = new K236(new GPIBAddress(0,16));
 
-SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
-SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
+SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 would only need to change to:
 ```Java
@@ -220,8 +220,8 @@ MCSMU smu  = new K2600(new GPIBAddress(0,14));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);
 
-SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
-SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500);
+SMU.DataPoint[] points1 = smu1.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+SMU.DataPoint[] points2 = smu2.performLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 
 ### Petty, vengeful comment about Python
