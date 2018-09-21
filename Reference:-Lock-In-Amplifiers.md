@@ -1,4 +1,4 @@
-# Lock-In Amplifiers
+# Reference: Lock-In Amplifiers
 ```Java
 public abstract class LockIn extends VISADevice
 ```
