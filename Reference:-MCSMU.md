@@ -20,9 +20,7 @@ Returns the voltage of the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### getVoltage
 ```Java
 public double getVoltage() throws DeviceException, IOException
 ```
@@ -47,9 +45,7 @@ Returns the current of the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### getCurrent
 ```Java
 public double getCurrent() throws DeviceException, IOException
 ```
@@ -75,9 +71,7 @@ Sets the specified channel to source a the given voltage (when turned on)
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### setVoltage
 ```Java
 public void setVoltage(double voltage) throws DeviceException, IOException
 ```
@@ -103,9 +97,7 @@ Sets the specified channel to source a the given current (when turned on)
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### setCurrent
 ```Java
 public void setCurrent(double current) throws DeviceException, IOException
 ```
@@ -129,9 +121,7 @@ Enables output on the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### turnOn
 ```Java
 public void turnOn() throws DeviceException, IOException
 ```
@@ -154,9 +144,7 @@ Disables output on the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### turnOff
 ```Java
 public void turnOff() throws DeviceException, IOException
 ```
@@ -180,9 +168,7 @@ Returns whether the specified channel currently has its output enabled
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### isOn
 ```Java
 public boolean isOn() throws DeviceException, IOException
 ```
@@ -208,9 +194,7 @@ Sets the source mode of the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### setSource
 ```Java
 public void setSource(Source source) throws DeviceException, IOException
 ```
@@ -235,9 +219,7 @@ Returns the source mode of the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### getSource
 ```Java
 public Source getSource() throws DeviceException, IOException
 ```
@@ -263,9 +245,7 @@ Sets the level of whichever quantity is being sourced on the specified channel
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### setBias
 ```Java
 public void setBias(double level) throws DeviceException, IOException
 ```
@@ -290,9 +270,7 @@ Returns the value of whichever quantity is being sourced on the specified channe
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### getSourceValue
 ```Java
 public double getSourceValue() throws DeviceException, IOException
 ```
@@ -317,9 +295,7 @@ Returns the value of whichever quantity is being measured on the specified chann
  * **Exceptions:**
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
-***
 
-### getMeasureValue
 ```Java
 public double getMeasureValue() throws DeviceException, IOException
 ```
@@ -373,9 +349,7 @@ Performs a linear sweep of either VOLTAGE or CURRENT, returning the V-I data poi
  * **Exceptions:**
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
-***
 
-### doLinearSweep
 ```Java
 public SMU.DataPoint[] doLinearSweep(int channel, Source source, double min, double max, int numSteps, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
