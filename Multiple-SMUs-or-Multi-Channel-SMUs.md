@@ -19,12 +19,12 @@ smu.setCurrent(1, 50e-3); // Set current on channel 1 to 50 mA
 ## MCSMU Sweeps
 With having multiple channels comes the ability to perform nested sweeps (ie sweep one channel at every step of a sweep in another). Since this is more complex than just a straight-forward sweep, we introduce `MCSMU.Sweep` objects to first configure your sweep then run it.
 
-For example, if we wanted to linearly sweep channel 1 from 0 V to 20 V in 5 steps but at each step sweep channel 0 from 0 V to 8 V in 4 steps (both with a 500 ms delay) we would do the following:
+For example, if we wanted to linearly sweep channel 1 from 0 V to 20 V in 5 steps but at each step sweep channel 0 from 0 V to 8 V and back in 4 steps each way (both with a 500 ms delay) we would do the following:
 ```Java
 MCSMU.Sweep sweep = smu.createMultiSweep();
 
-sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500);
-sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500);
+sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500, false);
+sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500, true);
 
 MCSMU.DataPoint[] points = sweep.run();
 ```
@@ -58,8 +58,8 @@ This example creates an `SMUCluster` made up of a K236 and a K2450. `SMUCluster`
 ```Java
 MCSMU.Sweep sweep = cluster.createMultiSweep();
 
-sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500);
-sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500);
+sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500, false);
+sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500, true);
 
 MCSMU.DataPoint[] points = sweep.run();
 ```
