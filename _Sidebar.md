@@ -1,6 +1,6 @@
 ## Guides
 1. [Getting Started](../Guide:-Getting-Started)
-2. [Java Basics (Work In Progress)](../Guide:-Java-Basics)
+2. [Java Basics (Incomplete)](../Guide:-Java-Basics)
 3. [Program Structure](../Guide:-Program-Structure)
 4. [Instrument Basics](../Guide:-Instrument-Basics)
 5. [Result Handling Basics](../Guide:-Result-Handling-Basics)
