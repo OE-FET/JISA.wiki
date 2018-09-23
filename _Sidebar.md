@@ -13,4 +13,4 @@
 3. [LockIn](./Reference:-LockIn)
 
 ## Examples
-1. [Testing SR830](./Reference:-SMU)
+1. [Testing SR830](./Example:-Testing-SR830)
