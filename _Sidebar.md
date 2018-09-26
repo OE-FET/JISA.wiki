@@ -5,7 +5,7 @@
 4. [Instrument Basics](./Guide:-Instrument-Basics)
 5. [Result Handling Basics](./Guide:-Result-Handling-Basics)
 6. [GUI Basics](./Guide:-GUI-Basics)
-7. [Using SMUs](./Guide:-Using-SMUs)
+7. [Using SMUs (Incomplete)](./Guide:-Using-SMUs)
 
 ## References
 1. [SMU](./Reference:-SMU)
