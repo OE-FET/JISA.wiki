@@ -62,17 +62,26 @@ smu.doSweep(...);
 ```
 These largely do what they say on the tin. Let's take a look at them one-by-one:
 ```Java
-SMU.DataPoint[] p = smu.doLinearSweep(source, min, max, nSteps, delayTime, bothDirections [, onUpdate])
+IVPoint[] p = smu.doLinearSweep(
+  SMU.Source source, 
+  double     min, 
+  double     max, 
+  int        nSteps, 
+  int        delayTime, 
+  boolean    bothDirections, 
+  [onUpdate]
+);
 ```
 This method will perform a linear sweep starting at `min`, taking `nSteps` steps up to `max` waiting for `delayTime` milliseconds before taking a measurement each time. Then if `bothDirections` is set to `true` it will do the same again but backwards from `max` to `min`. Optionally, you can specify something to be run each time a measurement is taken by use of the `onUpdate` argument.
 
 The method returns an array of `SMU.DataPoint[]` objects which each contain a voltage-current pair of values. For example, let's do a sweep of voltage from 0 V to 20 V in 10 steps then back again with a 500 ms delay time at each step:
 ```Java
-SMU.DataPoint[] p = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true);
+IVPoint[] points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true);
 ```
-Or a sweep of current from 5 mA to 50 mA in 15 steps with no delay, one-way but each time there's an update we output it to the terminal:
+Each `IVPoint` object has a `voltage` and `current` property:
 ```Java
-SMU.DataPoint[] p = smu.doLinearSweep(SMU.Source.CURRENT, 5e-3, 50e-3, 15, 0, false, (n, point) -> {
-  System.out.printf("Data Point %d: V = %e V, I = %e A\n", n, point.voltage, point.current);
-});
+for (IVPoint point : points) {
+  double voltage = point.voltage;
+  double current = point.current;
+} 
 ```
