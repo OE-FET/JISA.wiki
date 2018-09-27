@@ -124,6 +124,81 @@ MyClass.var1 = 15;
 MyClass.var2 = 30;
 ```
 
+## Loops
+Loops are present in almost every programming language. Java is no different. Java loops are the same as they are in most other languages, particularly like C/C++.
+
+### For Loop
+For loops are defined with three parts.
+1. Starting value of the variable
+2. Condition on the variable for the loop to continue
+3. What to do with the variable on each loop
+
+For example, if I wanted to loop the integer `i` from 0 to 3 I would write:
+```Java
+for (int i = 0; i <= 3; i ++) {
+
+}
+```
+Essentially this says "set `i` to 0, keep going so long as `i` is 3 or less and increment it by 1 each time we go round the loop".
+
+### While Loop
+While loops keep going so long as a certain condition is met. You specify them like so:
+```Java
+int myInteger = 0;
+while (myInteger != 3) {
+
+}
+```
+This loop will keep going so long as the expression inside the `(...)` evaluates as true. In this case, so long as the integer `myInteger` does not equal 3. Alternatively you can use a `do { ... } while (...)` structure if you want to guarantee that the loop will run the first time:
+```Java
+int myInteger = 3;
+do {
+
+} while (myInteger != 3);
+```
+This loop will run at least once since the condition is checked at the end of each loop rather than at the beginning.
+
+## Arrays
+You can have an array of any variable type or object class. If you don't know, an array is essentially list. To denote a variable as being an array of something instead of just a single instance you use square brackets `[]` like so:
+```Java
+int   singleInteger;
+int[] arrayOfIntegers;
+```
+Arrays like this are of fixed length once they're created. To create a new array you use the following syntax:
+```Java
+int[] arrayOfIntegers = new int[15];
+```
+In this case I created a 15-element long array of integers.
+
+To access a single element in an array, you specify the element index (number) in square brackets:
+```Java
+int element = arrayOfIntegers[5];
+```
+The above example will put the 6th element in `arrayOfIntegers` into `element` (it's 6th because array indices start at 0 in Java, like most languages except MATLAB).
+
+It's likely that you won't have to do this but rather you will want to repeat an action on each element in an array (ie you'll want to loop over each element in the array).
+
+If you don't know the length of an array, you can get it by using `.length` like so:
+```Java
+int length = arrayOfIntegers.length;
+```
+In our case the variable `length` will now equal `15`.
+
+To loop over each element in an array, the "traditional" way is to use a standard `for` loop:
+```Java
+for (int i = 0; i < arrayOfIntegers.length; i ++) {
+    int element = arrayOfIntegers[i];
+    // Do something with element
+}
+```
+However, Java offers a much neater way of doing this using a for loop:
+```Java
+for (int element : arrayOfIntegers) {
+    // Do something with element
+}
+```
+This is essentially just short-hand for the previous, more traditional, `for` loop but reads much better. It's essentially saying "for every integer, which we shall call `element`, that is in `arrayOfIntegers`... do this".
+
 ## Input/Output From/To Terminal
 Programs running on a computer use what are called "streams" to deal with input and output. When writing a program to run in the terminal, there are three main streams: "in", "out" and "err". In sends what the user types into the terminal to the program, out sends what the program outputs to the terminal and err sends error messages from the program to the terminal (normally highlighted red when shown to the user).
 
