@@ -97,6 +97,7 @@ smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, sweepResults);
 
 Alternatively you can provide your own code to be run on each measurement acquisition:
 ```Java
+// Number is the measurement number, point is an IVPoint
 smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
     System.out.printf(
         "Measurement number %d: V = %f V, I = %f A\n",
