@@ -151,6 +151,82 @@ double voltage = smu.getVoltage(1);
 ```
 As we can see, you specify which channel by use of a number. These channel numbers start at 0. If you do not specify the channel number, `JISA` will default to the first channel (ie channel 0).
 
+## Sweeps with MCSMUs
+You can perform individual sweeps much as before, again specifying the channel number to sweep. However, you can now also perform multi-channel sweeps. Since the configuration of such a sweep is more complex, we end up using `SMU.Sweep` objects to first configure the sweep then execute it.
+
+These can come in two forms:
+1. Nested Sweeps
+2. Combo Sweeps
+
+A nested sweep is when you specify n individual sweeps and they are run in a nested structure. That is to say, for each step in the first sweep, the second sweep is run and so on. A combo sweep is simply a number of sweeps (of equal length) run in unison. To initialise a nested sweep you do the following:
+```Java
+SMU.Sweep sweep = smu.createNestedSweep();
+```
+and to initialise a combo sweep:
+```Java
+SMU.Sweep sweep = smu.createComboSweep();
+```
+Now we can use the `SMU.Sweep` object `sweep` to input the parameters of each sweep, much like you would for a normal sweep on a single channel:
+```Java
+sweep.addLinearSweep(
+  int        // channel number,
+  SMU.Source // source mode [VOLTAGE or CURRENT]
+  double     // start value
+  double     // end value
+  int        // number of steps
+  int        // delay (in milli-seconds)
+  boolean    // sweep forwards and back again?
+);
+
+sweep.addLogarithmicSweep(
+  int        // channel number,
+  SMU.Source // source mode [VOLTAGE or CURRENT]
+  double     // start value
+  double     // end value
+  int        // number of steps
+  int        // delay (in milli-seconds)
+  boolean    // sweep forwards and back again?
+);
+
+sweep.addSweep(
+  int        // channel number,
+  SMU.Source // source mode [VOLTAGE or CURRENT]
+  double[]   // array of values to use
+  int        // delay (in milli-seconds)
+  boolean    // sweep forwards and back again?
+);
+```
+When you have configured all the sweeps to run in your multi-channel sweep you can execute it by calling `run()`:
+```Java
+MCIVPoint[] points = sweep.run();
+```
+Note that the array it returns is now an array of `MCIVPoint` objects instead of `IVPoint` objects. The difference is that each `MCIVPoint` objects contains an `IVPoint` object per channel used in the sweep. You can get the `IVPoint` object for a given channel by use of `getChannel(...)` like so:
+```Java
+for (MCIVPoint point : points) {
+
+    // Use getChannel(...) to access each channel's data-point:
+    IVPoint channel0 = point.getChannel(0);
+    IVPoint channel1 = point.getChannel(1);
+
+    // You can extract voltage and current just like before
+    double voltage0  = channel0.voltage;
+    double current0  = channel0.current;
+    double voltage1  = channel1.voltage;
+    double current1  = channel1.current;
+}
+```
+You can also just get the voltage and current values in a single line each like so:
+```Java
+for (MCIVPoint point : points) {
+
+    double voltage0  = point.getChannel(0).voltage;
+    double current0  = point.getChannel(0).current;
+    double voltage1  = point.getChannel(1).voltage;
+    double current1  = point.getChannel(1).current;
+
+}
+```
+
 ## Treating a Single MCSMU as Separate SMUs
 Another way of using the different channels on an `MCSMU` through `JISA` is to treat each channel as its own "virtual" single-channel `SMU`. This is done by use of the `getChannel(...)` method like so:
 ```Java
@@ -196,3 +272,13 @@ smu2.doLinearSweep(...);
 ```
 That is to say that you only need to change those three lines at the top, the bulk of your code remains the same.
 
+## Treating Multiple SMUs as a Single MCSMU
+It is also conceivable that you might want to do the reverse of what we did in the previous section: to treat multiple `SMU` instruments as a single `MCSMU` (ie pretend that n individual SMUs are actually one SMU with n channels). This can be achieved by use of the `SMUCluster` class like so:
+```Java
+SMU   smu1 = new K2450(new GPIBAddress(0,14));
+SMU   smu2 = new K236(new GPIBAddress(0,15));
+MCSMU smu3 = new K2600(new GPIBAddress(0,16));
+
+MCSMU combined = new SMUCluster(smu1, smu2, smu3);
+```
+In the above example we have combined three SMUs into a single virtual SMU called `combined`. K2600 is a multi-channel SMU with two channels. The result is that the `combined` SMU has 4 channels. The first is `smu1`, the second is `smu2` and the third and fourth are the two channels of `smu3`.
