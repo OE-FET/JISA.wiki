@@ -226,6 +226,30 @@ for (MCIVPoint point : points) {
 
 }
 ```
+Much like with a single-channel sweep you can specify something to happen on each step of the sweep by specifying it as an argument of `run()`:
+```Java
+sweep.run((number, point) - > {
+    System.out.printf("Channel 0 I = %e A, Channel 2 V = %e V\n",
+        point.getChannel(0).current,
+        point.getChannel(2).voltage
+    );
+});
+```
+Or you can simply give it a `ResultList` object as before to update with each measurement as it is acquired. Such an object should have a voltage and current column for each channel the SMU has (regardless of how many you are actually using in the sweep). So for a 3-channel SMU:
+```Java
+ResultList results = new ResultList(
+    "Voltage 0", "Current 0",
+    "Voltage 1", "Current 1",
+    "Voltage 2", "Current 2"
+);
+results.setUnits(
+    "V", "A",
+    "V", "A",
+    "V", "A"
+);
+
+sweep.run(results);
+```
 
 ## Treating a Single MCSMU as Separate SMUs
 Another way of using the different channels on an `MCSMU` through `JISA` is to treat each channel as its own "virtual" single-channel `SMU`. This is done by use of the `getChannel(...)` method like so:
