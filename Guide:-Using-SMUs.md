@@ -200,7 +200,7 @@ When you have configured all the sweeps to run in your multi-channel sweep you c
 ```Java
 MCIVPoint[] points = sweep.run();
 ```
-Note that the array it returns is now an array of `MCIVPoint` objects instead of `IVPoint` objects. The difference is that each `MCIVPoint` objects contains an `IVPoint` object per channel used in the sweep. You can get the `IVPoint` object for a given channel by use of `getChannel(...)` like so:
+Note that the array it returns is now an array of `MCIVPoint` objects instead of `IVPoint` objects. The difference is that each `MCIVPoint` objects contains an `IVPoint` object for each SMU channel. You can get the `IVPoint` object for a given channel by use of `getChannel(...)` like so:
 ```Java
 for (MCIVPoint point : points) {
 
