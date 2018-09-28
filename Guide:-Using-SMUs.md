@@ -2,7 +2,7 @@
 This is a guide to using the standard implementation of SMUs within JISA, including Multi-Channel SMUs. Specifically, we shall cover:
 * Operating Principles
 * Sweeps
-* Differences for Multi-Channel SMUs
+* Multi-Channel SMU Basics
 * Treating a Single MCSMU as Separate SMUs
 * Treating Multiple SMUs as a Single MCSMU
 * Multi-Channel Sweeps
@@ -129,3 +129,70 @@ IVPoint[] points = smu.doSweep(
   [onUpdate]
 );
 ```
+
+## Multi-Channel SMU Basics
+SMUs with multiple channels have a somewhat obvious difference to a regular SMU: they have multiple channels. *SHOCKING*. Because of this, drivers based off the `MCMSU` class (ie multi-channel SMU) allow you to specify which channel you want to perform any of the standard SMU actions defined previously on. For example:
+```Java
+// Set first channel to source 5 V
+smu.setVoltage(0, 5.0);
+
+// Set second channel to source 50 mA
+smu.setCurrent(1, 50e-3);
+
+// Turn on both channels
+smu.turnOn(0);
+smu.turnOn(1);
+
+// Get the current on the first channel
+double current = smu.getCurrent(0);
+
+// Get the voltage on the second channel
+double voltage = smu.getVoltage(1);
+```
+As we can see, you specify which channel by use of a number. These channel numbers start at 0. If you do not specify the channel number, `JISA` will default to the first channel (ie channel 0).
+
+## Treating a Single MCSMU as Separate SMUs
+Another way of using the different channels on an `MCSMU` through `JISA` is to treat each channel as its own "virtual" single-channel `SMU`. This is done by use of the `getChannel(...)` method like so:
+```Java
+SMU smu1 = multiSMU.getChannel(0);
+SMU smu2 = multiSMU.getChannel(1);
+```
+So in this case, using `smu1` will actually translate to controlling channel 0 on `multiSMU` and `smu2` the same with channel 1.
+
+The reasoning behind this is that if you had a number of SMUs in your set-up that at some point get replaced by a single multiple-channel SMU, you can swap them out without having to change the bulk of your code. That is, as far as your program is concerned they still are separate instruments.
+
+For example, if we had an experiment that used two Keithley 2450s:
+```Java
+SMU smu1 = new K2450(new GPIBAddress(0,14));
+SMU smu2 = new K2450(new GPIBAddress(0,15));
+
+smu1.setVoltage(0.5);
+smu2.setCurrent(50e-3);
+
+smu1.turnOn();
+smu2.turnOn();
+
+smu1.doLinearSweep(...);
+smu2.doLinearSweep(...);
+
+// etc...
+```
+But then your two SMUs get replaced by a single Keithley 2600, you can simply do this:
+```Java
+MCSMU mcSMU = new K2600(new GPIBAddress(0,15));
+SMU   smu1  = mcSMU.getChannel(0);
+SMU   smu2  = mcSMU.getChannel(1);
+
+smu1.setVoltage(0.5);
+smu2.setCurrent(50e-3);
+
+smu1.turnOn();
+smu2.turnOn();
+
+smu1.doLinearSweep(...);
+smu2.doLinearSweep(...);
+
+// etc...
+```
+That is to say that you only need to change those three lines at the top, the bulk of your code remains the same.
+
