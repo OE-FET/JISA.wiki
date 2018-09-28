@@ -60,7 +60,7 @@ smu.doLinearSweep(...);
 smu.doLogarithmicSweep(...);
 smu.doSweep(...);
 ```
-These largely do what they say on the tin. Let's take a look at them one-by-one:
+These largely do what they say on the tin. Let's take a look at one of them:
 ```Java
 IVPoint[] p = smu.doLinearSweep(
   SMU.Source source, 
@@ -104,4 +104,28 @@ smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
         number, point.voltage, point.current
     );
 });
+```
+
+All of this similarly applies to the two other sweep methods:
+```Java
+// Performs a logarithmic sweep
+IVPoint[] points = smu.doLogarithmicSweep(
+  SMU.Source sourceType,
+  double     startValue,
+  double     endValue,
+  int        numberOfSteps,
+  int        delayTime,
+  boolean    forwardsAndBackwards?,
+  [onUpdate]
+);
+```
+```Java
+// Performs a sweep using points in the "values" array
+IVPoint[] points = smu.doSweep(
+  SMU.Source sourceType,
+  double[]   values
+  int        delayTime,
+  boolean    forwardsAndBackwards?,
+  [onUpdate]
+);
 ```
