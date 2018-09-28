@@ -1,6 +1,6 @@
 # Reference: Multi-Channel SMU (MCSMU)
 ```Java
-public abstract class SMU extends VISADevice
+public abstract class MCSMU extends SMU
 ```
 Abstract class to define the standard functionality of source measure units with multiple channels.
 ***
