@@ -94,3 +94,13 @@ sweepResults.setUnits("V", "A");
 // Do the sweep, putting results in "sweepResults" as they are acquired.
 smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, sweepResults);
 ```
+
+Alternatively you can provide your own code to be run on each measurement acquisition:
+```Java
+smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
+    System.out.printf(
+        "Measurement number %d: V = %f V, I = %f A\n",
+        number, point.voltage, point.current
+    );
+});
+```
