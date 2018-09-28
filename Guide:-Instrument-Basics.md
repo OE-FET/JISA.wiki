@@ -56,16 +56,16 @@ System.out.printf(                                       // Output the voltage a
     voltage                                              //
 );                                                       //
                                                          //
-SMU.DataPoint[] points = smu.doLinearSweep(              // Instruct the SMU to perform a linear sweep
+IVPoint[] points = smu.doLinearSweep(                    // Instruct the SMU to perform a linear sweep
     SMU.Source.VOLTAGE,                                  // of voltage from 0 V to 20 V in 10 steps
     0,                                                   // with a 500 ms delay before each measurement.
     20,                                                  //
-    10,                                                  // Returns data as an array of SMU.DataPoint objects
+    10,                                                  // Returns data as an array of IVPoint objects
     500,                                                 // each containing a current and voltage value
     false                                                // "false" indicates sweep is one-way
 );                                                       //
                                                          //
-for (SMU.DataPoint point : points) {                     // Loop through each data point in the returned array
+for (IVPoint point : points) {                           // Loop through each data point in the returned array
                                                          //
     System.out.printf(                                   // Output the data point to the terminal
         "A current of %e flows under a bias of %e V\n",  //
@@ -211,8 +211,8 @@ thus allowing you to control each channel as if it was a separate SMU. The obvio
 SMU smu1 = new K2450(new GPIBAddress(0,15));
 SMU smu2 = new K236(new GPIBAddress(0,16));
 
-SMU.DataPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-SMU.DataPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+IVPoint [] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+IVPoint [] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 would only need to change to:
 ```Java
@@ -220,8 +220,8 @@ MCSMU smu  = new K2600(new GPIBAddress(0,14));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);
 
-SMU.DataPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-SMU.DataPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+IVPoint [] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+IVPoint [] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 
 ### Petty, vengeful comment about Python
