@@ -32,7 +32,7 @@ So important to points to remember:
 * Setting voltage or current will cause it to switch to that source mode and disregard any previous `setVoltage`/`setCurrent` calls
 * Nothing will be output until the SMU has been put in an "on" state, regardless of whether the SMU in question actually has this ability in hardware.
 
-Measuring either voltage or current is performed using the `getVoltage()` and `getCurrent` methods like so:
+Measuring either voltage or current is performed using the `getVoltage()` and `getCurrent()` methods like so:
 ```Java
 double voltage = smu.getVoltage();
 double current = smu.getCurrent();
