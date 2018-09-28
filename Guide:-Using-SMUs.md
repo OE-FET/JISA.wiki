@@ -74,7 +74,7 @@ IVPoint[] p = smu.doLinearSweep(
 ```
 This method will perform a linear sweep starting at `min`, taking `nSteps` steps up to `max` waiting for `delayTime` milliseconds before taking a measurement each time. Then if `bothDirections` is set to `true` it will do the same again but backwards from `max` to `min`. Optionally, you can specify something to be run each time a measurement is taken by use of the `onUpdate` argument.
 
-The method returns an array of `SMU.DataPoint[]` objects which each contain a voltage-current pair of values. For example, let's do a sweep of voltage from 0 V to 20 V in 10 steps then back again with a 500 ms delay time at each step:
+The method returns an array of `IVPoint[]` objects which each contain a voltage-current pair of values. For example, let's do a sweep of voltage from 0 V to 20 V in 10 steps then back again with a 500 ms delay time at each step:
 ```Java
 IVPoint[] points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true);
 ```
@@ -166,7 +166,7 @@ and to initialise a combo sweep:
 ```Java
 MCSMU.Sweep sweep = smu.createComboSweep();
 ```
-Now we can use the `SMU.Sweep` object `sweep` to input the parameters of each sweep, much like you would for a normal sweep on a single channel:
+Now we can use the `MCSMU.Sweep` object `sweep` to input the parameters of each sweep, much like you would for a normal sweep on a single channel:
 ```Java
 sweep.addLinearSweep(
   int        // channel number,
