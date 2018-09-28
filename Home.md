@@ -27,8 +27,8 @@ double current2 = smu2.getCurrent();
 
 // Sweep voltage from 0 V to 10 V in 5 steps and then back again 
 // with a 500 ms delay each time
-SMU.DataPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
-SMU.DataPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+IVPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 
 In the example above, we have told both the K2450 and K236 to source 5 V and measure the resulting current before performing linear sweeps in voltage from 0 V to 10 V in 5 steps. This is done using identical method calls on both despite the fact that the K236 and K2450 will implement these actions using fundamentally different approaches.
