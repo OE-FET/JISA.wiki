@@ -285,7 +285,7 @@ In the above example we have combined three SMUs into a single virtual SMU calle
 
 This structure is to allow for two things. The first is the reverse of the previous splitting an `MCSMU` into several `SMU` objects: if you have a multi-channel SMU that at some point gets replaced with separate SMUs, you can just use this `SMUCluster` object to carry on as if your separate SMUs are still a single SMU, thus allowing your code to continue working without serious modification. The second is that it allows you to perform multi-channel sweeps using separate SMUs, since `SMUCluster` is derived `MCSMU`, you can use exactly the same principles as set out in the MCSMU sweep section, ie:
 ```Java
-MCMSU.Sweep sweep = cluster.createNestedSweep();
+MCMSU.Sweep sweep = combined.createNestedSweep();
 
 sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 20, 10, 500, true);
 sweep.addLinearSweep(1, SMU.Source.CURRENT, 0, 50e-3, 5, 750, true);
