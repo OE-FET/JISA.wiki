@@ -85,3 +85,12 @@ for (IVPoint point : points) {
   double current = point.current;
 } 
 ```
+
+Perhaps a simpler way of handling sweep results is to use a `ResultList` object. By passing a two-column `ResultList` as the `onUpdate` parameter, the program will add each data-point as it is recorded to the `ResultList`, with voltage in the first column and current in the second.
+```Java
+ResultList sweepResults = new ResultList("Voltage", "Current");
+sweepResults.setUnits("V", "A");
+
+// Do the sweep, putting results in "sweepResults" as they are acquired.
+smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, sweepResults);
+```
