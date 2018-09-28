@@ -152,7 +152,7 @@ double voltage = smu.getVoltage(1);
 As we can see, you specify which channel by use of a number. These channel numbers start at 0. If you do not specify the channel number, `JISA` will default to the first channel (ie channel 0).
 
 ## Sweeps with MCSMUs
-You can perform individual sweeps much as before, again specifying the channel number to sweep. However, you can now also perform multi-channel sweeps. Since the configuration of such a sweep is more complex, we end up using `SMU.Sweep` objects to first configure the sweep then execute it.
+You can perform individual sweeps much as before, again specifying the channel number to sweep. However, you can now also perform multi-channel sweeps. Since the configuration of such a sweep is more complex, we end up using `MCSMU.Sweep` objects to first configure the sweep then execute it.
 
 These can come in two forms:
 1. Nested Sweeps
@@ -160,11 +160,11 @@ These can come in two forms:
 
 A nested sweep is when you specify n individual sweeps and they are run in a nested structure. That is to say, for each step in the first sweep, the second sweep is run and so on. A combo sweep is simply a number of sweeps (of equal length) run in unison. To initialise a nested sweep you do the following:
 ```Java
-SMU.Sweep sweep = smu.createNestedSweep();
+MCSMU.Sweep sweep = smu.createNestedSweep();
 ```
 and to initialise a combo sweep:
 ```Java
-SMU.Sweep sweep = smu.createComboSweep();
+MCSMU.Sweep sweep = smu.createComboSweep();
 ```
 Now we can use the `SMU.Sweep` object `sweep` to input the parameters of each sweep, much like you would for a normal sweep on a single channel:
 ```Java
@@ -282,3 +282,13 @@ MCSMU smu3 = new K2600(new GPIBAddress(0,16));
 MCSMU combined = new SMUCluster(smu1, smu2, smu3);
 ```
 In the above example we have combined three SMUs into a single virtual SMU called `combined`. K2600 is a multi-channel SMU with two channels. The result is that the `combined` SMU has 4 channels. The first is `smu1`, the second is `smu2` and the third and fourth are the two channels of `smu3`.
+
+This structure is to allow for two things. The first is the reverse of the previous splitting an `MCSMU` into several `SMU` objects: if you have a multi-channel SMU that at some point gets replaced with separate SMUs, you can just use this `SMUCluster` object to carry on as if your separate SMUs are still a single SMU, thus allowing your code to continue working without serious modification. The second is that it allows you to perform multi-channel sweeps using separate SMUs, since `SMUCluster` is derived `MCSMU`, you can use exactly the same principles as set out in the MCSMU sweep section, ie:
+```Java
+MCMSU.Sweep sweep = cluster.createNestedSweep();
+
+sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 20, 10, 500, true);
+sweep.addLinearSweep(1, SMU.Source.CURRENT, 0, 50e-3, 5, 750, true);
+
+MCIVPoint[] points = sweep.run();
+```
