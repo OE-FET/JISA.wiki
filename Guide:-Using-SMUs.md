@@ -63,13 +63,13 @@ smu.doSweep(...);
 These largely do what they say on the tin. Let's take a look at one of them:
 ```Java
 IVPoint[] p = smu.doLinearSweep(
-  SMU.Source source, 
-  double     min, 
-  double     max, 
-  int        nSteps, 
-  int        delayTime, 
-  boolean    bothDirections, 
-  [onUpdate]
+  SMU.Source // Source mode for the sweep (VOLTAGE or CURRENT) 
+  double     // Start value for the source 
+  double     // End value for the source 
+  int        // Number of steps in sweep 
+  int        // Time to wait before each measurement (in milliseconds)
+  boolean    // Sweep back after sweeping forwards? 
+  [onUpdate] // What to do when each measurement is acquired
 );
 ```
 This method will perform a linear sweep starting at `min`, taking `nSteps` steps up to `max` waiting for `delayTime` milliseconds before taking a measurement each time. Then if `bothDirections` is set to `true` it will do the same again but backwards from `max` to `min`. Optionally, you can specify something to be run each time a measurement is taken by use of the `onUpdate` argument.
@@ -110,23 +110,23 @@ All of this similarly applies to the two other sweep methods:
 ```Java
 // Performs a logarithmic sweep
 IVPoint[] points = smu.doLogarithmicSweep(
-  SMU.Source sourceType,
-  double     startValue,
-  double     endValue,
-  int        numberOfSteps,
-  int        delayTime,
-  boolean    forwardsAndBackwards?,
-  [onUpdate]
+  SMU.Source // Source mode (VOLTAGE/CURRENT),
+  double     // Start value for source
+  double     // End value for source
+  int        // Number of steps
+  int        // Delay time in milliseconds
+  boolean    // Sweep from start->end then end->start?
+  [onUpdate] // What to do on each measurement
 );
 ```
 ```Java
 // Performs a sweep using points in the "values" array
 IVPoint[] points = smu.doSweep(
-  SMU.Source sourceType,
-  double[]   values
-  int        delayTime,
-  boolean    forwardsAndBackwards?,
-  [onUpdate]
+  SMU.Source // Source mode
+  double[]   // Array of values for source
+  int        // Delay time in milliseconds
+  boolean    // Sweep back to start afterwards?
+  [onUpdate] // What to do after each measurement
 );
 ```
 
