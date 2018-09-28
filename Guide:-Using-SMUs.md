@@ -100,7 +100,7 @@ Alternatively you can provide your own code to be run on each measurement acquis
 // Number is the measurement number, point is an IVPoint
 smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
     System.out.printf(
-        "Measurement number %d: V = %f V, I = %f A\n",
+        "Measurement number %d: V = %e V, I = %e A\n",
         number, point.voltage, point.current
     );
 });
