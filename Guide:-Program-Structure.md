@@ -3,7 +3,7 @@ Java is a completely object-oriented language. So-much-so that absolutely everyt
 ```Java
 public class Main {
 
-  public static void main() {
+  public static void main(String[] args) {
 
     // Code goes here
 
@@ -21,7 +21,7 @@ public class Main {
     // Code goes here
   }
 
-  public static void main() {
+  public static void main(String[] args) {
 
     try {
       run();
@@ -68,7 +68,7 @@ public class Main {
   }
 
   // How wonderful
-  public static void main() {
+  public static void main(String[] args) {
 
     try {
       run();
