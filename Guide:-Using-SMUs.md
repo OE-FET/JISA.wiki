@@ -316,3 +316,31 @@ sweep.addLinearSweep(1, SMU.Source.CURRENT, 0, 50e-3, 5, 750, true);
 
 MCIVPoint[] points = sweep.run();
 ```
+
+## Example Program: Sweeping a Resistor
+
+This is a very basic program that sweeps current on a resistor, plotting the results in real time.
+```java
+public class Main extends GUI {
+
+    public static void run() throws Exception {
+
+        SMU        smu  = new K2450(new GPIBAddress(0,15));
+        ResultList list = new ResultList("Voltage", "Current");
+        list.setUnits("V", "A");
+
+        Table table = new Table("Table of Results", list);
+        Plot  plot  = new Plot("Plot of Results", list);
+        Grid  grid  = new Grid("Results", table, plot);
+        
+        grid.show();
+
+        smu.doLinearSweep(SMU.Source.CURRENT, 0, 50e-3, 10, 500, true, list);
+        smu.turnOff();
+
+    }
+
+    public static void main() {
+        try { run(); } catch (Exception e) { Util.exceptionHandler(e); }
+    }
+```
