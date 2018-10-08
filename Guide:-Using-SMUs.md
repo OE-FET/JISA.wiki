@@ -104,6 +104,7 @@ smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
     );
 });
 ```
+Note that anything run from the `onUpdate` parameter will run on a separate thread, thus the sweep will not wait until it has finished before continuing. 
 
 All of this similarly applies to the two other sweep methods:
 ```Java
