@@ -22,6 +22,7 @@ sys.path.append("JISA.jar")
 from JISA.Addresses import GPIBAddress
 from JISA.Devices import K2450
 from JISA.Devices import SMU
+from JISA.Experiment import ResultList
 
 smu = K2450(GPIB(0,15))
 
@@ -30,10 +31,15 @@ smu.setCurrent(50e-3)
 smu.turnOn()
 voltage = smu.getVoltage()
 
-points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, 1)
+list = ResultList(["Voltage", "Current"])
+list.setUnits(["V", "A"])
+
+points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, 1, list)
 
 for p in points:
     v = p.voltage
     i = p.current
+
+list.outputTable()
 ```
 Congrats! Now you can use my lovely library in one of my least favourite languages!
