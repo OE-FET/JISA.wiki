@@ -335,8 +335,17 @@ public class Main extends GUI {
         
         grid.show();
 
-        smu.doLinearSweep(SMU.Source.CURRENT, 0, 50e-3, 10, 500, true, list);
-        smu.turnOff();
+        smu.doLinearSweep(
+            SMU.Source.CURRENT, // Sweep current
+            0,                  // Start current
+            50e-3,              // End current
+            10,                 // No. steps each way
+            500,                // Delay time, ms
+            true,               // Sweep forwards then back again
+            list                // Put results in list
+        );
+
+        smu.turnOff();          // Turn off when done
 
     }
 
