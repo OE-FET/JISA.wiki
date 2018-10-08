@@ -103,6 +103,14 @@ K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
 K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
 
+Alternatively, if you wish to use a GUI, you can call the `VISA.browseVISA()` method (more info in [GUI Basics](./Guide:-GUI-Basics)) to open a VISA Instrument selection dialogue:
+```java
+InstrumentAddress address = GUI.browseVISA();
+System.out.printf("You chose: %s", address == null ? "Nothing" : address.getVISAAddress);
+```
+
+![](https://i.imgur.com/sDp1e77.png)
+
 ## VISA and VISADevice classes
 The class `VISA` is completely static. Its purpose is to provide access to the native VISA library on the system, but wrapping it in a Java-friendly way. In general, you should never need to use/read/change this class, with the only exception being `VISA.getInstruments()`.
 
