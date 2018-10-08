@@ -30,3 +30,4 @@ smu.setCurrent(50e-3)
 smu.turnOn()
 voltage = smu.getVoltage()
 ```
+Congrats! Now you can use my lovely library in one of my least favourite languages!
