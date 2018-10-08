@@ -20,8 +20,7 @@ import sys
 sys.path.append("JISA.jar")
 
 from JISA.Addresses import GPIBAddress
-from JISA.Devices import K2450
-from JISA.Devices import SMU
+from JISA.Devices import SMU, K2450
 from JISA.Experiment import ResultList
 
 smu = K2450(GPIB(0,15))
