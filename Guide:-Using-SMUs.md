@@ -279,7 +279,7 @@ smu2.doLinearSweep(...);
 ```
 But then your two SMUs get replaced by a single Keithley 2600, you can simply do this:
 ```Java
-MCSMU mcSMU = new K2600(new GPIBAddress(0,15));
+MCSMU mcSMU = new K2600B(new GPIBAddress(0,15));
 SMU   smu1  = mcSMU.getChannel(0);
 SMU   smu2  = mcSMU.getChannel(1);
 
