@@ -46,6 +46,7 @@ import JISA.Experiment.*;
 import JISA.GUI.*;
 import JISA.VISA.*;
 ```
+This is already included for you if you use the project template.
 
 ## Static, Class-Wide Variables
 Sometimes you will have a variable or object that you need to be able to access across multiple different functions. To do this, just declare it in the class instead of your method like so:
