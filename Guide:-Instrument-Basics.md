@@ -106,7 +106,7 @@ K2450 smu = new K2450(new GPIBAddress(0, 15));
 Alternatively, if you wish to use a GUI, you can call the `VISA.browseVISA()` method (more info in [GUI Basics](./Guide:-GUI-Basics)) to open a VISA Instrument selection dialogue:
 ```java
 InstrumentAddress address = GUI.browseVISA();
-System.out.printf("You chose: %s", address == null ? "Nothing" : address.getVISAAddress);
+System.out.printf("You chose: %s", address == null ? "Nothing" : address.getVISAAddress());
 ```
 
 ![](https://i.imgur.com/sDp1e77.png)
