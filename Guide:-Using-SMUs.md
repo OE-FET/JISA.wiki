@@ -321,44 +321,48 @@ MCIVPoint[] points = sweep.run();
 
 This is a very basic program that sweeps current on a resistor, plotting the results in real time.
 ```java
-import JISA.*;
 import JISA.GUI.*;
 import JISA.Devices.*;
 import JISA.Addresses.*;
 import JISA.Experiment.*;
+import JISA.*;
 
 public class Main extends GUI {
 
     public static void run() throws Exception {
 
-        SMU        smu  = new K2450(new GPIBAddress(0,15));
+        SMU        smu  = new K2450(new GPIBAddress(0, 15));
         ResultList list = new ResultList("Voltage", "Current");
         list.setUnits("V", "A");
 
         Table table = new Table("Table of Results", list);
         Plot  plot  = new Plot("Plot of Results", list);
         Grid  grid  = new Grid("Results", table, plot);
-        
+
         grid.show();
 
         smu.doLinearSweep(
-            SMU.Source.CURRENT,    // Sweep current
-            0,                     // Start current
-            50e-3,                 // End current
-            10,                    // No. steps each way
-            500,                   // Delay time, ms
-            true,                  // Sweep forwards then back again
-            list                   // Put results in list
+                SMU.Source.CURRENT,    // Sweep current
+                0,                     // Start current
+                50e-3,                 // End current
+                10,                    // No. steps each way
+                500,                   // Delay time, ms
+                true,                  // Sweep forwards then back again
+                list                   // Put results in list
         );
 
-        smu.turnOff();             // Turn off when done
- 
-        list.output("results.csv") // Output results to CSV file
+        smu.turnOff();                 // Turn off when done
+
+        list.output("results.csv");    // Output results to CSV file
 
     }
 
     public static void main() {
-        try { run(); } catch (Exception e) { Util.exceptionHandler(e); }
+        try {
+            run();
+        } catch (Exception e) {
+            Util.exceptionHandler(e);
+        }
     }
 
 }
