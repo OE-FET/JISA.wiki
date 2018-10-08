@@ -44,3 +44,13 @@ list.outputTable()
 list.output("file.csv")
 ```
 Congrats! Now you can use my lovely library in one of my least favourite languages!
+
+## Running Your Code
+Make sure to run your code using the Jython interpreter, not a standard Python interpreter.
+```bash
+jython code.py 
+```
+On Windows:
+```bash
+C:\jython2.7.0\bin\jython code.py
+```
