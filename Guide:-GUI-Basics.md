@@ -300,8 +300,8 @@ You can also ask for confirmation with `confirmWindow(...)` like so:
 boolean result = GUI.confirmWindow("Window Title", "Message Title", "Message Content");
 
 if (result) {
-    // User pressed "yes"
+    // User pressed "Okay"
 } else {
-    // User pressed "no"
+    // User pressed "Cancel"
 }
 ```
