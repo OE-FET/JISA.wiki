@@ -1,0 +1,32 @@
+# Using JISA in Python
+It is possible to use the `JISA` library in Python instead of Java by use of "Jython".
+
+Jython is a python interpreter written in Java, thus it allows you to use Java classes inside your python code.
+
+You can download Jython from here:
+
+http://www.jython.org/
+
+## What to Write
+Make sure you have a copy of JISA.jar, then you can do the following:
+```python
+import sys
+sys.path.append("/path/to/JISA.jar")
+```
+
+Now you can use `JISA` in Python!
+```python
+import sys
+sys.path.append("JISA.jar")
+
+from JISA.Addresses import GPIBAddress
+from JISA.Devices import K2450
+from JISA.Devices import SMU
+
+smu = K2450(GPIB(0,15))
+
+smu.turnOff()
+smu.setCurrent(50e-3)
+smu.turnOn()
+voltage = smu.getVoltage()
+```
