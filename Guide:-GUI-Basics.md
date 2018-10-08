@@ -281,7 +281,7 @@ After pressing the button:
 
 ![](https://i.imgur.com/X1Ixz27.png)
 
-## Alert Windows
+## Dialogue Boxes
 Fancy making your application work like a mid-2000s website with endless pop-ups? Well then, look no further! You can make a variety of different dialog alert boxes pop-up very simply by use of the `GUI` class like so:
 ```java
 // Error message
@@ -347,3 +347,13 @@ if (result) {
     </tr>
     </tbody>
 </table>
+
+You can also use the `GUI` class to create a browser window to select a VISA instrument like so:
+```java
+InstrumentAddress address = GUI.browseVISA();
+```
+This will create a window that looks like:
+
+![](https://i.imgur.com/sDp1e77.png)
+
+Clicking on one of the `Select >` buttons will return the VISA address object of that instrument. Clicking `cancel` will cause it to return `null`.
