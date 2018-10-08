@@ -321,6 +321,11 @@ MCIVPoint[] points = sweep.run();
 
 This is a very basic program that sweeps current on a resistor, plotting the results in real time.
 ```java
+import JISA.GUI.*;
+import JISA.Devices.*;
+import JISA.Addresses.*;
+import JISA.Experiment.*;
+
 public class Main extends GUI {
 
     public static void run() throws Exception {
