@@ -357,7 +357,7 @@ public class Main extends GUI {
 
     }
 
-    public static void main() {
+    public static void main(String[] args) {
         try {
             run();
         } catch (Exception e) {
