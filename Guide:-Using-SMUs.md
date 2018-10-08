@@ -129,6 +129,7 @@ IVPoint[] points = smu.doSweep(
   [onUpdate] // What to do after each measurement
 );
 ```
+> Pulsed sweeps coming soon
 
 ## Multi-Channel SMU Basics
 SMUs with multiple channels have a somewhat obvious difference to a regular SMU: they have multiple channels. *SHOCKING*. Because of this, drivers based off the `MCMSU` class (ie multi-channel SMU) allow you to specify which channel you want to perform any of the standard SMU actions defined previously on. For example:
