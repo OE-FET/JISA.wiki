@@ -6,6 +6,7 @@
 5. [Result Handling Basics](./Guide:-Result-Handling-Basics)
 6. [GUI Basics](./Guide:-GUI-Basics)
 7. [Using SMUs](./Guide:-Using-SMUs)
+8. [Using JISA in Python](./Guide:-Using-JISA-in-Python)
 
 ## References
 1. [SMU](./Reference:-SMU)
