@@ -41,5 +41,6 @@ for p in points:
     i = p.current
 
 list.outputTable()
+list.output("file.csv")
 ```
 Congrats! Now you can use my lovely library in one of my least favourite languages!
