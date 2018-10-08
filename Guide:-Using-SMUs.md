@@ -301,11 +301,11 @@ It is also conceivable that you might want to do the reverse of what we did in t
 ```Java
 SMU   smu1 = new K2450(new GPIBAddress(0,14));
 SMU   smu2 = new K236(new GPIBAddress(0,15));
-MCSMU smu3 = new K2600(new GPIBAddress(0,16));
+MCSMU smu3 = new K2600B(new GPIBAddress(0,16));
 
 MCSMU combined = new SMUCluster(smu1, smu2, smu3);
 ```
-In the above example we have combined three SMUs into a single virtual SMU called `combined`. K2600 is a multi-channel SMU with two channels. The result is that the `combined` SMU has 4 channels. The first is `smu1`, the second is `smu2` and the third and fourth are the two channels of `smu3`.
+In the above example we have combined three SMUs into a single virtual SMU called `combined`. K2600B is a multi-channel SMU with two channels. The result is that the `combined` SMU has 4 channels. The first is `smu1`, the second is `smu2` and the third and fourth are the two channels of `smu3`.
 
 This structure is to allow for two things. The first is the reverse of the previous splitting an `MCSMU` into several `SMU` objects: if you have a multi-channel SMU that at some point gets replaced with separate SMUs, you can just use this `SMUCluster` object to carry on as if your separate SMUs are still a single SMU, thus allowing your code to continue working without serious modification. The second is that it allows you to perform multi-channel sweeps using separate SMUs, since `SMUCluster` is derived from `MCSMU`, you can use exactly the same principles as set out in the MCSMU sweep section, ie:
 ```Java
