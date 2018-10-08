@@ -359,4 +359,6 @@ public class Main extends GUI {
     public static void main() {
         try { run(); } catch (Exception e) { Util.exceptionHandler(e); }
     }
+
+}
 ```
