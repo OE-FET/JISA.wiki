@@ -52,5 +52,5 @@ jython code.py
 ```
 On Windows:
 ```bash
-C:\jython2.7.0\bin\jython code.py
+C:\jython2.7.0\bin\jython.exe code.py
 ```
