@@ -26,7 +26,6 @@ smu.turnOff();
 smu.setCurrent(50e-3);
 smu.turnOn();
 ```
-This is despite the fact the a Keithley 236 SMU would ordinarily output immedately. For this model of SMU this functionality is being simulated by software which makes sure the SMU itself is configured to output 0 until it is switched on at which point the configuration stored in the program is written to the device to make it output. Conversely, a Keithley 2450 has an in-built on/off switch for its output and actually behaves this way on the hardware level.
 
 So important to points to remember:
 * Setting voltage or current will cause it to switch to that source mode and disregard any previous `setVoltage`/`setCurrent` calls
