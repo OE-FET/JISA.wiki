@@ -8,10 +8,12 @@ The first thing to do is to download the Java Development Kit (JDK). How you do 
 
 ### 1.1 Windows
 For Windows users the easiest method will probably be to download this handily packaged openJDK installer from here:
+
 https://github.com/ojdkbuild/ojdkbuild/releases/download/10.0.2-1/java-10-openjdk-10.0.2-1.b13.ojdkbuild.windows.x86_64.msi
 
 ### 1.2 MacOS
 Mac users will probably find that using Oracle's verion is easiest:
+
 http://download.oracle.com/otn-pub/java/jdk/10.0.2+13/19aef61b38124481863b1413dce1855f/jdk-10.0.2_osx-x64_bin.dmg
 
 ### 1.3 Linux
