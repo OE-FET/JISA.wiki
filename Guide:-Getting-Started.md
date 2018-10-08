@@ -73,7 +73,7 @@ If it's working you should get an "error" window saying that you haven't written
 
 This is caused by the line of code in `run()` that says:
 ```Java
-GUI.error("No Code", "No Code!", "You haven't written any code!");
+GUI.errorAlert("No Code", "No Code!", "You haven't written any code!");
 ```
 
 Simply replace this code with your own and you're good to go!
