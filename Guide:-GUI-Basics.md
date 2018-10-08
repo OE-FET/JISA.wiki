@@ -280,3 +280,28 @@ Before pressing the button:
 After pressing the button:
 
 ![](https://i.imgur.com/X1Ixz27.png)
+
+## Alert Windows
+Fancy making your application work like a mid-2000s website with endless pop-ups? Well then, look no further! You can make a variety of different dialog alert boxes pop-up very simply by use of the `GUI` class like so:
+```java
+// Error message
+GUI.errorAlert("Window Title", "Message Title", "Message Content");
+
+// Information message
+GUI.infoAlert("Window Title", "Message Title", "Message Content");
+
+// Warning message
+GUI.warningAlert("Window Title", "Message Title", "Message Content");
+```
+Each one of these will halt your code until the user presses "Okay".
+
+You can also ask for confirmation with `confirmWindow(...)` like so:
+```java
+boolean result = GUI.confirmWindow("Window Title", "Message Title", "Message Content");
+
+if (result) {
+    // User pressed "yes"
+} else {
+    // User pressed "no"
+}
+```
