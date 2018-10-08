@@ -29,5 +29,11 @@ smu.turnOff()
 smu.setCurrent(50e-3)
 smu.turnOn()
 voltage = smu.getVoltage()
+
+points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, 1)
+
+for p in points:
+    v = p.voltage
+    i = p.current
 ```
 Congrats! Now you can use my lovely library in one of my least favourite languages!
