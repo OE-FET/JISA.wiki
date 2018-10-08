@@ -305,3 +305,45 @@ if (result) {
     // User pressed "Cancel"
 }
 ```
+<table>
+    <thead>
+    <tr style="background-color: none;">
+        <th>Method</th>
+        <th>Result</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>
+            <pre lang="java">GUI.errorAlert(...);</pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/hwLaSBf.png"/>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <pre lang="java">GUI.infoAlert(...);</pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/Pit613c.png"/>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <pre lang="java">GUI.warningAlert(...);</pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/GovHleD.png"/>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <pre lang="java">GUI.confirmWindow(...);</pre>
+        </td>
+        <td>
+            <img src="https://i.imgur.com/wQlJMDx.png"/>
+        </td>
+    </tr>
+    </tbody>
+</table>
