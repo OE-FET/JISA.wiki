@@ -55,7 +55,7 @@ C:\jython2.7.0\bin\jython.exe code.py
 ```
 
 ## Comments
-As you might have noticed, not much really changes when using `JISA` in Python. The way it is written means the choice of language isn't really that big a deal when it comes to learning to use the library.
+As you might have noticed, not much really changes when using `JISA` in Python. Really there's no reason to worry about the library being written in Java as if it were written in Python instead, as we can see, nothing would really change.
 
 One small difference is that methods that have a variable number of arguments will now need their arguments supplying as an array in Python, like with `ResultList`:
 ```python
