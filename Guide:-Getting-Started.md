@@ -7,23 +7,19 @@ The first thing to do is to download the Java Development Kit (JDK). How you do 
 (Note that by downloading anything from Oracle you agree to their [license agreement](http://www.oracle.com/technetwork/java/javase/terms/license/index.html).)
 
 ### 1.1 Windows
-For Windows users the easiest option is to download and install Oracle's version:
-
-[http://download.oracle.com/otn-pub/java/jdk/8u181-b13/96a7b8442fe848ef90c96a2fad6ed6d1/jdk-8u181-windows-x64.exe](http://download.oracle.com/otn-pub/java/jdk/8u181-b13/96a7b8442fe848ef90c96a2fad6ed6d1/jdk-8u181-windows-x64.exe)
-
-just go through the installer with all the default options and you should be fine.
+For Windows users the easiest method will probably be to download this handily packaged openJDK installer from here:
+https://github.com/ojdkbuild/ojdkbuild/releases/download/10.0.2-1/java-10-openjdk-10.0.2-1.b13.ojdkbuild.windows.x86_64.msi
 
 ### 1.2 MacOS
-Mac users will probably also find that using Oracle's verion is easiest:
-
-http://download.oracle.com/otn-pub/java/jdk/8u181-b13/96a7b8442fe848ef90c96a2fad6ed6d1/jdk-8u181-macosx-x64.dmg
+Mac users will probably find that using Oracle's verion is easiest:
+http://download.oracle.com/otn-pub/java/jdk/10.0.2+13/19aef61b38124481863b1413dce1855f/jdk-10.0.2_osx-x64_bin.dmg
 
 ### 1.3 Linux
 Linux users will either have a JDK installed already (for example, this is the case on Fedora installations), or will simply need to install it via their package manager. If you are using openJDK instead of Oracle's JDK (most likely the case on linux) then make sure to remember to install `openjfx` as well (otherwise the GUI stuff won't work).
 
 **For Ubuntu/Ubuntu-Based Users**:
 ```
-sudo apt install openjdk-8-jdk openjfx
+sudo apt install openjdk-10-jdk openjfx
 ```
 
 ## 2. Development Environment
