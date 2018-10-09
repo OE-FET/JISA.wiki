@@ -8,7 +8,11 @@ You can download Jython from here:
 http://www.jython.org/
 
 ## What to Write
-Make sure you have a copy of JISA.jar, then you can do the following:
+Make sure you have a copy of JISA.jar:
+
+https://github.com/OE-FET/JISA/raw/master/JISA.jar
+
+Then you can do the following:
 ```python
 import sys
 sys.path.append("/path/to/JISA.jar")
