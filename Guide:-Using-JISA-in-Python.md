@@ -26,6 +26,9 @@ sys.path.append("JISA.jar")
 from JISA.Addresses  import GPIBAddress
 from JISA.Devices    import SMU, K2450
 from JISA.Experiment import ResultList
+from JISA.GUI        import GUI
+
+GUI.startGUI()
 
 smu = K2450(GPIB(0,15))
 
@@ -36,6 +39,9 @@ voltage = smu.getVoltage()
 
 list = ResultList(["Voltage", "Current"])
 list.setUnits(["V", "A"])
+
+plot = Plot("Title", list)
+plot.show()
 
 points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, 1, list)
 
