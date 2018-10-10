@@ -43,7 +43,7 @@ list.setUnits(["V", "A"])
 plot = Plot("Title", list)
 plot.show()
 
-points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, 1, list)
+points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, True, list)
 
 for p in points:
     v = p.voltage
