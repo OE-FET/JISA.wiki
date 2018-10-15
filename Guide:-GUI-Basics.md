@@ -28,7 +28,32 @@ public class Main extends GUI {
 
 }
 ```
-The reason for this that GUIs operate on a different set of principles to command-line driven programs. They have to keep running waiting for the user to do something (like click a button) and not just quit when it has reached the end of whatever code it is currently running. By extending `GUI` we ensure this happens.
+The reason for this that GUIs operate on a different set of principles to command-line driven programs. They have to keep running waiting for the user to do something (like click a button) and not just quit when it has reached the end of whatever code it is currently running. By extending `GUI` we ensure that the program keeps running so long as there is a window open.
+
+Alternatively you can start and stop the GUI thread manually like so:
+
+```java
+public class Main {
+
+  public static void run() throws Exception {
+
+    GUI.startGUI();
+    
+    // Code goes here
+
+    GUI.stopGUI();
+
+  }
+
+  public static void main() {
+
+    try {
+      run();
+    } catch (Exception e) {
+      Util.exceptionHandler(e);
+  
+```
+this way, the GUI thread will keep going until `GUI.stopGUI()` is called. Trying to use any GUI elements before `GUI.startGUI()` is called or after `GUI.stopGUI()` will cause an exception.
 
 ## Table
 The simplest of these GUI elements is `Table`. This is a window that will display the contents of a `ResultList` object in real-time as a table. Let's say we have a `ResultList` object called `list`,
