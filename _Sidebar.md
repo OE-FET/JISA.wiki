@@ -7,6 +7,7 @@
 6. [GUI Basics](./Guide:-GUI-Basics)
 7. [Using SMUs](./Guide:-Using-SMUs)
 8. [Using JISA in Python](./Guide:-Using-JISA-in-Python)
+9. [Interfaces and Threads](./Guide:-Interfaces,-Threading-and-Synchronisation)
 
 ## References
 1. [SMU](./Reference:-SMU)
