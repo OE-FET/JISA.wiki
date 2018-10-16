@@ -1,5 +1,5 @@
 # Interfaces, Threading and Synchronisation
-This page serves to give you an overview of how Java deals with multi-threading (doing multiple things at the same time). This requires a knowledge of Java interfaces (hence their inclusion) as well as how to make sure these threads are kept under control and synchronisation where necessary by use of `Semaphore` objects.
+This page serves to give you an overview of how Java deals with multi-threading (doing multiple things at the same time). This requires a knowledge of Java interfaces (hence their inclusion) as well as how to make sure these threads are kept under control and synchronised where necessary by use of `Semaphore` objects.
 
 These are vital concepts to understand if you are to create your own GUI.
 
