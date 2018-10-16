@@ -93,7 +93,7 @@ device.setOnMeasure(() -> {
   System.out.println("Measurement taken!");
 });
 ```
-which will effectively store the code given the `setOnMeasure` in the object `device` and make it so that it is run every time `getMeasurement()` is called. That is to say, now every time we make a measurement with this device, the line "Measurement taken!" will be output to the terminal.
+which will effectively store the code given to the `setOnMeasure` method for later and make it so that it is run every time `getMeasurement()` is called. That is to say, now every time we make a measurement with this device, the line "Measurement taken!" will be output to the terminal.
 
 You might recognise this sort of set-up from the `SMU` class, specifically the sweep methods where you can define what should happen on each measurement during a sweep like so:
 ```java
