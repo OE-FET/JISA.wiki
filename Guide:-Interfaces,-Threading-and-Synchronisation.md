@@ -52,7 +52,7 @@ public interface Stringable {
     public String toString(int argumentOne, String argumentTwo);
 }
 ```
-then you simply put the `()` part of the expression:
+then you simply put them in the `()` part of the expression:
 ```java
 Stringable object = (arg1, arg2) -> {
     return String.format("Number: %d, String: %s", arg1, arg2);
