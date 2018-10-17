@@ -93,6 +93,11 @@ sweepResults.setUnits("V", "A");
 // Do the sweep, putting results in "sweepResults" as they are acquired.
 smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, sweepResults);
 ```
+You can more easily create a `ResultList` suited to a sweep (ie with Voltage and Current columns already configured) by using the `createSweepList()` method:
+```java
+ResultList sweepResults = smu.createSweepList();
+smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, sweepResults);
+```
 
 Alternatively you can provide your own code to be run on each measurement acquisition:
 ```Java
@@ -249,6 +254,11 @@ results.setUnits(
     "V", "A"
 );
 
+sweep.run(results);
+```
+or
+```java
+ResultList results = smu.createSweepList();
 sweep.run(results);
 ```
 
