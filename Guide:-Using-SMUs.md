@@ -343,8 +343,7 @@ public class Main extends GUI {
     public static void run() throws Exception {
 
         SMU        smu  = new K2450(new GPIBAddress(0, 15));
-        ResultList list = new ResultList("Voltage", "Current");
-        list.setUnits("V", "A");
+        ResultList list = smu.createSweepList();
 
         Table table = new Table("Table of Results", list);
         Plot  plot  = new Plot("Plot of Results", list);
