@@ -21,7 +21,17 @@ Linux users will either have a JDK installed already (for example, this is the c
 
 **For Ubuntu/Ubuntu-Based Users**:
 ```
-sudo apt install openjdk-10-jdk openjfx
+sudo apt install openjdk-8-jdk openjfx
+```
+Note that there's some weird shennanigans with openjdk versions greater than 8 and JavaFX on linux. JavaFX is meant to be included in java JDKs by default but for some reason it is not on linux and the version of JavaFX in most package managers is for Java 8.
+
+If you'd rather use Java 10, you can install Oracle's JDK which will come with JavaFX by default. 
+
+**For Ubuntu/Ubuntu-Based Users**:
+```
+sudo add-apt-repository ppa:linuxuprising/java
+sudo apt update
+sudo apt install oracle-java10-installer
 ```
 
 ## 2. Development Environment
