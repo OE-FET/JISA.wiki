@@ -19,7 +19,7 @@ smu.setCurrent(50e-3);
 ```
 The first thing we do after connecting to the SMU is make sure it is "turned off" by using `turnOff()`, ignore this for now. We then tell it to source 5 V but then tell it to source 50 mA. The end result is that it will source 50 mA. Using `setVoltage(...)` or `setCurrent(...)` will switch its sourcing mode to the relevant quantity. In effect `setCurrent(50e-3)` caused our SMU to disregard the previous `setVoltage(5.0)`. This is how the output of the SMU is configured.
 
-The second thing to realise is that the SMU will not output/source anything until it has been "turned on". This is why we began by making sure the SMU was "turned off" so that our settings were not immediately applied. This the full code to source 50 mA would be:
+The second thing to realise is that the SMU will not output/source anything until it has been "turned on". This is why we began by making sure the SMU was "turned off" so that our settings were not immediately applied. Thus the full code to source 50 mA would be:
 ```Java
 SMU smu = new K236(new GPIBAddress(0,16));
 smu.turnOff();
