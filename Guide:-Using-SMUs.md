@@ -27,7 +27,7 @@ smu.setCurrent(50e-3);
 smu.turnOn();
 ```
 
-So important to points to remember:
+So important points to remember:
 * Setting voltage or current will cause it to switch to that source mode and disregard any previous `setVoltage`/`setCurrent` calls
 * Nothing will be output until the SMU has been put in an "on" state, regardless of whether the SMU in question actually has this ability in hardware.
 
