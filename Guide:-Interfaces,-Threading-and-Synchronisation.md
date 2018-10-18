@@ -1,7 +1,7 @@
 # Interfaces, Threading and Synchronisation
 This page serves to give you an overview of how Java deals with multi-threading (doing multiple things at the same time). This requires a knowledge of Java interfaces (hence their inclusion) as well as how to make sure these threads are kept under control and synchronised where necessary by use of `Semaphore` objects.
 
-These are vital concepts to understand if you are to create your own GUI.
+These are vital concepts to understand if you are to create your own custom GUI.
 
 ## Interfaces and Lambdas
 In Java, you can define something called an "interface", which is much like a class except none of its methods have any code. These interfaces can then be "implemented" by other classes or can be implemented and instatiated directly.
