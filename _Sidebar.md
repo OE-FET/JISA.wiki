@@ -7,8 +7,9 @@
 6. [GUI Basics](./Guide:-GUI-Basics)
 7. [Using SMUs](./Guide:-Using-SMUs)
 8. [Using T-Controllers](./Guide:-Using-Temperature-Controllers)
-9. [Using JISA in Python](./Guide:-Using-JISA-in-Python)
-10. [Interfaces and Threads](./Guide:-Interfaces,-Threading-and-Synchronisation)
+9. [Using Lock-In Amps](./Guide:-Using-Lock-In-Amplifiers)
+10. [Using JISA in Python](./Guide:-Using-JISA-in-Python)
+11. [Interfaces and Threads](./Guide:-Interfaces,-Threading-and-Synchronisation)
 
 ## References
 1. [SMU](./Reference:-SMU)
