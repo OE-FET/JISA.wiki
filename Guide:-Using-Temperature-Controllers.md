@@ -60,7 +60,8 @@ In the case of a `MSMOTController` (such as the LakeShore 336) you can specify w
 ```java
 LS336 controller = new LS336(new GPIBAddress(0,25));
 
-controller.useSensor(1, 2) // Use third sensor (sensor 2) with second output (output 1)
+// Use third sensor (sensor 2) with second output (output 1)
+controller.useSensor(1, 2) 
 controller.useAutoHeater(1);
 controller.useAutoPID(1,true);
 controller.setTargetTemperature(1, 150.0);
