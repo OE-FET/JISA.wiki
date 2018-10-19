@@ -17,7 +17,7 @@ In general, however, all `TControllers` should provide you with the means to:
 * Enable/disable automatic PID values (using lookup table)
 * Wait for stable temperatures
 
-## Temperature Control
+## Basic Control
 The most central feature of a temperature controller is its ability to... control temperature. To this end, things are quite simple. Let's assume we have an ITC503 that has been fully tuned/calibrated for our set-up and we want it to cool down to 150 K:
 ```java
 // Connect to instrument
@@ -25,14 +25,22 @@ ITC503 controller = new ITC503(new GPIBAddress(0,20));
 
 // Auto heater, auto PID and set target
 controller.useAutoHeater();
-controller.useAutoPID();
+controller.useAutoPID(true);
 controller.setTargetTemperature(150.0);
+
+double currentTemperature = controller.getTemperature();
+double setTemperature     = controller.getTargetTemperature();
 ```
 The controller is now set to achieve a temperature of 150 K, automatically controlling the heater output to achieve this and using its internal lookup-table of PID values.
 
 If we want the program to wait at this point until we've reached our target temperature we can use:
 ```java
+// Stable at set-point within 1% for 10 seconds
+controller.waitForStableTemperature();
+// Stable at 150 K within 1% for 10 seconds
 controller.waitForStableTemperature(150.0);
+// Stable at 150 K within 0.5% for 5 seconds
+controller.waitForStableTemperature(150.0, 0.5, 50000); 
 ```
 or we could have set the target and waited in one line:
 ```java
@@ -42,6 +50,11 @@ If our controller has multiple temperature sensors (the ITC503 has 3) you can sp
 ```java
 controller.useSensor(2); // Use third sensor
 ```
+and the same for querying the current temperature value:
+```java
+double currentTemperature = controller.getTemperature(sensorNumber);
+```
+If no sensor number is specified the default sensor will be used (by default this is sensor 0, but can be changed by used of `setDefaultSensor(...)`).
 
 In the case of a `MSMOTController` (such as the LakeShore 336) you can specify which output channel these settings are to apply to by specifying the channel number (starts with 0, so 2 output channels would be: 0, 1):
 ```java
@@ -49,10 +62,13 @@ LS336 controller = new LS336(new GPIBAddress(0,25));
 
 controller.useSensor(1, 2) // Use third sensor (sensor 2) with second output (output 1)
 controller.useAutoHeater(1);
-controller.useAutoPID(1);
+controller.useAutoPID(1,true);
 controller.setTargetTemperature(1, 150.0);
+controller.waitForStableTemperature();
 ```
 In the above example we have applied the same settings but specifically for the second heater output of a LakeShore 336 (ie output channel 1 is the second output because the first is channel 0)
+
+If no output number is specified the default output will be used (by default this is output 0, but can be changed by used of `setDefaultOutput(...)`).
 
 ## PID Settings
 Controlling the PID values for the controller is easy. To set them manually and to query them simple use:
@@ -74,4 +90,57 @@ controller.setDValue(output, newDValue);
 double P = controller.getPValue(output);
 double I = controller.getIValue(output);
 double D = controller.getDValue(output);
+```
+Further to this you can control whether the instrument uses your manually set PID values or its own internal look-up table (ie PID values for different temperature regions) by use of `useAutoPID(...)` like so:
+```java
+controller.useAutoPID(true);  // Use look-up table
+controller.useAutoPID(false); // Use manually set values
+```
+As before, with multiple outputs just specify which one you want to configure:
+```java
+controller.useAutoPID(output, true);
+controller.useAutoPID(output, false);
+```
+
+## Heater and Gas Flow
+Temperature controllers typically control heater(s) and gas/cryogen flow to achieve temperature control (ie by balancing heating and cooling power). To query and control these aspects directly you can make use of the following methods:
+```java
+// Set heater output to 10% of maximum
+controller.setManualHeater(10.0); 
+// Set gas flow to 25.0 units
+controller.setManualFlow(25.0)
+
+// Switch back to automatic control instead
+controller.useAutoHeater();
+controller.useAutoFlow();
+
+// Query values
+double flow = controller.getGasFlow();
+double heat = controller.getHeaterPower();
+
+// Check whether they are currently automatic or not
+boolean isAutoHeat = controller.isHeaterAuto();
+boolean isAutoFlow = controller.isFlowAuto();
+```
+Heater power is specified as a percentage of the maximum value and gas flow is in arbitrary units, defined by the controller itself. If your temperature controller does not have the ability to control gas flow the "set" gas flow methods will throw a `DeviceException` and "get" methods will return `0` or `false`.
+
+For multi-output controllers:
+```java
+// Set manual values
+// Set heater output to 10% of maximum
+controller.setManualHeater(output, 10.0);
+// Set gas flow to 25.0 units
+controller.setManualFlow(output, 25.0);
+
+// Switch back to automatic control instead
+controller.useAutoHeater(output);
+controller.useAutoFlow(output);
+
+// Query values
+double flow = controller.getGasFlow(output);
+double heat = controller.getHeaterPower(output);
+
+// Check whether they are currently automatic or not
+boolean isAutoHeat = controller.isHeaterAuto(output);
+boolean isAutoFlow = controller.isFlowAuto(output);
 ```
