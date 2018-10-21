@@ -82,6 +82,7 @@ The result looks like this:
 [![](https://i.imgur.com/dRtnAS7.png)](https://i.imgur.com/dRtnAS7.png)
 
 This table updates automatically every time something new is added to our `ResultList`, so it gives us a real-time view of our results.
+
 ## Plot
 Perhaps the coolest of them all is the plot element. This will plot one column of the `ResultList` against another, displaying updates in real-time with some nifty animations.
 
@@ -181,9 +182,6 @@ bar.setStatus("All done!");</pre>
     </tr>
     </tbody>
 </table>
-
-## Class and Scope
-When writing a GUI for your experiment, it is often needed to consider the fact that your code is written inside a static method inside a class. Normally, this class will be called `Main` and the method that you're writing your code in is called `main()` or `run()`.
 
 ## Grid
 If you have multiple GUI elements, it can be annoying to have each in a separate window. To remedy this, JISA provides the `Grid` class. This will take other GUI elements at display them in a signal window, in a tiled formation. This is done very easily like so:
@@ -305,6 +303,216 @@ Before pressing the button:
 After pressing the button:
 
 [![](https://i.imgur.com/X1Ixz27.png)](https://i.imgur.com/X1Ixz27.png)
+
+## Fields
+It is reasonable to assume that your program might require some user-input. To achieve this, the `Fields` GUI element can be used. To such an element you can add text-boxes for accepting:
+* Text
+* Integers
+* Doubles
+* Files
+
+Creating a `Fields` object is done like this:
+```java
+// Create the fields object
+Fields               inputs = new Fields("Title Goes Here");
+
+// Add the fields
+SetGettable<String>  name   = inputs.addTextField("Name");
+SetGettable<Integer> age    = inputs.addIntegerField("Age");
+SetGettable<Double>  height = inputs.addDoubleField("Height (cm)");
+SetGettable<String>  save   = inputs.addFileSave("Write data to");
+SetGettable<String>  open   = inputs.addFileOpen("Get data from");
+
+// Show the window
+inputs.show();
+```
+This results in the following:
+
+[![](https://i.imgur.com/OlCqfc9.png)](https://i.imgur.com/OlCqfc9.png)
+
+Clicking on a "browse" button will present the user with a file save or open dialogue (depending on whether we used `addFileSave(...)` or `addFileOpen(...)` respectively). For example, on a Linux (Gnome) system, the "Write data to" one will give us:
+
+[![](https://i.imgur.com/UXXVXr1.png)](https://i.imgur.com/UXXVXr1.png)
+
+You should notice that each time we added a field, we got a `SetGettable<...>` object in return. The name between the `<...>` indicates what type of value we expect the field to hold (ie addTextField will hold strings, addIntegerField will hold integers). These are our handle onto these fields and allow us to retrieve what is currently written in their respective field or set the value ourselves.
+
+For example, let's say the user has typed in their info:
+
+[![](https://i.imgur.com/c0NMlUd.png)](https://i.imgur.com/c0NMlUd.png)
+
+We can then retrieve what they have written by use of `get()`:
+```java
+String userName   = name.get();
+int    userAge    = age.get();
+double userHeight = height.get();
+String savePath   = save.get();
+String openPath   = open.get();
+```
+which would be the equivalent of:
+```java
+String userName   = "Bob Smith";
+int    userAge    = 34;
+double userHeight = 175.4;
+String savePath   = "/home/william/Desktop/test.txt";
+String openPath   = "/home/william/data.txt";
+```
+If needed you can use `set()` to set the value of the fields too:
+```java
+name.set("Bary Merry");
+age.set(73);
+height.set(150.64);
+save.set("/home/william/file.txt");
+open.set("/usr/share/file.csv");
+```
+which will result in:
+
+[![](https://i.imgur.com/0t3Gvr6.png)](https://i.imgur.com/0t3Gvr6.png)
+
+You can add buttons, like the one in the above example, to the `Fields` container by use of `addButton(...)`, specifying text for the button and what to do when clicked like so:
+```java
+input.addButton("Accept", () -> {
+    System.out.printf("Name:   %s\n", name.get());
+    System.out.printf("Age:    %d\n", age.get());
+    System.out.printf("Height: %f\n", height.get());
+    System.out.printf("Save:   %s\n", save.get());
+    System.out.printf("Open:   %s\n", open.get());
+});
+```
+or
+```java
+public class Main {
+
+    static SetGettable<String>  name;
+    static SetGettable<Integer> age;
+    static SetGettable<Double>  height;
+    static SetGettable<String>  save;
+    static SetGettable<String>  open;
+
+    public static void main(String[] args) {
+
+        GUI.startGUI();
+
+        // Create the fields object
+        Fields inputs = new Fields("Title Goes Here");
+
+        // Add the fields
+        name   = inputs.addTextField("Name");
+        age    = inputs.addIntegerField("Age");
+        height = inputs.addDoubleField("Height (cm)");
+        save   = inputs.addFileSave("Write data to");
+        open   = inputs.addFileOpen("Get data from");
+
+        inputs.addButton("Accept", Main::onClick);
+
+        // Show the window
+        inputs.show();
+
+    }
+
+    public static void onClick() {
+        System.out.printf("Name:   %s\n", name.get());
+        System.out.printf("Age:    %d\n", age.get());
+        System.out.printf("Height: %f\n", height.get());
+        System.out.printf("Save:   %s\n", save.get());
+        System.out.printf("Open:   %s\n", open.get());
+    }
+
+}
+```
+Clicking "Accept" will now cause the following to be output to the terminal:
+```
+Name:   Bary Merry
+Age:    73
+Height: 150.640000
+Save:   /home/william/file.txt
+Open:   /usr/share/file.csv
+```
+Just with all the other GUI blocks, you can add a `Fields` to a `Grid` to make a cohesive GUI. Below is an example:
+```java
+public class Main {
+
+    static double     min   = 0;
+    static double     max   = 20;
+    static int        steps = 10;
+    static SMU        smu;
+    static ResultList list;
+
+    public static void main(String[] args) throws Exception {
+
+        smu  = new K2450(new GPIBAddress(0, 15));
+        list = smu.createSweepList();
+
+        // Start the GUI thread
+        GUI.startGUI();
+
+        // Create the GUI blocks
+        Fields inputs = new Fields("Experiment Parameters");
+        Table  table  = new Table("Table of Results", list);
+        Plot   plot   = new Plot("Plot of Results", list);
+
+        // Add the fields to the Fields block
+        SetGettable<Double>  minV = inputs.addDoubleField("Min Voltage [V]");
+        SetGettable<Double>  maxV = inputs.addDoubleField("Max Voltage [V]");
+        SetGettable<Integer> step = inputs.addIntegerField("No. Steps");
+
+        // Set default values
+        minV.set(min);
+        maxV.set(max);
+        step.set(steps);
+
+        // Add button the Fields block
+        inputs.addButton("Set", () -> {
+            saveParams(minV.get(), maxV.get(), step.get());
+        });
+
+        // Create grid out of blocks
+        Grid grid = new Grid("Experiment", inputs, table, plot);
+
+        // Add button to grid toolbar
+        grid.addToolbarButton("Start", Main::startMeasurements);
+
+        // Show the grid
+        grid.show();
+
+    }
+
+    public static void saveParams(double minV, double maxV, int nSteps) {
+
+        min   = minV;
+        max   = maxV;
+        steps = nSteps;
+        GUI.infoAlert("Experiment", "Success", "Parameters have been set.");
+
+    }
+
+    public static void startMeasurements() throws Exception {
+
+        smu.doLinearSweep(
+                SMU.Source.VOLTAGE,
+                min,
+                max,
+                steps,
+                500,
+                false,
+                list
+        );
+
+    }
+}
+```
+
+The result is the following:
+
+[![](https://i.imgur.com/LFekoVZ.png)](https://i.imgur.com/LFekoVZ.png)
+
+Then we can enter new sweep parameters in the left-most block and press "Set" to apply them resulting in the following message:
+
+[![](https://i.imgur.com/tiKvxhT.png)](https://i.imgur.com/tiKvxhT.png)
+
+Then we can press the "Start" button to run the SMU sweep resulting in:
+
+[![](https://i.imgur.com/ho0wzUc.png)](https://i.imgur.com/ho0wzUc.png)
+
 
 ## Dialogue Boxes
 Fancy making your application work like a mid-2000s website with endless pop-ups? Well then, look no further! You can make a variety of different dialog alert boxes pop-up very simply by use of the `GUI` class like so:
