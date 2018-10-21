@@ -79,7 +79,7 @@ table.close();
 ```
 The result looks like this:
 
-[![](https://i.imgur.com/dRtnAS7.png)](https://i.imgur.com/dRtnAS7.png)
+![](https://i.imgur.com/dRtnAS7.png)
 
 This table updates automatically every time something new is added to our `ResultList`, so it gives us a real-time view of our results.
 
@@ -102,7 +102,7 @@ Plot plot = new Plot("My Plot Title", list, 1, 2);
 ```
 This results in a plot like this:
 
-[![](https://i.imgur.com/nH41WSU.png)](https://i.imgur.com/nH41WSU.png)
+![](https://i.imgur.com/nH41WSU.png)
 
 Alternatively, if you want to plot multiple things, you can create the `Plot` like so:
 ```Java
@@ -115,7 +115,7 @@ plot.watchList(list, 1, 0, "Frequency", Color.BLUE);
 ```
 This will tell the `Plot` to plot Current vs Voltage in red labelled as "Current" in the legend, and Frequency vs Voltage in blue labelled as "Frequency" in the legend.
 
-[![](https://i.imgur.com/pM3wBsd.png)](https://i.imgur.com/pM3wBsd.png)
+![](https://i.imgur.com/pM3wBsd.png)
 
 ## Progress
 In many cases, it is useful to display the current progress of an operation by use of a progress bar. This is easily implemented using JISA by use of the `Progress` class. Simple create a `Progress` object and `show()` it like so:
@@ -144,7 +144,7 @@ bar.show();
 ```
 This results in
 
-[![](https://i.imgur.com/xm4koZD.png)](https://i.imgur.com/xm4koZD.png)
+![](https://i.imgur.com/xm4koZD.png)
 
 <table>
     <thead>
@@ -203,7 +203,7 @@ grid.show();
 ```
 The results of which looks like:
 
-[![](https://i.imgur.com/ssU4jHh.png)](https://i.imgur.com/ssU4jHh.png)
+![](https://i.imgur.com/ssU4jHh.png)
 
 A `Grid` is also a good way of creating a GUI to control your experiment. You can add bottons to the top of the grid in a toolbar by using the `addToolbarButton(...)` method. Clearly you will need to define what you want the program to do when the button is clicked. This can be done in a couple of different ways. The first is to directly write the code you want to run when clicked like so:
 ```Java
@@ -232,7 +232,7 @@ public class Main extends GUI {
 ```
 The end result looks like this:
 
-[![](https://i.imgur.com/AscpovJ.png)](https://i.imgur.com/AscpovJ.png)
+![](https://i.imgur.com/AscpovJ.png)
 
 As an example, let's look at how we'd go about making a GUI much like the one above that only causes the experiment to start when the button is pressed:
 
@@ -298,11 +298,11 @@ public class Main extends GUI {
 ```
 Before pressing the button:
 
-[![](https://i.imgur.com/clenjrY.png)](https://i.imgur.com/clenjrY.png)
+![](https://i.imgur.com/clenjrY.png)
 
 After pressing the button:
 
-[![](https://i.imgur.com/X1Ixz27.png)](https://i.imgur.com/X1Ixz27.png)
+![](https://i.imgur.com/X1Ixz27.png)
 
 ## Fields
 It is reasonable to assume that your program might require some user-input. To achieve this, the `Fields` GUI element can be used. To such an element you can add text-boxes for accepting:
@@ -328,17 +328,17 @@ inputs.show();
 ```
 This results in the following:
 
-[![](https://i.imgur.com/OlCqfc9.png)](https://i.imgur.com/OlCqfc9.png)
+![](https://i.imgur.com/OlCqfc9.png)
 
 Clicking on a "browse" button will present the user with a file save or open dialogue (depending on whether we used `addFileSave(...)` or `addFileOpen(...)` respectively). For example, on a Linux (Gnome) system, the "Write data to" one will give us:
 
-[![](https://i.imgur.com/UXXVXr1.png)](https://i.imgur.com/UXXVXr1.png)
+![](https://i.imgur.com/UXXVXr1.png)
 
 You should notice that each time we added a field, we got a `SetGettable<...>` object in return. The name between the `<...>` indicates what type of value we expect the field to hold (ie addTextField will hold strings, addIntegerField will hold integers). These are our handle onto these fields and allow us to retrieve what is currently written in their respective field or set the value ourselves.
 
 For example, let's say the user has typed in their info:
 
-[![](https://i.imgur.com/c0NMlUd.png)](https://i.imgur.com/c0NMlUd.png)
+![](https://i.imgur.com/c0NMlUd.png)
 
 We can then retrieve what they have written by use of `get()`:
 ```java
@@ -366,7 +366,7 @@ open.set("/usr/share/file.csv");
 ```
 which will result in:
 
-[![](https://i.imgur.com/0t3Gvr6.png)](https://i.imgur.com/0t3Gvr6.png)
+![](https://i.imgur.com/0t3Gvr6.png)
 
 You can add buttons, like the one in the above example, to the `Fields` container by use of `addButton(...)`, specifying text for the button and what to do when clicked like so:
 ```java
@@ -503,15 +503,15 @@ public class Main {
 
 The result is the following:
 
-[![](https://i.imgur.com/LFekoVZ.png)](https://i.imgur.com/LFekoVZ.png)
+![](https://i.imgur.com/LFekoVZ.png)
 
 Then we can enter new sweep parameters in the left-most block and press "Set" to apply them resulting in the following message:
 
-[![](https://i.imgur.com/tiKvxhT.png)](https://i.imgur.com/tiKvxhT.png)
+![](https://i.imgur.com/tiKvxhT.png)
 
 Then we can press the "Start" button to run the SMU sweep resulting in:
 
-[![](https://i.imgur.com/ho0wzUc.png)](https://i.imgur.com/ho0wzUc.png)
+![](https://i.imgur.com/ho0wzUc.png)
 
 
 ## Dialogue Boxes
@@ -587,6 +587,6 @@ InstrumentAddress address = GUI.browseVISA();
 ```
 This will create a window that looks like:
 
-[![](https://i.imgur.com/sDp1e77.png)](https://i.imgur.com/sDp1e77.png)
+![](https://i.imgur.com/sDp1e77.png)
 
 Clicking on one of the `Select >` buttons will return the VISA address object of that instrument. Clicking `cancel` will cause it to return `null`.
