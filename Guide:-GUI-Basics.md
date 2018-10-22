@@ -1,7 +1,11 @@
 # GUI Basics
 This page is to give you an overview of how to build a simple GUI to observe the progress, and potentially control your experiment.
 
-In general, you can build up a GUI using JISA by using pre-defined GUI elements or "blocks" which you can either have appear on the screen independently, or grouped together in a grid. They mostly centre around displaying the contents of a `ResultList` object so if you haven't done so already, take a look at the [Result Handling Basics](./Guide:-Result-Handling-Basics) page.
+In general, GUIs can be fairly complicated to make from scratch. Java provides a rather good set of libraries for creating GUIs in the form of "JavaFX". There will be a tutorial on how to create your own GUI from scratch using JavaFX later, for those interested.
+
+However, if you're not feeling up to that, you can build up a basic GUI using `JISA`. This revolves around using pre-defined "blocks" that you can then stick together in a tiled formation, or have them appear in individual windows. These blocks mostly centre around displaying the contents of a `ResultList` object so if you haven't done so already, take a look at the [Result Handling Basics](./Guide:-Result-Handling-Basics) page.
+
+This page serves as a tutorial for using these pre-defined GUI blocks.
 
 <aside class="notice">
 Note that data shown in these examples is all completely ficticious, mostly radomly generated since I didn't have any instruments connected to perform actual measurements.
