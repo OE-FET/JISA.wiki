@@ -68,7 +68,7 @@ SMU.AMode.MEDIAN_MOVING
 ```
 In this context `REPEAT` means each average takes `n` new measurements to average over each time, whereas `MOVING` means that only one new measurement is taken each time, using the previous `n-1` measurements for the average. `MEAN` and `MEDIAN` refer to taking either the mean or median average respectively.
 
-All `SMU` classes will offer these methods regardless of whether the SMU itself perform these averaging types. In the case of an SMU not being able to, it is simulated in software (ie the computer will take `n` measurements and perform the average itself).
+All `SMU` classes will offer these modes regardless of whether the SMU itself can perform these averaging types. In the case of an SMU not being able to, it is simulated in software (ie the computer will take `n` measurements and perform the average itself).
 
 You can check on the current averaging status of the `SMU` with the following three methods:
 ```java
