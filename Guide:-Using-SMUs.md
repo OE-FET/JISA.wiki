@@ -52,6 +52,30 @@ double voltage = smu.getSourceValue();
 // Returns the value of the quantity being measured
 double current = smu.getMeasureValue();
 ```
+## Averaging (Filtering)
+Most SMUs will offer a means of averaging over multiple measurements. With `JISA` you can configure this using:
+```java
+smu.setAverageCount(n);            // Set number of measurements to average over
+smu.setAverageMode(SMU.AMode....); // Set averaging method
+smu.useAverage(true/false);        // Enable/disable averaging
+```
+All `SMU` classes provide four averaging methods:
+```java
+SMU.AMode.MEAN_REPEAT
+SMU.AMode.MEAN_MOVING
+SMU.AMode.MEDIAN_REPEAT
+SMU.AMode.MEDIAN_MOVING
+```
+In this context `REPEAT` means each average takes `n` new measurements to average over each time, whereas `MOVING` means that only one new measurement is taken each time, using the previous `n-1` measurements for the average. `MEAN` and `MEDIAN` refer to taking either the mean or median average respectively.
+
+All `SMU` classes will offer these methods regardless of whether the SMU itself perform these averaging types. In the case of an SMU not being able to, it is simulated in software (ie the computer will take `n` measurements and perform the average itself).
+
+You can check on the current averaging status of the `SMU` with the following three methods:
+```java
+int       count      = smu.getAverageCount();
+SMU.AMode mode       = smu.getAverageMode();
+boolean   isAveraged = smu.isUsingAverage();
+```
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
 ```
