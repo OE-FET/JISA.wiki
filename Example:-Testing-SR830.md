@@ -104,40 +104,47 @@ list.output("SR830Errors.csv");                 // Outputs the results as a CSV 
 ```python
 from JISA ... import ...
 
-GUI.startGUI()
-
-lock = SR830(GPIBAddress(0,30)); 
-lock.setRefMode(LockIn.RefMode.INTERNAL)
-lock.setOscAmplitude(50e-3)
-                                                 
-lst = ResultList(["Frequency","Amplitude","Measured Amplitude","Error"])
-lst.setUnits(["Hz","V","V","%"])
-
-plot = Plot("Results", lst, 0, 3)
-plot.show()
-
-f = 0.1                                      
-while f <= 10.0:        
+def run():
   
-  lock.setTimeConstant(3.0/f)
-  lock.setOscFrequency(f)                    
-                                                 
-  lock.waitForStableLock()                    
-                                               
-  ref = lock.getRefAmplitude()         
-  mes = lock.getLockedAmplitude()
-  frq = lock.getFrequency()     
-                                                
-  lst.addData([
-    frq, 
-    ref, 
-    mes, 
-    100.0 * (abs(ref - mes) / max(ref,mes))
-  ])
+  GUI.startGUI()
+  
+  lock = SR830(GPIBAddress(0,30)); 
+  lock.setRefMode(LockIn.RefMode.INTERNAL)
+  lock.setOscAmplitude(50e-3)
+  
+  lst = ResultList(["Frequency","Amplitude","Measured Amplitude","Error"])
+  lst.setUnits(["Hz","V","V","%"])
+  
+  plot = Plot("Results", lst, 0, 3)
+  plot.show()
+  
+  f = 0.1
+  
+  while f <= 10.0:        
+    lock.setTimeConstant(3.0/f)
+    lock.setOscFrequency(f)                    
+    
+    lock.waitForStableLock()                    
+    
+    ref = lock.getRefAmplitude()         
+    mes = lock.getLockedAmplitude()
+    frq = lock.getFrequency()     
+    
+    lst.addData([
+      frq, 
+      ref, 
+      mes, 
+      100.0 * (abs(ref - mes) / max(ref,mes))
+    ])
+    
+    f += 0.2
+  
+  lst.output("SR830Errors.csv");
 
-  f += 0.2
-                                            
-lst.output("SR830Errors.csv");
+try:
+  run();
+except:
+  print("Exception Occurred");
 ```
 
 ## Output
