@@ -128,7 +128,12 @@ while f <= 10.0:
   mes = lock.getLockedAmplitude()
   frq = lock.getFrequency()     
                                                 
-  lst.addData([frq, ref, mes, 100.0 * (abs(ref - mes) / max(ref,mes))])
+  lst.addData([
+    frq, 
+    ref, 
+    mes, 
+    100.0 * (abs(ref - mes) / max(ref,mes))
+  ])
 
   f += 0.2
                                             
