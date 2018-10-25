@@ -57,10 +57,10 @@ Most SMUs will offer a means of averaging over multiple measurements. With `JISA
 ```java
 smu.setAverageCount(n);            // Set number of measurements to average over
 smu.setAverageMode(SMU.AMode....); // Set averaging method
-smu.useAverage(true/false);        // Enable/disable averaging
 ```
-All `SMU` classes provide four averaging methods:
+All `SMU` classes provide five averaging methods:
 ```java
+SMU.AMode.NONE
 SMU.AMode.MEAN_REPEAT
 SMU.AMode.MEAN_MOVING
 SMU.AMode.MEDIAN_REPEAT
@@ -70,11 +70,19 @@ In this context `REPEAT` means each average takes `n` new measurements to averag
 
 All `SMU` classes will offer these modes regardless of whether the SMU itself can perform these averaging types. In the case of an SMU not being able to, it is simulated in software (ie the computer will take `n` measurements and perform the average itself).
 
-You can check on the current averaging status of the `SMU` with the following three methods:
+You can check on the current averaging status of the `SMU` with the following two methods:
 ```java
 int       count      = smu.getAverageCount();
 SMU.AMode mode       = smu.getAverageMode();
-boolean   isAveraged = smu.isUsingAverage();
+```
+Now for some examples. Let's say you don't want any averaging:
+```java
+smu.setAverageMode(SMU.AMode.NONE);
+```
+Moving mean with 5 samples:
+```java
+smu.setAverageCount(5);
+smu.setAverageMode(SMU.AMode.MEAN_MOVING);
 ```
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
