@@ -5,36 +5,50 @@ The lock-in was set up so that the output of its internal oscillator was connect
 
 ## The code, just the code
 ```Java
-LockIn lock = new SR830(new GPIBAddress(0,30));  
-lock.setRefMode(LockIn.RefMode.INTERNAL);
-lock.setOscAmplitude(50e-3);
-                                                 
-ResultList list = new ResultList("Frequency","Amplitude","Measured Amplitude","Error");
-list.setUnits("Hz","V","V","%");
+import ...;
+public class Main extends GUI {
 
-Plot plot = new Plot("Results", list, 0, 3); 
-plot.show();   
+  public static void run() throws Exception {
+
+    LockIn lock = new SR830(new GPIBAddress(0,30));  
+    lock.setRefMode(LockIn.RefMode.INTERNAL);
+    lock.setOscAmplitude(50e-3);
                                                  
-for (double f = 0.2; f <= 10; f += 0.2) {        
+    ResultList list = new ResultList("Frequency","Amplitude","Measured Amplitude","Error");
+    list.setUnits("Hz","V","V","%");
+
+    Plot plot = new Plot("Results", list, 0, 3); 
+    plot.show();   
                                                  
-  lock.setTimeConstant(3.0/f);
-  lock.setOscFrequency(f);                      
+    for (double f = 0.2; f <= 10; f += 0.2) {        
                                                  
-  lock.waitForStableLock();                     
+      lock.setTimeConstant(3.0/f);
+      lock.setOscFrequency(f);                      
+                                                 
+      lock.waitForStableLock();                     
                                                
-  double ref = lock.getRefAmplitude();          
-  double mes = lock.getLockedAmplitude();       
-                                                
-  list.addData(                              
-    lock.getFrequency(),                         
-    ref,                                         
-    mes,                                         
-    100 * (Math.abs(ref - mes) / Math.max(ref,mes)) 
-  );                                             
+      double ref = lock.getRefAmplitude();          
+      double mes = lock.getLockedAmplitude();
+      double frq = lock.getFrequency();       
+                                                  
+      list.addData(                              
+        frq,                         
+        ref,                                         
+        mes,                                         
+        100 * (Math.abs(ref - mes) / Math.max(ref,mes)) 
+      );                                             
                                                  
-}                                                
+    }                                                
                                                  
-list.output("SR830Errors.csv");
+    list.output("SR830Errors.csv");
+
+  }
+
+  public static void main(String[] args) {
+    try { run(); } catch (Exception e) { Util.exceptionHandler(e); }
+  }
+
+}
 ```
 
 ## The code with commentary
@@ -63,7 +77,7 @@ Plot plot = new Plot("Results", list, 0, 3);    // Create the plot window, we wa
                                                 //
 plot.show();                                    // Show the plot window
                                                 //
-for (double f = 0.1; f <= 10; f += 0.2) {       // Loop f from 0.1 to 10 in steps of 0.2
+for (double f = 0.1; f <= 10; f += 0.2) {       // Loop f from 0.1 to 10 in steps of 0.1
                                                 //
   lock.setTimeConstant(3.0/f);                  // Make sure TC is ~ 3x period
   lock.setOscFrequency(f);                      // Sets frequency of internal oscillator
@@ -72,9 +86,10 @@ for (double f = 0.1; f <= 10; f += 0.2) {       // Loop f from 0.1 to 10 in step
                                                 //
   double ref = lock.getRefAmplitude();          // Get the amplitude of reference signal
   double mes = lock.getLockedAmplitude();       // Get the amplitude of locked-on signal
+  double frq = lock.getFreuqency();             // Get the frequency
                                                 //
   list.addData(                                 // Add the data to the result list
-    lock.getFrequency(),                        // 
+    frq,                                        // 
     ref,                                        //
     mes,                                        //
     100*(Math.abs(ref - mes)/Math.max(ref,mes)) // Calculating percentage error
@@ -83,6 +98,41 @@ for (double f = 0.1; f <= 10; f += 0.2) {       // Loop f from 0.1 to 10 in step
 }                                               //
                                                 //
 list.output("SR830Errors.csv");                 // Outputs the results as a CSV file
+```
+
+## The Code, in Python
+```python
+from JISA ... import ...
+
+GUI.startGUI()
+
+lock = SR830(GPIBAddress(0,30)); 
+lock.setRefMode(LockIn.RefMode.INTERNAL)
+lock.setOscAmplitude(50e-3)
+                                                 
+lst = ResultList(["Frequency","Amplitude","Measured Amplitude","Error"])
+lst.setUnits(["Hz","V","V","%"])
+
+plot = Plot("Results", lst, 0, 3)
+plot.show()
+
+f = 0.1                                      
+while f <= 10.0:        
+  
+  lock.setTimeConstant(3.0/f)
+  lock.setOscFrequency(f)                    
+                                                 
+  lock.waitForStableLock()                    
+                                               
+  ref = lock.getRefAmplitude()         
+  mes = lock.getLockedAmplitude()
+  frq = lock.getFrequency()     
+                                                
+  lst.addData([frq, ref, mes, 100.0 * (abs(ref - mes) / max(ref,mes))])
+
+  f += 0.2
+                                            
+lst.output("SR830Errors.csv");
 ```
 
 ## Output
