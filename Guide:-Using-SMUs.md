@@ -454,7 +454,7 @@ def run():
     
     table = Table("Table of Results", lst)
     plot  = Plot("Plot of Results", lst)
-    grid  = Grid("Results", table, plot)
+    grid  = Grid("Results", [table, plot])
     
     grid.show()
     
