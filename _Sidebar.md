@@ -4,7 +4,7 @@
 3. [Program Structure](./Guide:-Program-Structure)
 4. [Instrument Basics](./Guide:-Instrument-Basics)
 5. [Result Handling Basics](./Guide:-Result-Handling-Basics)
-6. [GUI Basics](./Guide:-GUI-Basics)
+6. [Simple GUIs](./Guide:-GUI-Basics)
 7. [Using SMUs](./Guide:-Using-SMUs)
 8. [Using T-Controllers](./Guide:-Using-Temperature-Controllers)
 9. [Using Lock-In Amps](./Guide:-Using-Lock-In-Amplifiers)
