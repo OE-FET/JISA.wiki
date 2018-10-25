@@ -466,6 +466,6 @@ def run():
 
 try:
     run()
-except Exception as e:
+except:
     print("There was an exception");
 ```
