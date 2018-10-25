@@ -102,6 +102,8 @@ list.output("SR830Errors.csv");                 // Outputs the results as a CSV 
 
 ## The Code, in Python
 ```python
+import sys
+sys.path.append("JISA.jar")
 from JISA ... import ...
 
 def run():
