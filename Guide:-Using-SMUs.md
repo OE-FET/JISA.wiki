@@ -434,5 +434,38 @@ Voltage [V],Current [A]
 9.747296e-01,1.666667e-02
 6.511244e-01,1.111111e-02
 3.274936e-01,5.555556e-03
+```
+## Example in Python
+```python
+import sys
+sys.path.append("/path/to/JISA.jar")
+from JISA.GUI        import GUI, Table, Plot, Grid
+from JISA.Addresses  import GPIBAddress
+from JISA.Devices    import SMU, K2450
+from JISA.Experiment import ResultList
 
+
+def run():
+    
+    GUI.startGUI()
+    
+    smu = K2450(GPIBAddress(0, 15))
+    lst = smu.createSweepList()
+    
+    table = Table("Table of Results", lst)
+    plot  = Plot("Plot of Results", lst)
+    grid  = Grid("Results", table, plot)
+    
+    grid.show()
+    
+    smu.doLinearSweep(SMU.Source.CURRENT, 0, 50e-3, 10, 500, True, lst)
+    
+    smu.turnOff()
+    
+    lst.output("results.csv")
+
+try:
+    run()
+except Exception as e:
+    print("There was an exception");
 ```
