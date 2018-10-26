@@ -259,6 +259,28 @@ double number = input.nextDouble();   // Waits for the user to input a number
 System.out.print("Now enter some text: ");
 String text = input.nextLine();       // Waits for the user to input a line of text
 ```
+
+If you plan on using the terminal for user interaction with your programme then you may find it useful to create the following static objects:
+```java
+public class Main {
+
+    static PrintStream out = System.out;
+    static Scanner     in  = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        out.println("Now you can just use 'out' and 'in'!");
+        out.print("What's your name? ");
+
+        String name = in.nextLine();
+
+        out.printf("It's great, isn't it, %s?\n", name);
+
+    }
+
+}
+```
+
 ## Main Method
 We now know enough to be able to see how we can begin writing a program in Java. In Java, everything must be within a class, you can't just have code floating about in some random file. This raises the issue of how does Java know where to start, which lines of code does it run first?
 
