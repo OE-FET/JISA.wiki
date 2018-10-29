@@ -280,7 +280,7 @@ public class Main extends GUI {
 }
 ```
 ## Quick Summary
-1. Create FXML file
+1. Create FXML file, removing the `fx:controller="..."` line
 2. Add elements to FXML file by dragging and dropping in "Scene Builder"
 3. Give important elements an `fx:id`
 4. Set the function to call when "actioned" (clicked for a button, enter pressed for textfield etc) in the `onAction` field
