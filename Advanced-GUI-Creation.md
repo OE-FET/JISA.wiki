@@ -336,3 +336,16 @@ public class MyWindow extends JFXWindow {
 
 }
 ```
+9. Use your class in your code
+```java
+public class Main extends GUI {
+
+    public static void main (String[] args) throws Exception {
+
+        MyWindow window = new MyWindow();
+        window.show();
+
+    }
+
+}
+```
