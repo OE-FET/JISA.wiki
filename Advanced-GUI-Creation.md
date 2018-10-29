@@ -151,7 +151,7 @@ public class MessageGUI {
         // Create the stage (window) and add the layout to it in GUI thread.
         GUI.runNow(() -> {
             stage = new Stage();
-            stage.setScene(scene)
+            stage.setScene(scene);
             stage.setTitle("Example GUI");
         });
     }
@@ -213,7 +213,7 @@ public class MessageGUI {
         // Create the stage (window) and add the layout to it in GUI thread.
         GUI.runNow(() -> {
             stage = new Stage();
-            stage.setScene(scene)
+            stage.setScene(scene);
             stage.setTitle("Example GUI");
         });
     }
