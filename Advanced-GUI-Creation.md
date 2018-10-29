@@ -172,6 +172,26 @@ Platform.runLater(() -> {
 ```
 However, this will return immediately and not wait for the code to finish on the GUI thread. Therefore `JISA.GUI` provides the `GUI.runNow(...);` method which does the same but will wait for the code to finish before returning.
 
+For reference this is what the `runNow(...)` method looks like in `JISA.GUI`:
+```java
+public static void runNow(Runnable toRun) {
+
+    if (Platform.isFxApplicationThread()) {
+        toRun.run();
+    } else {
+        Semaphore s = new Semaphore(0);
+        Platform.runLater(() -> {
+            toRun.run();
+            s.release();
+        });
+        try {
+            s.acquire();
+        } catch (InterruptedException ignored) { }
+    }
+
+}
+```
+
 It is now worth adding the three methods `show()`, `hide()` and `close()` to control our window like so:
 ```java
 public class MessageGUI {
