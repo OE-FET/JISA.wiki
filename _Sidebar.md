@@ -10,6 +10,7 @@
 9. [Using Lock-In Amps](./Guide:-Using-Lock-In-Amplifiers)
 10. [Using JISA in Python](./Guide:-Using-JISA-in-Python)
 11. [Interfaces and Threads](./Guide:-Interfaces,-Threading-and-Synchronisation)
+12. [Advanced GUI Creation](./Advanced-GUI-Creation)
 
 ## References
 1. [SMU](./Reference:-SMU)
