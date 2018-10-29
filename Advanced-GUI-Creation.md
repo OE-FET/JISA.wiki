@@ -1,5 +1,7 @@
 # Advanced GUI Creation
-If you want to create a GUI more complex than can be achieved by using the various blocks provided in `JISA.GUI` then you will need to create your GUI from scratch. Thankfully, Java provides several fully-fledged GUI libraries for you to use. The most modern of these is JavaFX.
+If you want to create a GUI more complex than can be achieved by using the various blocks provided in `JISA.GUI`, like the example below, then you will need to create your GUI from scratch. Thankfully, Java provides several fully-fledged GUI libraries for you to use. The most modern of these is JavaFX.
+
+![](https://i.imgur.com/9TxC9lL.png)
 
 This page aims to provide you with the basics for creating a GUI with JavaFX, assuming that you are using IntelliJ IDEA to create your application.
 
