@@ -104,7 +104,9 @@ We will also want the button to run a function when it is clicked (to change the
 We are now ready to start writing our controller.
 
 ## Controller Class
-We should now create a new Java class where we shall write the code to control our GUI:
+We should now create a new Java class where we shall write the code to control our GUI. We are going to do this "the long way round" first then look at a simpler way after. The reason being that the longer version gives you insight into what actually happens whereas the simpler version is a shortcut that cuts all of that out.
+
+To start with:
 ```java
 public class MessageGUI {
 
@@ -243,6 +245,24 @@ public class MessageGUI {
 }
 ```
 Similarly: showing, hiding and closing a window must also be done on the GUI thread, hence why they are all within `GUI.runNow(...);` calls.
+
+Alternatively you can simply extend the `JFXWindow` class from `JISA.GUI` like so:
+```java
+public class MessageGUI extends JFXWindow {
+
+    public Label message;
+
+    public MessageGUI() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+    public void changeMessage() {
+        message.setText("Hooray!");
+    }
+
+}
+```
+This does everything we have just covered for you (including providing the `show()`, `hide()` and `close()` methods), which obviously saves you time but is not very instructive for the purposes of understanding what's going on (hence why we did it the long way around first).
 
 Now we can use our GUI:
 ```java
