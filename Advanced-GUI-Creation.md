@@ -203,19 +203,27 @@ public class MessageGUI {
     }
 
     public void show() {
-        stage.show();
+        GUI.runNow(() -> {
+            stage.show();
+        });
     }
 
     public void hide() {
-        stage.hide();
+        GUI.runNow(() -> {
+            stage.hide();
+        });
     }
 
     public void close() {
-        stage.close();
+        GUI.runNow(() -> {
+            stage.close();
+        });
     }
 
 }
 ```
+Similarly: showing, hiding and closing a window must also be done on the GUI thread, hence why they are all within `GUI.runNow(...);` calls.
+
 Now we can use our GUI:
 ```java
 public class Main extends GUI {
