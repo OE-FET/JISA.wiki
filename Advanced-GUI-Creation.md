@@ -277,3 +277,60 @@ public class Main extends GUI {
 
 }
 ```
+## Quick Summary
+1. Create FXML file
+2. Add elements to FXML file by dragging and dropping in "Scene Builder"
+3. Give important elements an `fx:id`
+4. Set the function to call when "actioned" (clicked for a button, enter pressed for textfield etc) in the `onAction` field
+5. Create controller class, extending `JFXWindow`
+```java
+public class MyWindow extends JFXWindow {
+
+}
+```
+6. Make its constructor call the parent constructor with the window title and path to fxml file
+```java
+public class MyWindow extends JFXWindow {
+
+    public MyWindow() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+}
+```
+7. Add all elements with an `fx:id` as public class properties:
+```java
+public class MyWindow extends JFXWindow {
+
+    public Label     myLabel;
+    public TextField myTextBox;
+    public Button    myButton;
+
+    public MyWindow() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+}
+```
+8. Add all methods referenced in `onAction` properties:
+```java
+public class MyWindow extends JFXWindow {
+
+    public Label     myLabel;
+    public TextField myTextBox;
+    public Button    myButton;
+
+    public MyWindow() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+    public void onButtonClick() {
+        // ...
+    }
+
+    public void onTextEntered() {
+        // ...
+    }
+
+}
+```
