@@ -26,7 +26,7 @@ sys.path.append("JISA.jar")
 from JISA.Addresses  import GPIBAddress
 from JISA.Devices    import SMU, K2450
 from JISA.Experiment import ResultList
-from JISA.GUI        import GUI
+from JISA.GUI        import GUI, Plot
 
 GUI.startGUI()
 
