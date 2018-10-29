@@ -69,6 +69,6 @@ As you might have noticed, not much really changes when using `JISA` in Python. 
 
 One small difference is that methods that have a variable number of arguments will now need their arguments supplying as an array in Python, like with `ResultList`:
 ```python
-list = ResultList(["Frequency", "Voltage", "Current"])
-list.setUnits(["Hz", "V", "A"])
+lst = ResultList(["Frequency", "Voltage", "Current"])
+lst.setUnits(["Hz", "V", "A"])
 ```
