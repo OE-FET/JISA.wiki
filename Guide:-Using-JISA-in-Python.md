@@ -37,20 +37,20 @@ smu.setCurrent(50e-3)
 smu.turnOn()
 voltage = smu.getVoltage()
 
-list = ResultList(["Voltage", "Current"])
-list.setUnits(["V", "A"])
+lst = ResultList(["Voltage", "Current"])
+lst.setUnits(["V", "A"])
 
-plot = Plot("Title", list)
+plot = Plot("Title", lst)
 plot.show()
 
-points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, True, list)
+points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 5, 10, 500, True, lst)
 
 for p in points:
     v = p.voltage
     i = p.current
 
-list.outputTable()
-list.output("file.csv")
+lst.outputTable()
+lst.output("file.csv")
 ```
 Congrats! Now you can use my lovely library in one of my least favourite languages!
 
