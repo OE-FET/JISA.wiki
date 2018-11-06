@@ -2,7 +2,9 @@
 This page is to show you how to set-up the necessary tools to be able to start making your own `JISA` applications in Java.
 
 ## 1. Getting Java
-The first thing to do is to download the Java Development Kit (JDK). How you do this will depend on your operating system.
+The first thing to do is to download the Java Development Kit (JDK). This is the set of libraries and tools needed for compiling and running Java programs.
+
+How you do this will depend on your operating system.
 
 (Note that by downloading anything from Oracle you agree to their [license agreement](http://www.oracle.com/technetwork/java/javase/terms/license/index.html).)
 
