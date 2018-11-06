@@ -63,7 +63,7 @@ The table below shows which drivers provide what sort of communications and on w
 
 (* = Requires NI-488.2 to be installed)
 
-It is therefore important that you make sure to install any of these libraries that you need to gain access to the communications protocol(s) that you want. For example, if you are only after Serial COM port communications, then you don't need to install any as `JISA` can just directly access your COM ports only using the libraries provided in your operating system.
+It is therefore important that you make sure to install any of these libraries that you need to gain access to the communications protocol(s) that you want. For example, if you are only after Serial COM port communications, then you don't need to install any as `JISA` can just directly access your COM ports only using the libraries provided in your operating system as standard.
 
 If you are after, for instance, GPIB communications then you will need to install either NI-488.2 or Linux-GPIB depending on what works best for you.
 
