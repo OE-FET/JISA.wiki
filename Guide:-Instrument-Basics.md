@@ -6,6 +6,26 @@ This page is designed to give you an overview of how one establishes communicati
 * VISA and VISADevice classes
 * Abstract classes
 
+## Drivers
+As mentioned in the [Getting Started](./Guide:-Getting-Started) guide, there are several different drivers `JISA` will try to use. These are:
+* VISA
+* Linux-GPIB
+* NI-GPIB
+* Serial (COM)
+
+If `JISA` cannot load at least one of these, your program will terminate with an error when the instrument control part of `JISA` is first initialised. When this happens you will see terminal output like the following:
+```
+Attempting to load drivers.
+Trying VISA driver...                	Success.
+Trying Linux GPIB (libgpib) driver...	Nope.
+Trying NI-GPIB (ni4882) driver...    	Success.
+Trying Serial driver...              	Success.
+Successfully loaded 3 drivers.
+```
+This will tell you which drivers are working and which are not. Typically the final one "Serial" should always work at least.
+
+When connecting to an instrument, `JISA` will attempt to connect using each of these drivers in the order they are listed here. So in the case of the system that gave the above output it will try VISA first, failing that it will try NI-GPIB and failing that it will try direct COM port access.
+
 ## Connecting to instruments
 The most basic thing to do, and probably first thing you will do, is to establish communications with an instrument. Before doing this, you need to know how your instrument is connected to your computer and any relevant address that might go with that.
 
