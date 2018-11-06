@@ -22,7 +22,7 @@ Trying NI-GPIB (ni4882) driver...    	Success.
 Trying Serial driver...              	Success.
 Successfully loaded 3 drivers.
 ```
-This will tell you which drivers are working and which are not. Typically the final one "Serial" should always work at least.
+This will tell you which drivers are working and which are not. Typically the final one "Serial" should always work at least. In the above example, which was from a Windows set-up, all but Linux-GPIB were successfully loaded.
 
 When connecting to an instrument, `JISA` will attempt to connect using each of these drivers in the order they are listed here. So in the case of the system that gave the above output it will try VISA first, failing that it will try NI-GPIB and failing that it will try direct COM port access.
 
