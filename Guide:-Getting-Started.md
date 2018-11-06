@@ -33,8 +33,39 @@ sudo add-apt-repository ppa:linuxuprising/java
 sudo apt update
 sudo apt install oracle-java10-installer
 ```
+## 2. Drivers
+`JISA` can use multiple different harware-level drivers to provide its instrument control features. The idea of VISA is to provide an umbrella API that covers all the commonly used communication protocol libraries (such as GPIB, COM ports, USB-TMC, etc) through one standard interface.
 
-## 2. Development Environment
+However, due to the most complete VISA implementation primarily being provided by National Instruments, this often fails to live up to its promise, particularly on any platform other than Windows. This is despite the various underlying libraries working just fine on their own in such situations. For this reason `JISA` tries to use not just a VISA library but some of the individual communication libraries on their own if VISA fails.
+
+Each of these is referred to as a "driver" by `JISA` and the ones currently implemented are:
+
+* National Instruments VISA Library (NI-VISA)
+* Other VISA implementations *should* work
+* Linux-GPIB (libgpib)
+* National Instruments GPIB (ni4882)
+* Native Serial Communications (provided by your OS)
+
+More are planned including:
+* USB-TMC (via libUSB)
+* TCP-IP (via Java's own libraries)
+
+The table below shows which drivers provide what sort of communications and on which platforms (W = Windows, M = MacOS, L = Linux). Platforms listed in brackets "(...)" indicate the driver is probably going to be a right pain in the arse to get working because it's made by NI.
+
+|Driver|Platforms|Protocol(s)|Installation|
+|------|---------|-----------|------------|
+|NI-VISA|W (M & L)|GPIB*, COM, TCP-IP, USB-TMC, PXI|[W](http://www.ni.com/download/ni-visa-18.0/7597/en/) [M](http://www.ni.com/download/ni-visa-18.0/7599/en/) [L](http://www.ni.com/download/ni-linux-device-drivers-2018/7664/en/)|
+|Linux-GPIB|L|GPIB|Use package manager (`libgpib`)|
+|NI-488.2|W (M & L)|GPIB|[W](http://www.ni.com/download/ni-488.2-18.5/7816/en/) [M](http://www.ni.com/download/ni-488.2-for-mac-os-18.0/7749/en/) [L](http://www.ni.com/download/ni-linux-device-drivers-2018/7664/en/)|
+|Serial|W, M & L|COM|No installation needed|
+
+(* = Requires NI-488.2 to be installed)
+
+It is therefore important that you make sure to install any of these libraries that you need to gain access to the communications protocol(s) that you want. For example, if you are only after Serial COM port communications, then you don't need to install any as `JISA` can just directly access your COM ports without the need for anything being installed.
+
+If you are after, for instance, GPIB communications then you will need to install either NI-488.2 or Linux-GPIB depending on what works best for you.
+
+## 3. Development Environment
 The next thing to install is software designed for writing Java code. Technically, all you actually need is a text-editor like notepad, but using a full IDE like IntelliJ IDEA, Eclipse or NetBeans will make life a lot easier for you.
 
 I would recommend IDEA. It's completely free and open-source and can be downloaded from here:
@@ -45,7 +76,7 @@ https://www.jetbrains.com/idea/download/
 
 The set-up should be straight forward, just use the default options whenever it asks you for anything.
 
-## 3. Project Template
+## 4. Project Template
 The final part of the set-up is to acquire the project template from here:
 
 https://github.com/OE-FET/JISA/raw/master/Experiment.zip
@@ -64,7 +95,7 @@ where `xxxx.x` are numbers (that change depending on the version of IDEA you hav
 ```
 (where `~` is your home directory)
 
-## 4. Create and Go!
+## 5. Create and Go!
 
 Now everything is set-up so you can start IDEA. Upon doing so you'll be greeted with a welcome window. On it click "Create New Project":
 ![](https://i.imgur.com/fvBfb56.png)
