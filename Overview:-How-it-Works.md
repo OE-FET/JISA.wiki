@@ -20,23 +20,43 @@ Currently, there are 4 drivers implemented:
 * NI-GPIB
 * Serial
 
-These drivers are wrapped-up by the `VISA` class in `JISA`, providing static methods to open, close, write to and read from instruments.
+Each of these are implemented as a class, respectively:
+* `VISADriver`
+* `GPIBDriver`
+* `NIGPIBDriver`
+* `SerialDriver`
 
+The purpose of a driver object is to generate `Connection` objects representing the connection to the desired instrument. As such, each driver offers two methods:
 ```java
-// Opens a connection to the instrument at the given address
-Connection connection = VISA.openInstrument(...);
+// Attempt to establish contact with an instrument at the given address
+Connection connection = driver.open(address);
 
-// Writes to the device over the connection
-connection.write(...);
+// Return an array of detected instruments using this driver
+StrAddress[] connected = driver.search();
+```
 
-// Reads from the device over the connection
-String response = connection.read();
-
-// Closes the connection
+The `Connection` object returned by `open(...)` provide the basic read and write methods (as well as various configuation options) for communicating with whatever is at the other end of the connection:
+```java
+connection.write("*IDN?");
+String idn = connection.read();
 connection.close();
 ```
 
-When `VISA.openInstrument(...)` is called, all available drivers are tried in-turn until one of them successfully connects to the instrument at the given address. This connection is then exposed as a `Connection` object, providing the basic read/write functionality needed to communicate with the instrument.
+When first accessed, the static `VISA` class takes these driver classes and tries to instantiate them. If successful (ie the driver works), they are stored statically for use. This allows `VISA` to provide two important functionalities:
+1. Open instruments by automatically selecting which driver to use
+2. Search for instruments across all available drivers
+
+These are provided by
+
+```java
+// Search for attached devices
+StrAddress[] addresses = VISA.getInstruments();
+
+// Opens a connection to the instrument at the given address
+Connection connection = VISA.openInstrument(...);
+```
+
+When `VISA.openInstrument(...)` is called, all available drivers are tried in-turn until one of them successfully connects to the instrument at the given address. If none of them work, an exception is thrown.
 
 ## VISADevice
 To encapsulte the above processes, the class `VISADevice` exists to represent a connected instrument. As its constructor parameter it takes an address which it passes to `VISA.openInstrument(...)` in order to obtain a `Connection`. It looks something roughly like this:
