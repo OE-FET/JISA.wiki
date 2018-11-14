@@ -90,8 +90,10 @@ SMUs typically require you to specify limit/range/compliance values, for both th
 ```java
 smu.setSourceRange(rangeValue);
 smu.setMeasureRange(rangeValue);
-double sRange = smu.getSourceRange();
-double mRange = smu.getMeasureRange();
+smu.useAutoSourceRange();
+double  sRange = smu.getSourceRange();
+double  mRange = smu.getMeasureRange();
+boolean sAuto  = smu.isSourceRangeAuto();
 
 // === OR ===
 
@@ -102,7 +104,7 @@ double iRange = smu.getCurrentRange();
 ```
 If the SMU in question has only discrete options available for any of these range values then the option that most closely matches your value will be selected (over-estimate for source limit, under-estimate for measure limit).
 
-For all of these methods, a range value of `n` means a range of `-n to +n`. 
+For all of these methods, a range value of `n` means a range of `-n to +n`.
 
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
