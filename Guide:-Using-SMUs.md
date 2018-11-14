@@ -84,6 +84,26 @@ Moving mean with 5 samples:
 smu.setAverageCount(5);
 smu.setAverageMode(SMU.AMode.MEAN_MOVING);
 ```
+
+## Ranges and Limits
+SMUs typically require you to specify limit/range/compliance values, for both the sourced and measured quantities. All `SMU` classes provide you with the means to configure this either by specifying ranges for source and measure, or for voltage and current:
+```java
+smu.setSourceRange(rangeValue);
+smu.setMeasureRange(rangeValue);
+double sRange = smu.getSourceRange();
+double mRange = smu.getMeasureRange();
+
+// === OR ===
+
+smu.setVoltageRange(rangeValue);
+smu.setCurrentRange(rangeValue);
+double vRange = smu.getVoltageRange();
+double iRange = smu.getCurrentRange();
+```
+If the SMU in question has only discrete options available for any of these range values then the option that most closely matches your value will be selected (over-estimate for source limit, under-estimate for measure limit).
+
+For all of these methods, a range value of `n` means a range of `-n to +n`. 
+
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
 ```
