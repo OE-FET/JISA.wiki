@@ -131,8 +131,13 @@ Limits or Compliance values are another important parameter when configuring you
 
 This can be configured using:
 ```java
-smu.setOutputLimit(limitValue);
-double limit = smu.getOutputLimit();
+smu.setVoltageLimit(voltageLimit); // Limit voltage when measured
+smu.setCurrentLimit(currentLimit); // Limit current when measured
+smu.setOutputLimit(limitValue);    // Limit measured quantity
+
+double vLimit = smu.getVoltageLimit();
+double iLimit = smu.getCurrentLimit();
+double mlimit = smu.getOutputLimit();
 ```
 
 Again, as with the ranges, what happens to this after switching source mode is not defined, so make sure to set this after switching.
