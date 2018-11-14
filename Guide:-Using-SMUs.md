@@ -224,11 +224,25 @@ IVPoint[] points = smu.doSweep(
 ## Multi-Channel SMU Basics
 SMUs with multiple channels have a somewhat obvious difference to a regular SMU: they have multiple channels. *SHOCKING*. Because of this, drivers based off the `MCMSU` class (ie multi-channel SMU) allow you to specify which channel you want to perform any of the standard SMU actions defined previously on. For example:
 ```Java
+// Set channel 0 to source voltage, channel 1 current
+smu.setSource(0, SMU.Source.VOLTAGE);
+smu.setSource(1, SMU.Source.CURRENT);
+
+// Set ranges to auto
+smu.useAutoVoltageRange(0);
+smu.useAutoVoltageRange(1);
+smu.useAutoCurrentRange(0);
+smu.useAutoCurrentRange(1);
+
+// Set compliance values
+smu.setOutputLimit(0, 0.01); // 10 mA
+smu.setOutputLimit(1, 10.0); // 10 V
+
 // Set first channel to source 5 V
-smu.setVoltage(0, 5.0);
+smu.setBias(0, 5.0);
 
 // Set second channel to source 50 mA
-smu.setCurrent(1, 50e-3);
+smu.setBias(1, 50e-3);
 
 // Turn on both channels
 smu.turnOn(0);
