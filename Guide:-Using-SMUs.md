@@ -86,7 +86,7 @@ smu.setAverageMode(SMU.AMode.MEAN_MOVING);
 ```
 
 ## Ranges and Limits
-SMUs typically require you to specify limit/range/compliance values, for both the sourced and measured quantities. All `SMU` classes provide you with the means to configure this either by specifying ranges for source and measure, or for voltage and current:
+SMUs typically allow you to specify what range of values to use for both source and measurement quantities, defining the accuracy to which these values can be set and read. All `SMU` classes provide the following methods to let you do this, either from a source/measure or a voltage/current perspective:
 ```java
 smu.setSourceRange(rangeValue);
 smu.setMeasureRange(rangeValue);
@@ -112,13 +112,30 @@ boolean iAuto  = smu.isCurrentRangeAuto();
 ```
 If the SMU in question has only discrete options available for any of these range values then the option that most closely matches your value will be selected (over-estimate for source limit, under-estimate for measure limit).
 
+It is important to note that what happens to these settings after changing source mode (ie changing from sourcing `VOLTAGE` to `CURRENT` or vice-versa) is undefined and up to the SMU itself. Therefore, it is recommended that you specify these every time you change mode.
+
 For all of these methods, a range value of `n` means a range of `-n to +n`.
 
-Limits or Compliance Values can be manipulated using the following methods:
+Most of the time you will simply want to use auto-ranging:
 ```java
-smu.setOutputLimit(double value);
+smu.setSource(SMU.Source.VOLTAGE);
+smu.useAutoMeasureRange();
+smu.useAutoSourceRange();
+
+smu.setSource(SMU.Source.CURRENT);
+smu.useAutoMeasureRange();
+smu.useAutoSourceRange();
+```
+
+Limits or Compliance values are another important parameter when configuring your SMU. This is the limit on the uncontrolled quantity. That is to say, if you are sourcing voltage then this will be the limit on current, and for sourcing current it will be the limit on voltage. The idea being that you don't want to accidentally fry your device with high currents because you didn't realise the voltage you were applying would drive a huge current.
+
+This can be configured using:
+```java
+smu.setOutputLimit(limitValue);
 double limit = smu.getOutputLimit();
 ```
+
+Again, as with the ranges, what happens to this after switching source mode is not defined, so make sure to set this after switching.
 
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
