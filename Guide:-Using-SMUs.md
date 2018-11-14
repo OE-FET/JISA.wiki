@@ -91,20 +91,34 @@ SMUs typically require you to specify limit/range/compliance values, for both th
 smu.setSourceRange(rangeValue);
 smu.setMeasureRange(rangeValue);
 smu.useAutoSourceRange();
+smu.useAutoMeasureRange();
+
 double  sRange = smu.getSourceRange();
 double  mRange = smu.getMeasureRange();
 boolean sAuto  = smu.isSourceRangeAuto();
+boolean mAuto  = smu.isMeasureRangeAuto();
 
 // === OR ===
 
 smu.setVoltageRange(rangeValue);
 smu.setCurrentRange(rangeValue);
-double vRange = smu.getVoltageRange();
-double iRange = smu.getCurrentRange();
+smu.useAutoVoltageRange();
+smu.useAutoCurrentRange();
+
+double  vRange = smu.getVoltageRange();
+double  iRange = smu.getCurrentRange();
+boolean vAuto  = smu.isVoltageRangeAuto();
+boolean iAuto  = smu.isCurrentRangeAuto();
 ```
 If the SMU in question has only discrete options available for any of these range values then the option that most closely matches your value will be selected (over-estimate for source limit, under-estimate for measure limit).
 
 For all of these methods, a range value of `n` means a range of `-n to +n`.
+
+Limits or Compliance Values can be manipulated using the following methods:
+```java
+smu.setOutputLimit(double value);
+double limit = smu.getOutputLimit();
+```
 
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
