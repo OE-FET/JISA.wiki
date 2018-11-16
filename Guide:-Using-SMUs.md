@@ -52,6 +52,14 @@ double voltage = smu.getSourceValue();
 // Returns the value of the quantity being measured
 double current = smu.getMeasureValue();
 ```
+
+If you need to switch between two-wire and four-wire measurements (sometimes called "local" and "remote" mode respectively) then use the following:
+```java
+smu.useFourProbe(true);   // Four wires
+smu.useFourProbe(false);  // Two wires
+
+boolean fourProbes = smu.isUsingFourProbe();
+```
 ## Averaging (Filtering)
 Most SMUs will offer a means of averaging over multiple measurements. With `JISA` you can configure this using:
 ```java
