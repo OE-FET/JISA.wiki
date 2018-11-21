@@ -20,7 +20,7 @@ public class DataRow implements Stringable { ... }
 public class DataPoint implements Stringable { ... }
 public class Bob implements Stringable { ... }
 ```
-we are essentailly "advertising" to the rest of our program that `MyClass` objects will have a method called `toString()` that returns a string. This lets us write code that takes a `Stringable` object and uses the `toString()` method without having to know what class it actually is. For example, we could write a method to write a line to a file that accepts anything that is `Stringable` like so:
+we are essentailly "advertising" to the rest of our program that `DataRow`, `DataPoint` and `Bob` objects will all have a method called `toString()` that returns a string. This lets us write code that takes a `Stringable` object and uses the `toString()` method without having to know what class it actually is. For example, we could write a method to write a line to a file that accepts anything that is `Stringable` like so:
 ```java
 public void writeLine(Stringable toWrite) {
     file.println(toWrite.toString());
