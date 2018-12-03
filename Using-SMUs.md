@@ -11,7 +11,7 @@ This is a guide to using the standard implementation of SMUs within JISA, includ
 Whilst each model of SMU will have its own way of operating at a hardware level, the JISA library aims to provide a common interface for all devices. As such, all SMUs when controlled through JISA have the same operating principles, be they reflected in the hardware or simulated at the software level.
 
 These principles are fairly straight-forward. The first is the nature of configuring the SMUs output. Let's examine this with the help of an example:
-```Java
+```java
 SMU smu = new K236(new GPIBAddress(0,16));
 smu.turnOff();
 smu.setVoltage(5.0);
@@ -20,7 +20,7 @@ smu.setCurrent(50e-3);
 The first thing we do after connecting to the SMU is make sure it is "turned off" by using `turnOff()`, ignore this for now. We then tell it to source 5 V but then tell it to source 50 mA. The end result is that it will source 50 mA. Using `setVoltage(...)` or `setCurrent(...)` will switch its sourcing mode to the relevant quantity. In effect `setCurrent(50e-3)` caused our SMU to disregard the previous `setVoltage(5.0)`. This is how the output of the SMU is configured.
 
 The second thing to realise is that the SMU will not output/source anything until it has been "turned on". This is why we began by making sure the SMU was "turned off" so that our settings were not immediately applied. Thus the full code to source 50 mA would be:
-```Java
+```java
 SMU smu = new K236(new GPIBAddress(0,16));
 smu.turnOff();
 smu.setCurrent(50e-3);
@@ -32,14 +32,14 @@ So important points to remember:
 * Nothing will be output until the SMU has been put in an "on" state, regardless of whether the SMU in question actually has this ability in hardware.
 
 Measuring either voltage or current is performed using the `getVoltage()` and `getCurrent()` methods like so:
-```Java
+```java
 double voltage = smu.getVoltage();
 double current = smu.getCurrent();
 ```
 This is regardless of whichever source-mode the SMU is currently in. If you are sourcing voltage, then `getCurrent()` will return the measured current value and `getVoltage()` will return the applied voltage value.
 
 Alternatively you can use the "sourced" and "measured" quantities instead of "voltage" and "current":
-```Java
+```java
 // Set to voltage source mode
 smu.setSource(SMU.Source.VOLTAGE);     
 
@@ -158,7 +158,7 @@ smu.doLogarithmicSweep(...);
 smu.doSweep(...);
 ```
 These largely do what they say on the tin. Let's take a look at one of them:
-```Java
+```java
 IVPoint[] p = smu.doLinearSweep(
   SMU.Source // Source mode for the sweep (VOLTAGE or CURRENT) 
   double     // Start value for the source 
@@ -172,11 +172,11 @@ IVPoint[] p = smu.doLinearSweep(
 This method will perform a linear sweep starting at `min`, taking `nSteps` steps up to `max` waiting for `delayTime` milliseconds before taking a measurement each time. Then if `bothDirections` is set to `true` it will do the same again but backwards from `max` to `min`. Optionally, you can specify something to be run each time a measurement is taken by use of the `onUpdate` argument.
 
 The method returns an array of `IVPoint[]` objects which each contain a voltage-current pair of values. For example, let's do a sweep of voltage from 0 V to 20 V in 10 steps then back again with a 500 ms delay time at each step:
-```Java
+```java
 IVPoint[] points = smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true);
 ```
 Each `IVPoint` object has a `voltage` and `current` property:
-```Java
+```java
 for (IVPoint point : points) {
   double voltage = point.voltage;
   double current = point.current;
@@ -184,7 +184,7 @@ for (IVPoint point : points) {
 ```
 
 Perhaps a simpler way of handling sweep results is to use a `ResultList` object. By passing a two-column `ResultList` as the `onUpdate` parameter, the program will add each data-point as it is recorded to the `ResultList`, with voltage in the first column and current in the second.
-```Java
+```java
 ResultList sweepResults = new ResultList("Voltage", "Current");
 sweepResults.setUnits("V", "A");
 
@@ -198,7 +198,7 @@ smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, sweepResults);
 ```
 
 Alternatively you can provide your own code to be run on each measurement acquisition:
-```Java
+```java
 // Number is the measurement number, point is an IVPoint
 smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
     System.out.printf(
@@ -210,7 +210,7 @@ smu.doLinearSweep(SMU.Source.VOLTAGE, 0, 20, 10, 500, true, (number, point) -> {
 Note that anything run from the `onUpdate` parameter will run on a separate thread, thus the sweep will not wait until it has finished before continuing. 
 
 All of this similarly applies to the two other sweep methods:
-```Java
+```java
 // Performs a logarithmic sweep
 IVPoint[] points = smu.doLogarithmicSweep(
   SMU.Source // Source mode (VOLTAGE/CURRENT),
@@ -222,7 +222,7 @@ IVPoint[] points = smu.doLogarithmicSweep(
   [onUpdate] // What to do on each measurement
 );
 ```
-```Java
+```java
 // Performs a sweep using points in the "values" array
 IVPoint[] points = smu.doSweep(
   SMU.Source // Source mode
@@ -236,7 +236,7 @@ IVPoint[] points = smu.doSweep(
 
 ## Multi-Channel SMU Basics
 SMUs with multiple channels have a somewhat obvious difference to a regular SMU: they have multiple channels. *SHOCKING*. Because of this, drivers based off the `MCMSU` class (ie multi-channel SMU) allow you to specify which channel you want to perform any of the standard SMU actions defined previously on. For example:
-```Java
+```java
 // Set channel 0 to source voltage, channel 1 current
 smu.setSource(0, SMU.Source.VOLTAGE);
 smu.setSource(1, SMU.Source.CURRENT);
@@ -277,15 +277,15 @@ These can come in two forms:
 2. Combo Sweeps
 
 A nested sweep is when you specify n individual sweeps and they are run in a nested structure. That is to say, for each step in the first sweep, the second sweep is run and so on. A combo sweep is simply a number of sweeps (of equal length) run in unison. To initialise a nested sweep you do the following:
-```Java
+```java
 MCSMU.Sweep sweep = smu.createNestedSweep();
 ```
 and to initialise a combo sweep:
-```Java
+```java
 MCSMU.Sweep sweep = smu.createComboSweep();
 ```
 Now we can use the `MCSMU.Sweep` object `sweep` to input the parameters of each sweep, much like you would for a normal sweep on a single channel:
-```Java
+```java
 sweep.addLinearSweep(
   int        // channel number,
   SMU.Source // source mode [VOLTAGE or CURRENT]
@@ -315,11 +315,11 @@ sweep.addSweep(
 );
 ```
 When you have configured all the sweeps to run in your multi-channel sweep you can execute it by calling `run()`:
-```Java
+```java
 MCIVPoint[] points = sweep.run();
 ```
 Note that the array it returns is now an array of `MCIVPoint` objects instead of `IVPoint` objects. The difference is that each `MCIVPoint` objects contains an `IVPoint` object for each SMU channel. You can get the `IVPoint` object for a given channel by use of `getChannel(...)` like so:
-```Java
+```java
 for (MCIVPoint point : points) {
 
     // Use getChannel(...) to access each channel's data-point:
@@ -334,7 +334,7 @@ for (MCIVPoint point : points) {
 }
 ```
 You can also just get the voltage and current values in a single line each like so:
-```Java
+```java
 for (MCIVPoint point : points) {
 
     double voltage0  = point.getChannel(0).voltage;
@@ -345,7 +345,7 @@ for (MCIVPoint point : points) {
 }
 ```
 Much like with a single-channel sweep you can specify something to happen on each step of the sweep by specifying it as an argument of `run()`:
-```Java
+```java
 sweep.run((number, point) - > {
     System.out.printf("Channel 0 I = %e A, Channel 2 V = %e V\n",
         point.getChannel(0).current,
@@ -354,7 +354,7 @@ sweep.run((number, point) - > {
 });
 ```
 Or you can simply give it a `ResultList` object as before to update with each measurement as it is acquired. Such an object should have a voltage and current column for each channel the SMU has (regardless of how many you are actually using in the sweep). So for a 3-channel SMU:
-```Java
+```java
 ResultList results = new ResultList(
     "Voltage 0", "Current 0",
     "Voltage 1", "Current 1",
@@ -376,7 +376,7 @@ sweep.run(results);
 
 ## Treating a Single MCSMU as Separate SMUs
 Another way of using the different channels on an `MCSMU` through `JISA` is to treat each channel as its own "virtual" single-channel `SMU`. This is done by use of the `getChannel(...)` method like so:
-```Java
+```java
 SMU smu1 = multiSMU.getChannel(0);
 SMU smu2 = multiSMU.getChannel(1);
 ```
@@ -385,7 +385,7 @@ So in this case, using `smu1` will actually translate to controlling channel 0 o
 The reasoning behind this is that if you had a number of SMUs in your set-up that at some point get replaced by a single multiple-channel SMU, you can swap them out without having to change the bulk of your code. That is, as far as your program is concerned they still are separate instruments.
 
 For example, if we had an experiment that used two Keithley 2450s:
-```Java
+```java
 SMU smu1 = new K2450(new GPIBAddress(0,14));
 SMU smu2 = new K2450(new GPIBAddress(0,15));
 
@@ -401,7 +401,7 @@ smu2.doLinearSweep(...);
 // etc...
 ```
 But then your two SMUs get replaced by a single Keithley 2600, you can simply do this:
-```Java
+```java
 MCSMU mcSMU = new K2600B(new GPIBAddress(0,15));
 SMU   smu1  = mcSMU.getChannel(0);
 SMU   smu2  = mcSMU.getChannel(1);
@@ -421,7 +421,7 @@ That is to say that you only need to change those three lines at the top, the bu
 
 ## Treating Multiple SMUs as a Single MCSMU
 It is also conceivable that you might want to do the reverse of what we did in the previous section: to treat multiple `SMU` instruments as a single `MCSMU` (ie pretend that n individual SMUs are actually one SMU with n channels). This can be achieved by use of the `SMUCluster` class like so:
-```Java
+```java
 SMU   smu1 = new K2450(new GPIBAddress(0,14));
 SMU   smu2 = new K236(new GPIBAddress(0,15));
 MCSMU smu3 = new K2600B(new GPIBAddress(0,16));
@@ -431,7 +431,7 @@ MCSMU combined = new SMUCluster(smu1, smu2, smu3);
 In the above example we have combined three SMUs into a single virtual SMU called `combined`. K2600B is a multi-channel SMU with two channels. The result is that the `combined` SMU has 4 channels. The first is `smu1`, the second is `smu2` and the third and fourth are the two channels of `smu3`.
 
 This structure is to allow for two things. The first is the reverse of the previous splitting an `MCSMU` into several `SMU` objects: if you have a multi-channel SMU that at some point gets replaced with separate SMUs, you can just use this `SMUCluster` object to carry on as if your separate SMUs are still a single SMU, thus allowing your code to continue working without serious modification. The second is that it allows you to perform multi-channel sweeps using separate SMUs, since `SMUCluster` is derived from `MCSMU`, you can use exactly the same principles as set out in the MCSMU sweep section, ie:
-```Java
+```java
 MCMSU.Sweep sweep = combined.createNestedSweep();
 
 sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 20, 10, 500, true);

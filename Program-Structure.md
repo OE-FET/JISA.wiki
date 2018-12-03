@@ -1,6 +1,6 @@
 # Program Structure
 Java is a completely object-oriented language. So-much-so that absolutely everything in Java must be written inside a class. As a result, the code that runs when the program is started is contained in a method inside a class. Normally, both this method and class are called "Main" like so:
-```Java
+```java
 public class Main {
 
   public static void main(String[] args) {
@@ -14,7 +14,7 @@ public class Main {
 When your code is executed, Java will look for the static method `main()` inside the class `Main` and run that.
 
 In general, you could write your entire program within this method. However, this might not be best practice. In the case of writing a control program using `JISA`, you might notice that the template code looks like this:
-```Java
+```java
 public class Main {
 
   public static void run() throws Exception {
@@ -50,7 +50,7 @@ This is already included for you if you use the project template.
 
 ## Static, Class-Wide Variables
 Sometimes you will have a variable or object that you need to be able to access across multiple different functions. To do this, just declare it in the class instead of your method like so:
-```Java
+```java
 public class Main {
 
   // Declaring them up here

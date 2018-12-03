@@ -14,7 +14,7 @@ The guiding principle behind the instrument control is to provide a common inter
 
 As an example, despite Keithley 236 and 2450 SMUs being wildly different from each other in how they are remotely controlled, JISA presents them to the user in a standard manner, effectively "translating" standard function calls by the user into the different underlying command structure used by the different devices.
 
-```Java
+```java
 SMU smu1 = new K2450(new GPIBAddress(0, 15));
 SMU smu2 = new K236(new GPIBAddress(0, 16));
 
@@ -40,7 +40,7 @@ The same applies for all other types of device implemented so far, including loc
 ## Handling Results
 JISA provides a class called ``ResultList`` designed to encapsulate experimental data generated using the instrument control structures. This provides a quick way to record data and then export it as a CSV file, MATLAB script or even an ASCII table.
 
-```Java
+```java
 ResultList results = new ResultList("Voltage", "Current");
 results.setUnits("V", "A");
 
@@ -91,7 +91,7 @@ results.outputTable();
 ## GUI Elements
 JISA provides some basic GUI components, allowing you to piece them together to create a user-friendly front-end to control and/or observe your experiment. Most significantly including elements that will display the contents of a ``ResultList`` object in real-time to the user.
 
-```Java
+```java
 ResultList results = new ResultList("Voltage", "Current");
 results.setUnits("V", "A");
 

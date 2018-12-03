@@ -1,5 +1,5 @@
 # Reference: SMU
-```Java
+```java
 public abstract class SMU extends VISADevice
 ```
 Abstract class to define the standard functionality of source measure units.
@@ -12,7 +12,7 @@ In plain English, this page details all the methods that you can use on any Sour
 These are methods that all `SMU` classes are required to implement.
 
 ### getVoltage
-```Java
+```java
 public abstract double getVoltage() throws DeviceException, IOException
 ```
 
@@ -25,7 +25,7 @@ Returns the voltage either being applied or measured by the SMU.
 ***
 
 ### getCurrent
-```Java
+```java
 public abstract double getCurrent() throws DeviceException, IOException
 ```
 
@@ -38,7 +38,7 @@ Returns the current either being injected or measured by the SMU.
 ***
 
 ### setVoltage
-```Java
+```java
 public abstract void setVoltage(double voltage) throws DeviceException, IOException
 ```
 
@@ -51,7 +51,7 @@ Sets the voltage value to be applied by the SMU (switching to voltage source mod
 ***
 
 ### setCurrent
-```Java
+```java
 public abstract void setCurrent(double current) throws DeviceException, IOException
 ```
 
@@ -64,7 +64,7 @@ Sets the current value to be applied by the SMU (switching to current source mod
 ***
 
 ### turnOn
-```Java
+```java
 public abstract void turnOn() throws DeviceException, IOException
 ```
 
@@ -76,7 +76,7 @@ Turns the output of the SMU on
 ***
 
 ### turnOff
-```Java
+```java
 public abstract void turnOff() throws DeviceException, IOException
 ```
 
@@ -88,7 +88,7 @@ Turns the output of the SMU off
 ***
 
 ### isOn
-```Java
+```java
 public abstract boolean isOn() throws DeviceException, IOException
 ```
 
@@ -101,7 +101,7 @@ Checks whether the output of the SMU is currently enabled
 ***
 
 ### setSource
-```Java
+```java
 public abstract void setSource(Source source) throws DeviceException, IOException
 ```
 
@@ -114,7 +114,7 @@ Sets the source mode of the SMU (VOLTAGE or CURRENT)
 ***
 
 ### getSource
-```Java
+```java
 public abstract Source getSource() throws DeviceException, IOException
 ```
 
@@ -127,7 +127,7 @@ Returns the current source mode of the SMU (VOLTAGE OR CURRENT)
 ***
 
 ### setBias
-```Java
+```java
 public abstract void setBias(double level) throws DeviceException, IOException
 ```
 
@@ -140,7 +140,7 @@ Sets the value for whichever parameter is currently being sourced
 ***
 
 ### getSourceValue
-```Java
+```java
 public abstract double getSourceValue() throws DeviceException, IOException
 ```
 
@@ -153,7 +153,7 @@ Returns the value of whichever parameter is set as source currently
 ***
 
 ### getMeasureValue
-```Java
+```java
 public abstract double getMeasureValue() throws DeviceException, IOException
 ```
 
@@ -169,7 +169,7 @@ Returns the value of whichever parameter is set as measure currently
 These are methods with an implementation given in `SMU`. All deriving classes will inherit these implementations, giving them this basic functionality for "free". However, developers may wish to override these still if the specific device being developed for has a more efficient means of performing these actions.
 ***
 ### doLinearSweep
-```Java
+```java
 public DataPoint[] doLinearSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) throws DeviceException, IOException
 ```
 
@@ -187,7 +187,7 @@ Performs a linear sweep of either VOLTAGE or CURRENT, returning the V-I data poi
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 
-```Java
+```java
 public DataPoint[] doLinearSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
 
@@ -208,7 +208,7 @@ Performs a linear sweep of either VOLTAGE or CURRENT, returning the V-I data poi
 ***
 
 ### doLogarithmicSweep
-```Java
+```java
 public DataPoint[] doLogarithmicSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) throws DeviceException, IOException
 ```
 
@@ -226,7 +226,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 
-```Java
+```java
 public DataPoint[] doLogarithmicSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
 
@@ -247,7 +247,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
 ***
 
 ### doSweep
-```Java
+```java
 public DataPoint[] doSweep(Source source, double[] values, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
 
@@ -264,7 +264,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 
-```Java
+```java
 public DataPoint[] doSweep(Source source, double[] values, boolean symmetric, long delay) throws IOException, DeviceException
 ```
 
@@ -284,7 +284,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
 These are structures pertinent to and used by `SMU` objects.
 ***
 ### Source
-```Java
+```java
 public enum Source
 ```
 
@@ -295,7 +295,7 @@ Enumeration of source modes
 ***
 
 ### DataPoint
-```Java
+```java
 public class DataPoint
 ```
 
@@ -307,7 +307,7 @@ Class to contain voltage-current data points
 ***
 
 ### ProgressMonitor
-```Java
+```java
 public interface ProgressMonitor
 ```
 

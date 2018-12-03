@@ -11,7 +11,7 @@ SMUs that have multiple channels all extend the `MCSMU` abstract class. This in-
 The differences largely come down to the fact that you can now specify which channel you are referring to when calling all the standard `SMU` functions. Each channel is assigned a number, starting at 0. So an SMU with 3 channels would have channel numbers 0, 1 and 2.
 
 For example if I wanted to set the voltage on channel 0 (ie first channel) and set the current on channel 1:
-```Java
+```java
 smu.setVoltage(0, 5.3);   // Set voltage on channel 0 to 5.3 V
 smu.setCurrent(1, 50e-3); // Set current on channel 1 to 50 mA
 ```
@@ -20,7 +20,7 @@ smu.setCurrent(1, 50e-3); // Set current on channel 1 to 50 mA
 With having multiple channels comes the ability to perform nested sweeps (ie sweep one channel at every step of a sweep in another). Since this is more complex than just a straight-forward sweep, we introduce `MCSMU.Sweep` objects to first configure your sweep then run it.
 
 For example, if we wanted to linearly sweep channel 1 from 0 V to 20 V in 5 steps but at each step sweep channel 0 from 0 V to 8 V and back in 4 steps each way (both with a 500 ms delay) we would do the following:
-```Java
+```java
 MCSMU.Sweep sweep = smu.createMultiSweep();
 
 sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500, false);
@@ -29,7 +29,7 @@ sweep.addLinearSweep(0, SMU.Source.VOLTAGE, 0, 8, 4, 500, true);
 MCSMU.DataPoint[] points = sweep.run();
 ```
 This returns an array of Multi-Channel `DataPoint` objects. Each one represents an overall step in the sweep:
-```Java
+```java
 for (MCSMU.DataPoint point : points) {
 
   double vChannel1 = point.getChannel(1).voltage; // Voltage of channel 1
@@ -41,21 +41,21 @@ for (MCSMU.DataPoint point : points) {
 ```
 ## Treating an MCSMU as multiple SMUs
 If you wish to treat an `MCSMU` as multiple `SMU` objects you can do so by use of `getChannel(...)`:
-```Java
+```java
 SMU smu1 = mcSmu.getChannel(0);
 SMU smu2 = mcSmu.getChannel(1);
 ```
 After which, in this example, calling `getVoltage()`, `setCurrent(...)` etc on `smu1` or `smu2` will perform that action on channel 0 or channel 1 respectively of `mcSmu`.
 ## Treating multiple SMUs as an MCSMU
 If you have multiple SMUs it may be advantageous for you to consider them as a single SMU with multiple channels. To do this use the `SMUCluster` class like so:
-```Java
+```java
 SMUCluster cluster = new SMUCluster(
   new K236(new GPIBAddress(0,14)),
   new K2450(new GPIBAddress(0,15))
 );
 ```
 This example creates an `SMUCluster` made up of a K236 and a K2450. `SMUCluster` is a type of `MCSMU` so now you can use functionality like the multi-channel sweep to perform the same sweep as we did with the multi-channel SMU but using two separate SMUs this time:
-```Java
+```java
 MCSMU.Sweep sweep = cluster.createMultiSweep();
 
 sweep.addLinearSweep(1, SMU.Source.VOLTAGE, 0, 20, 5, 500, false);

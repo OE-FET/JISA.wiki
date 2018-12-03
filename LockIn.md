@@ -1,5 +1,5 @@
 # Reference: Lock-In Amplifiers
-```Java
+```java
 public abstract class LockIn extends VISADevice
 ```
 Abstract class to define the standard functionality of lock-in amplifiers
@@ -10,7 +10,7 @@ This page has been generated from the [JavaDoc](https://oe-fet.github.io/JISA/in
 This section details methods that the abstract class `LockIn` requires all extending (non-abstract) classes to implement. That is to say for users of this library all `LockIn` based classes will provide these functions and for developers any `LockIn` derived class that you create **must** implement these (otherwise your class will not compile).
 ***
 ### setRefMode
-```Java
+```java
 public abstract void setRefMode(RefMode mode) throws IOException, DeviceException
 ```
 
@@ -25,7 +25,7 @@ Sets whether the lock-in amplifier is to use an internal or external reference s
 ***
 
 ### setOscFrequency
-```Java
+```java
 public abstract void setOscFrequency(double frequency) throws IOException, DeviceException
 ```
 
@@ -40,7 +40,7 @@ Sets the frequency of the internal oscillator of the amplifier (eg for internal 
 ***
 
 ### setOscPhase
-```Java
+```java
 public abstract void setOscPhase(double phase) throws IOException, DeviceException
 ```
 
@@ -55,7 +55,7 @@ Sets the phase of the internal oscillator
 ***
 
 ### setOscAmplitude
-```Java
+```java
 public abstract void setOscAmplitude(double level) throws IOException, DeviceException
 ```
 
@@ -70,7 +70,7 @@ Sets the amplitude of the internal oscillator output.
 ***
 
 ### setTimeConstant
-```Java
+```java
 public abstract void setTimeConstant(double seconds) throws IOException, DeviceException
 ```
 
@@ -85,7 +85,7 @@ Sets the time constant to use for locking onto a signal (or closest over-approxi
 ***
 
 ### getFrequency
-```Java
+```java
 public abstract double getFrequency() throws IOException, DeviceException
 ```
 
@@ -100,7 +100,7 @@ Returns the frequency of the reference signal
 ***
 
 ### getRefPhase
-```Java
+```java
 public abstract double getRefPhase() throws IOException, DeviceException
 ```
 
@@ -115,7 +115,7 @@ Returns the phase of the reference signal
 ***
 
 ### getRefAmplitude
-```Java
+```java
 public abstract double getRefAmplitude() throws IOException, DeviceException
 ```
 
@@ -130,7 +130,7 @@ Returns the amplitude of the reference signal
 ***
 
 ### getLockedAmplitude
-```Java
+```java
 public abstract double getLockedAmplitude() throws IOException, DeviceException
 ```
 
@@ -145,7 +145,7 @@ Returns the amplitude of the signal component locked on to by the amplifier
 ***
 
 ### getTimeConstant
-```Java
+```java
 public abstract double getTimeConstant() throws IOException, DeviceException
 ```
 
@@ -162,7 +162,7 @@ Returns the set time constant, in seconds
 These are methods that already have an implementation in `LockIn`, however you may wish to override them in a deriving class if that particular lock-in has a more efficient means of performing the same task.
 ***
 ### waitForStableLock
-```Java
+```java
 public void waitForStableLock(double pctMargin, long duration) throws IOException, DeviceException
 ```
 
@@ -177,7 +177,7 @@ Halts the current thread (ie pauses the program) until the lock-in has a stable 
    * `IOException` — Upon communication error
    * `DeviceException` — Upon compatibility error
 
-```Java
+```java
 public void waitForStableLock() throws IOException, DeviceException
 ```
 
@@ -191,7 +191,7 @@ Halts the current thread (ie pauses the program) until the lock-in has a stable 
 Structures used by the `SMU` class and extending classes.
 ***
 ### RefMode
-```Java
+```java
 public enum RefMode
 ```
 Enumeration of reference modes

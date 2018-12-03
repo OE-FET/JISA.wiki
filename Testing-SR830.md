@@ -4,7 +4,7 @@ Here's some example code for a short experiment that I ran to test how accuratel
 The lock-in was set up so that the output of its internal oscillator was connected to the lock-in input and the lock-in was told to be in internal referencing mode (ie use the internal oscillator as reference). In effect, this meant the lock-in would be locking on to itself.
 
 ## The code, just the code
-```Java
+```java
 import ...;
 public class Main extends GUI {
 
@@ -52,7 +52,7 @@ public class Main extends GUI {
 ```
 
 ## The code with commentary
-```Java
+```java
 LockIn lock = new SR830(new GPIBAddress(0,30)); // The lock-in was connected via GPIB
 lock.setRefMode(LockIn.RefMode.INTERNAL);       // Use internal reference mode
 lock.setOscAmplitude(50e-3);                    // Set oscillator amplitude to 50 mV

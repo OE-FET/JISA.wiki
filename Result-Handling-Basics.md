@@ -10,7 +10,7 @@ Currently there are two implementations of `ResultTable`: `ResultList` and `Resu
 * `ResultStream` streams any data you add to it directly to a file, saving memory but is slower.
 
 As an example, let's say that we will be recording values of Frequency, Voltage and Current. Therefore we would write:
-```Java
+```java
 ResultTable results = new ResultList("Frequency", "Voltage", "Current");
 ```
 Alternatively, to write the data directly to file with a `ResultStream`:
@@ -18,7 +18,7 @@ Alternatively, to write the data directly to file with a `ResultStream`:
 ResultTable results = new ResultStream("fileName.csv", "Frequency", "Voltage", "Current");
 ```
 We now have our newly created (and empty) list `results`. If we want, we can tell it what the units of each column are like so:
-```Java
+```java
 results.setUnits("Hz", "V", "A");
 ```
 Now our `ResultTable` object is fully set-up. It is important to remember the structure we have just defined here:
@@ -31,19 +31,19 @@ Now our `ResultTable` object is fully set-up. It is important to remember the st
 
 ## Adding Data
 Every time we want to add a new row of data to the list we simply call `addData(...)` specifying the value for each column in order:
-```Java
+```java
 results.addData(frequencyValue, voltageValue, currentValue);
 ```
 ## Accessing Data
 You can access data that has been added by looping over the object to access each individual row as `Result` objects like so
-```Java
+```java
 for (Result row : results) {
   // Do something with row
 }
 ```
 Effectively what that loop is saying is "for each `Result` object, which we shall call `row`, in `results` do this...".
 You can then access the value of each column using `get(...)` like so:
-```Java
+```java
 for (Result row : results) {
   double frequency = row.get(0);
   double voltage   = row.get(1);
@@ -52,7 +52,7 @@ for (Result row : results) {
 ```
 ## Outputting Data On-Screen
 If you want to quickly output the data to the terminal in a formatted way you can use the `outputTable()` method like so:
-```Java
+```java
 results.outputTable();
 ```
 The result of this is something like:
@@ -83,13 +83,13 @@ The result of this is something like:
 ```
 ## Writing Data to File
 To write the data as a CSV file, simply use the `output(...)` method like so:
-```Java
+```java
 results.output("file-name.csv");
 ```
 Of course, if you're using a `ResultStream` this will be done automatically as you add data. However, you can still call `output(...)` to output again elsewhere if you so wish.
 
 Alternatively, you can output the data as a MATLAB script to load the columns in as variables in MATLAB using the `outputMATLAB(...)` method. With this method you need to specify the variable name for each column:
-```Java
+```java
 results.outputMATLAB("file-name.m", "F", "V", "I");
 ```
 The above example will create a MATLAB script that will load-in the data, putting the Frequency column in the MATLAB variable `F`, Voltage into `V` and Current into `I`.

@@ -13,7 +13,7 @@ Note that data shown in these examples is all completely ficticious, mostly rado
 
 ## Set-Up
 If you want to use GUI elements in your application you will need to first make a small change to you `Main` class. Specifically you will need to make it extend `GUI`, so that it now looks like:
-```Java
+```java
 public class Main extends GUI {
 
   public static void run() throws Exception {
@@ -61,24 +61,24 @@ this way, the GUI thread will keep going until `GUI.stopGUI()` is called. Trying
 
 ## Table
 The simplest of these GUI elements is `Table`. This is a window that will display the contents of a `ResultList` object in real-time as a table. Let's say we have a `ResultList` object called `list`,
-```Java
+```java
 ResultList list = new ResultList("Frequency", "Voltage", "Current");
 list.setUnits("Hz", "V", "A");
 ```
 then we can create a `Table` to display its contents like so:
-```Java
+```java
 Table table = new Table("My Results", list);
 ```
 Now that the `Table` is created, we can make it show itself by use of `show()`:
-```Java
+```java
 table.show();
 ```
 then to temporarily hide it:
-```Java
+```java
 table.hide();
 ```
 and to permanently close it:
-```Java
+```java
 table.close();
 ```
 The result looks like this:
@@ -91,17 +91,17 @@ This table updates automatically every time something new is added to our `Resul
 Perhaps the coolest of them all is the plot element. This will plot one column of the `ResultList` against another, displaying updates in real-time with some nifty animations.
 
 Let's assume the same `ResultList` as before:
-```Java
+```java
 ResultList list = new ResultList("Frequency", "Voltage", "Current");
 list.setUnits("Hz", "V", "A");
 ```
 Then if we do
-```Java
+```java
 Plot plot = new Plot("My Plot Title", list);
 plot.show();
 ```
 like with `Table` we will get a plot of the first two columns (ie Frequency on the x-axis and Voltage on the y-axis). To specify different columns you just need to provide their column number. For example, to plot Current against Voltage:
-```Java
+```java
 Plot plot = new Plot("My Plot Title", list, 1, 2);
 ```
 This results in a plot like this:
@@ -109,11 +109,11 @@ This results in a plot like this:
 [![](https://i.imgur.com/nH41WSU.png)](https://i.imgur.com/nH41WSU.png)
 
 Alternatively, if you want to plot multiple things, you can create the `Plot` like so:
-```Java
+```java
 Plot plot = new Plot("My Plot Title", "X-Axis Label", "Y-Axis Label");
 ```
 Then add each data series manually:
-```Java
+```java
 plot.watchList(list, 1, 2, "Current", Color.RED);
 plot.watchList(list, 1, 0, "Frequency", Color.BLUE);
 ```
@@ -123,24 +123,24 @@ This will tell the `Plot` to plot Current vs Voltage in red labelled as "Current
 
 ## Progress
 In many cases, it is useful to display the current progress of an operation by use of a progress bar. This is easily implemented using JISA by use of the `Progress` class. Simple create a `Progress` object and `show()` it like so:
-```Java
+```java
 Progress bar = new Progress("Title Goes Here");
 bar.show();
 ```
 then at any point you can update its value like so:
-```Java
+```java
 bar.setProgress( value, maxValue );
 ```
 You can also change the title at any time by use of:
-```Java
+```java
 bar.setTitle("New Title");
 ```
 and add an extra message to show underneath the bar (ie to tell the user what is currently happening) by use of:
-```Java
+```java
 bar.setStatus("Measuing voltage...");
 ```
 To see this, consider the following code:
-```Java
+```java
 Progress bar = new Progress("Current Progress");
 bar.setStatus("This is a demo");
 bar.setProgress(0,10);
@@ -189,7 +189,7 @@ bar.setStatus("All done!");</pre>
 
 ## Grid
 If you have multiple GUI elements, it can be annoying to have each in a separate window. To remedy this, JISA provides the `Grid` class. This will take other GUI elements at display them in a signal window, in a tiled formation. This is done very easily like so:
-```Java
+```java
 // Create list to store results
 ResultList list = new ResultList("Frequency", "Voltage", "Current");
 list.setUnits("Hz", "V", "A");
@@ -210,7 +210,7 @@ The results of which looks like:
 [![](https://i.imgur.com/ssU4jHh.png)](https://i.imgur.com/ssU4jHh.png)
 
 A `Grid` is also a good way of creating a GUI to control your experiment. You can add bottons to the top of the grid in a toolbar by using the `addToolbarButton(...)` method. Clearly you will need to define what you want the program to do when the button is clicked. This can be done in a couple of different ways. The first is to directly write the code you want to run when clicked like so:
-```Java
+```java
 grid.addToolbarButton("Button Text", () -> {
   // Code to run when button is clicked goes here
 });
@@ -218,7 +218,7 @@ grid.addToolbarButton("Button Text", () -> {
 (the `() -> {}` is called a lambda expression)
 
 Alternatively, if you have a function defined somewhere and you want it to run that when clicked you can simply write its name (including class name) like so:
-```Java
+```java
 public class Main extends GUI {
 
   public static void run() {
@@ -240,7 +240,7 @@ The end result looks like this:
 
 As an example, let's look at how we'd go about making a GUI much like the one above that only causes the experiment to start when the button is pressed:
 
-```Java
+```java
 
 public class Main extends GUI {
 

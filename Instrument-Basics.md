@@ -36,7 +36,7 @@ For instance your device might be connected via:
 * Serial Port / RS232
 
 To manage these different protocols and to allow JISA to know which one you are using, you will need to create an object representing its address on that protocol. These go like this:
-```Java
+```java
 new GPIBAddress( boardNumber, addressNumber );
 new USBAddress( manufacturer, model, serial );
 new TCPIPAddress( address );
@@ -44,16 +44,16 @@ new SerialAddress( comPortNumber );
 ```
 
 For instance, if my instrument is connected via GPIB to the first GPIB card/adapter connected to the computer (ie board 0) and is set to be at address 15 then I would write:
-```Java
+```java
 new GPIBAddress(0, 15);
 ```
 or if it is connected via TCP-IP on an ethernet cable at IP address ``192.168.0.5`` then I would write:
-```Java
+```java
 new TCPIPAddress("192.168.0.5");
 ```
 
 Once we have figured out which address object to use and what parameters to supply it with, we can move on to instantiating an object to represent the instrument itself. For example, let us say we want to connect to a Keithley 2450 SMU on GPIB board 0, address 15, we would use the K2450 class like so:
-```Java
+```java
 K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
 
@@ -61,7 +61,7 @@ Provided nothing goes wrong here, your connection is now established and the obj
 
 ## Basic control examples
 The following is an example of something you might do using your newly instantiated K2450 object:
-```Java
+```java
 K2450 smu = new K2450(new GPIBAddress(0, 15));           // Connect to instrument
                                                          //
 smu.setVoltage(5.0);                                     // Set to source 5 volts
@@ -97,12 +97,12 @@ for (IVPoint point : points) {                           // Loop through each da
 
 ## Searching for instruments using VISA
 If you are unsure on the address of your device you can ask VISA to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
-```Java
+```java
 InstrumentAddress[] addresses = VISA.getInstruments();
 ```
 
 You can then loop through this array and output the raw VISA address as a string using `.getVISAAddress()` like this:
-```Java
+```java
 for (InstrumentAddress address : addresses) {
     System.out.println(address.getVISAAddress());
 }
@@ -117,7 +117,7 @@ ASRL5::INSTR
 ```
 
 You can then either work out from the raw VISA address which Address object and parameters you should use, or just copy and paste it into a `StrAddress` object:
-```Java
+```java
 K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
 // === OR ===
 K2450 smu = new K2450(new GPIBAddress(0, 15));
@@ -138,7 +138,7 @@ System.out.printf(
 The class `VISA` is completely static. Its purpose is to provide access to the native VISA library on the system, but wrapping it in a Java-friendly way. In general, you should never need to use/read/change this class, with the only exception being `VISA.getInstruments()`.
 
 It provides methods like:
-```Java
+```java
 // Open communications with an instrument
 long instrumentHandle = VISA.openInstrument("VISA::ADDRESS::INSTR");
 
@@ -154,7 +154,7 @@ VISA.closeInstrument(instrumentHandle);
 Clearly this is quite cumbersome, therefore the `VISADevice` class is introduced to wrap this up nicely. Each `VISADevice` object represents an instrument and provides the basic read and write functions that are used to send all device commands and read device responses. All device classes (such as `K2450`, `K236`, `SR830` etc) derive from this class, extending upon it by implementing methods like `getVoltage()` which simply call the `write()` and `read()` methods inherited from `VISADevice` to carry out the requested action without you, the user, ever having to know the actual command to send to the instrument.
 
 For example, querying the instrument to measure voltage:
-```Java
+```java
 VISADevice instrument = new VISADevice(new GPIBAddress(0, 15));
 
 instrument.write("MEASURE:VOLT?");
@@ -164,7 +164,7 @@ double voltage = instrument.queryDouble("MEASURE:VOLT?");
 ```
 
 This is then neatly packaged into the `getVoltage()` method in the `K2450` class like so:
-```Java
+```java
 public class K2450 extends VISADevice {
     ...
     public double getVoltage() {
@@ -181,7 +181,7 @@ This simple model of direct inheritance is not actually quite how things are don
 The class `SMU` is what is known as an "abstract" class. This means that it contains one or more methods that are themselves "abstract". If a method is abstract, it means that its name, return type and arguments are defined but it has no implementation (ie it has no code in it!). The result of this is that we cannot instantiate an SMU object since parts of it are missing!
 
 However, this has the effect that if we were to create a class that extends `SMU`, we will be forced to implement those abstract methods. For example, the first few abstract methods in `SMU` are:
-```Java
+```java
 public abstract class SMU extends VISADevice {
     ...
     public abstract double getVoltage();
@@ -192,14 +192,14 @@ public abstract class SMU extends VISADevice {
 }
 ```
 The results is that now when we create the `K2450` class:
-```Java
+```java
 public class K2450 extends SMU { ... }
 ```
 we will be required to implement the functions `getVoltage()`, `getCurrent()`, `setVoltage(...)`, `setCurrent(...)` or else we will get an error and our code will not compile or run.
 
 However, not all methods in `SMU` are abstract. Since it is implied and required that extending classes will implement all the abstract methods, non-abstract (referred to as "concrete") methods can be made that make calls to these not-yet existent methods to perform more complex functions, such as sweeps:
 
-```Java
+```java
 public DataPoint[] doSweep(Source source, double[] values, long delay, boolean symmetric) {
     ...
 }
@@ -232,13 +232,13 @@ The same concept used here for SMU instruments also applies to every other devic
 This interchangability extends even the the idea of SMUs with multiple channels. Such instruments extend the `MCSMU` class which in-turn extends `SMU`, offering all the same functions but requiring you to specify which channel you are referring to.
 
 To allow for the straight-forward exchange of multiple SMUs with a Multi-Channel SMU you can extract each channel from an `MCSMU` object as its own virtual `SMU` object like so:
-```Java
+```java
 MCSMU multiChannel = new new K2600(new GPIBAddress(0, 14));
 SMU   channel0     = multiChannel.getChannel(0);
 SMU   channel1     = multiChannel.getChannel(1);
 ```
 thus allowing you to control each channel as if it was a separate SMU. The obvious advantage of this is that if we had two SMUs and at some point they get replaced with a two-channel SMU, the code will only require minimal change:
-```Java
+```java
 SMU smu1 = new K2450(new GPIBAddress(0,15));
 SMU smu2 = new K236(new GPIBAddress(0,16));
 
@@ -246,7 +246,7 @@ IVPoint [] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
 IVPoint [] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 would only need to change to:
-```Java
+```java
 MCSMU smu  = new K2600(new GPIBAddress(0,14));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);

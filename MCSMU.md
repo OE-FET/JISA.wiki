@@ -1,5 +1,5 @@
 # Reference: Multi-Channel SMU (MCSMU)
-```Java
+```java
 public abstract class MCSMU extends SMU
 ```
 Abstract class to define the standard functionality of source measure units with multiple channels.
@@ -9,7 +9,7 @@ This page was generated from the [JavaDoc](https://oe-fet.github.io/JISA/index.h
 ## All Methods
 
 ### getVoltage
-```Java
+```java
 public abstract double getVoltage(int channel) throws DeviceException, IOException
 ```
 
@@ -21,7 +21,7 @@ Returns the voltage of the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public double getVoltage() throws DeviceException, IOException
 ```
 
@@ -34,7 +34,7 @@ Returns the voltage of the first channel
 ***
 
 ### getCurrent
-```Java
+```java
 public abstract double getCurrent(int channel) throws DeviceException, IOException
 ```
 
@@ -46,7 +46,7 @@ Returns the current of the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public double getCurrent() throws DeviceException, IOException
 ```
 
@@ -59,7 +59,7 @@ Returns the current of the first channel
 ***
 
 ### setVoltage
-```Java
+```java
 public abstract void setVoltage(int channel, double voltage) throws DeviceException, IOException
 ```
 
@@ -72,7 +72,7 @@ Sets the specified channel to source a the given voltage (when turned on)
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public void setVoltage(double voltage) throws DeviceException, IOException
 ```
 
@@ -85,7 +85,7 @@ Sets the first channel to source a the given voltage (when turned on)
 ***
 
 ### setCurrent
-```Java
+```java
 public abstract void setCurrent(int channel, double current) throws DeviceException, IOException
 ```
 
@@ -98,7 +98,7 @@ Sets the specified channel to source a the given current (when turned on)
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public void setCurrent(double current) throws DeviceException, IOException
 ```
 
@@ -111,7 +111,7 @@ Sets the first channel to source a the given current (when turned on)
 ***
 
 ### turnOn
-```Java
+```java
 public abstract void turnOn(int channel) throws DeviceException, IOException
 ```
 
@@ -122,7 +122,7 @@ Enables output on the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public void turnOn() throws DeviceException, IOException
 ```
 
@@ -134,7 +134,7 @@ Enables output on the first channel
 ***
 
 ### turnOff
-```Java
+```java
 public abstract void turnOff(int channel) throws DeviceException, IOException
 ```
 
@@ -145,7 +145,7 @@ Disables output on the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public void turnOff() throws DeviceException, IOException
 ```
 
@@ -157,7 +157,7 @@ Disables output on the first channel
 ***
 
 ### isOn
-```Java
+```java
 public abstract boolean isOn(int channel) throws DeviceException, IOException
 ```
 
@@ -169,7 +169,7 @@ Returns whether the specified channel currently has its output enabled
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public boolean isOn() throws DeviceException, IOException
 ```
 
@@ -182,7 +182,7 @@ Returns whether the first channel currently has its output enabled
 ***
 
 ### setSource
-```Java
+```java
 public abstract void setSource(int channel, Source source) throws DeviceException, IOException
 ```
 
@@ -195,7 +195,7 @@ Sets the source mode of the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public void setSource(Source source) throws DeviceException, IOException
 ```
 
@@ -208,7 +208,7 @@ Sets the source mode of the first channel
 ***
 
 ### getSource
-```Java
+```java
 public abstract Source getSource(int channel) throws DeviceException, IOException
 ```
 
@@ -220,7 +220,7 @@ Returns the source mode of the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public Source getSource() throws DeviceException, IOException
 ```
 
@@ -233,7 +233,7 @@ Returns the source mode of the first channel
 ***
 
 ### setBias
-```Java
+```java
 public abstract void setBias(int channel, double level) throws DeviceException, IOException
 ```
 
@@ -246,7 +246,7 @@ Sets the level of whichever quantity is being sourced on the specified channel
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public void setBias(double level) throws DeviceException, IOException
 ```
 
@@ -259,7 +259,7 @@ Sets the level of whichever quantity is being sourced on the first channel
 ***
 
 ### getSourceValue
-```Java
+```java
 public abstract double getSourceValue(int channel) throws DeviceException, IOException
 ```
 
@@ -271,7 +271,7 @@ Returns the value of whichever quantity is being sourced on the specified channe
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public double getSourceValue() throws DeviceException, IOException
 ```
 
@@ -284,7 +284,7 @@ Returns the value of whichever quantity is being sourced on the first channel
 ***
 
 ### getMeasureValue
-```Java
+```java
 public abstract double getMeasureValue(int channel) throws DeviceException, IOException
 ```
 
@@ -296,7 +296,7 @@ Returns the value of whichever quantity is being measured on the specified chann
    * `DeviceException` — Upon device compatibility error
    * `IOException` — Upon communications error
 
-```Java
+```java
 public double getMeasureValue() throws DeviceException, IOException
 ```
 
@@ -309,7 +309,7 @@ Returns the value of whichever quantity is being measured on the first channel
 ***
 
 ### getNumChannels
-```Java
+```java
 public abstract int getNumChannels()
 ```
 
@@ -319,7 +319,7 @@ Returns the number of channels this SMU has.
 ***
 
 ### getChannel
-```Java
+```java
 public SMU getChannel(int channel) throws DeviceException
 ```
 
@@ -331,7 +331,7 @@ Returns a virtual SMU object to control the specified channel of the MCSMU
 ***
 
 ### doLinearSweep
-```Java
+```java
 public SMU.DataPoint[] doLinearSweep(int channel, Source source, double min, double max, int numSteps, long delay, boolean symmetric) throws DeviceException, IOException
 ```
 
@@ -350,7 +350,7 @@ Performs a linear sweep of either VOLTAGE or CURRENT, returning the V-I data poi
    * `DeviceException` — Upon incompatibility with device
    * `IOException` — Upon communications error
 
-```Java
+```java
 public SMU.DataPoint[] doLinearSweep(int channel, Source source, double min, double max, int numSteps, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
 
@@ -372,7 +372,7 @@ Performs a linear sweep of either VOLTAGE or CURRENT, returning the V-I data poi
 ***
 
 ### doLogarithmicSweep
-```Java
+```java
 public SMU.DataPoint[] doLogarithmicSweep(int channel, Source source, double min, double max, int numSteps, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
 
@@ -394,7 +394,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
 ***
 
 ### doSweep
-```Java
+```java
 public SMU.DataPoint[] doSweep(int channel, Source source, double[] values, long delay, boolean symmetric, ProgressMonitor onUpdate) throws DeviceException, IOException
 ```
 
@@ -414,7 +414,7 @@ Performs a logarithmic sweep of either VOLTAGE or CURRENT, returning V-I data po
 ***
 
 ### createMultiSweep
-```Java
+```java
 public Sweep createMultiSweep()
 ```
 
@@ -427,7 +427,7 @@ Creates an MCSMU.Sweep object allowing the configuration and execution of a mult
 Structures used by the `MCSMU` class.
 
 ### DataPoint
-```Java
+```java
 public class DataPoint
 ```
 
@@ -435,7 +435,7 @@ Structure to hold I-V data from a multi-channel sweep
 ***
 
 ### VirtualSMU
-```Java
+```java
 public class VirtualSMU extends SMU
 ```
 
@@ -443,7 +443,7 @@ Class for controlling an MCSMU channel as if it were a separate SMU
 ***
 
 ### Sweep
-```Java
+```java
 public abstract class Sweep
 ```
 

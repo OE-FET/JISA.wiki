@@ -115,7 +115,7 @@ If it's working you should get an "error" window saying that you haven't written
 ![](https://i.imgur.com/SNUlsMp.png)
 
 This is caused by the line of code in `run()` that says:
-```Java
+```java
 GUI.errorAlert("No Code", "No Code!", "You haven't written any code!");
 ```
 
