@@ -1,18 +1,22 @@
 # Result Handling Basics
-This page is here to show you how to create and utililise `ResultList` objects to store, display and output your numerical results.
+This page is here to show you how to create and utililise `ResultTable` objects to store, display and output your numerical results.
 
 ## Creating a List
-First things first, when you know you are about to need to record a set of data, you should first instantiate a new `ResultList`. A `ResultList` is like a table, where you have a number of columns each with their own title (and units if you want).
+To handle results, `JISA` provides an interface called `ResultTable`. Currently there are two types of `ResultTable`: `ResultList` and `ResultStream`. They both work in exactly the same way useage-wise, but underneath they handle the data differently. `ResultList` holds the results in memory whereas `ResultStream` will stream any data you add to it directly to a file.
 
 As an example, let's say that we will be recording values of Frequency, Voltage and Current. Therefore we would write:
 ```Java
-ResultList results = new ResultList("Frequency", "Voltage", "Current");
+ResultTable results = new ResultList("Frequency", "Voltage", "Current");
+```
+Alternatively, to write the data directly to file with a `ResultStream`:
+```java
+ResultTable results = new ResultStream("fileName.csv", "Frequency", "Voltage", "Current");
 ```
 We now have our newly created (and empty) list `results`. If we want, we can tell it what the units of each column are like so:
 ```Java
 results.setUnits("Hz", "V", "A");
 ```
-Now our `ResultList` object is fully set-up. It is important to remember the structure we have just defined here:
+Now our `ResultTable` object is fully set-up. It is important to remember the structure we have just defined here:
 
 |Column Number|Column Name|Column Units|
 |-------------|-----------|------------|
@@ -77,6 +81,8 @@ To write the data as a CSV file, simply use the `output(...)` method like so:
 ```Java
 results.output("file-name.csv");
 ```
+Of course, if you're using a `ResultStream` this will be done automatically as you add data. However, you can still call `output(...)` to output again elsewhere if you so wish.
+
 Alternatively, you can output the data as a MATLAB script to load the columns in as variables in MATLAB using the `outputMATLAB(...)` method. With this method you need to specify the variable name for each column:
 ```Java
 results.outputMATLAB("file-name.m", "F", "V", "I");
