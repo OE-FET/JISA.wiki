@@ -518,6 +518,47 @@ Then we can press the "Start" button to run the SMU sweep resulting in:
 [![](https://i.imgur.com/ho0wzUc.png)](https://i.imgur.com/ho0wzUc.png)
 
 
+## Tabs
+You may find that you will want multiple GUI elements grouped into separate sections. This is where the `Tabs` element comes into play. Much like `Grid`, it takes other GUI elements (including `Grid` elements) and sorts them into tabs. Each element you add will appear in its own tab bearing the title it was given when created.
+
+For example, let's say we have two `Grid` elements, the first holding a `Table` and `Plot` for displaying results and the second for configuring the experiment.
+
+```java
+ResultTable list = new ResultList("Voltage", "Current");
+list.setUnits("V", "A");
+
+Table table   = new Table("Table of Results", list);
+Plot  plot    = new Plot("Plot of Results", list);
+
+Fields params = new Fields("Parameters");
+Fields output = new Fields("Output");
+
+SetGettable<Double>  minVoltage = params.addDoubleField("Min Voltage [V]");
+SetGettable<Double>  maxVoltage = params.addDoubleField("Max Voltage [V]");
+SetGettable<Integer> numVoltage = params.addIntegerField("No. Steps");
+SetGettable<String>  outputFile = output.addFileSave("Output File");
+
+
+Grid results = new Grid("Results", table, plot);
+Grid config  = new Grid("Configuration", params, output);
+```
+Then we can link both of these grids together into the same window, each as a separate tab, like so:
+```java
+Tabs window = new Tabs("My Experiment", results, config);
+window.show();
+```
+or
+```java
+Tabs window = new Tabs("My Experiment");
+window.addTab(results);
+window.addTab(config);
+window.show();
+```
+which will result in the following:
+
+[![](https://i.imgur.com/4ZgtY9S.png)](https://i.imgur.com/4ZgtY9S.png)
+[![](https://i.imgur.com/byXJ28F.png)](https://i.imgur.com/byXJ28F.png)
+
 ## Dialogue Boxes
 Fancy making your application work like a mid-2000s website with endless pop-ups? Well then, look no further! You can make a variety of different dialog alert boxes pop-up very simply by use of the `GUI` class like so:
 ```java
