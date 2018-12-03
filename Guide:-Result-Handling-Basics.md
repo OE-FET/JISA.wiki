@@ -7,7 +7,7 @@ To handle results, `JISA` provides an interface called `ResultTable`.
 Currently there are two implementations of `ResultTable`: `ResultList` and `ResultStream`. They both work in exactly the same way useage-wise, but underneath they handle the data differently:
 
 * `ResultList` holds the results in memory.
-* `ResultStream` streams any data you add to it directly to a file.
+* `ResultStream` streams any data you add to it directly to a file, saving memory but is slower.
 
 As an example, let's say that we will be recording values of Frequency, Voltage and Current. Therefore we would write:
 ```Java
