@@ -7,7 +7,7 @@ This page is designed to give you an overview of how one establishes communicati
 * Abstract classes
 
 ## Drivers
-As mentioned in the [Getting Started](./Guide:-Getting-Started) guide, there are several different drivers `JISA` will try to use. These are:
+As mentioned in the [Getting Started](./Getting-Started) guide, there are several different drivers `JISA` will try to use. These are:
 * VISA
 * Linux-GPIB
 * NI-GPIB
@@ -123,7 +123,7 @@ K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
 K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
 
-Alternatively, if you wish to use a GUI, you can call the `GUI.browseVISA()` method (more info in [GUI Basics](./Guide:-GUI-Basics)) to open a VISA Instrument selection dialogue:
+Alternatively, if you wish to use a GUI, you can call the `GUI.browseVISA()` method (more info in [GUI Basics](./GUI-Basics)) to open a VISA Instrument selection dialogue:
 ```java
 InstrumentAddress address = GUI.browseVISA();
 System.out.printf(
