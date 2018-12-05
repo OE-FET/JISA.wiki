@@ -11,7 +11,7 @@ ResultStream stream = new ResultStream("file.csv", "Time", "Temperature", "Heate
 Now you will only be limited by how much space you have on your hard-drive, which is likely to be vastly more than you have available in RAM.
 
 ## Repeated Tasks
-To take a measurement periodically, what we essentially want is a piece of code to be run periodically. To achieve this, `JISA` provides the `RTask` class. `RTask` works very similarly to `Thread` in that you provide it code to run and then start it, but differs in the fact that you also need to specify how often you want it to run.
+To take a measurement periodically, what we essentially want is a piece of code to be run periodically independently of the rest of the code. To achieve this, `JISA` provides the `RTask` class. `RTask` works very similarly to `Thread` in that you provide it code to run and then start it, but differs in the fact that you also need to specify how often you want it to run.
 
 To create an `RTask` you do the following:
 ```java
