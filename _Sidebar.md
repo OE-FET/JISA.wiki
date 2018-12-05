@@ -11,6 +11,7 @@
 10. [Using JISA in Python](./Using-JISA-in-Python)
 11. [Interfaces and Threads](./Interfaces,-Threading-and-Synchronisation)
 12. [Advanced GUI Creation](./Advanced-GUI-Creation)
+13. [Logging](./Logging)
 
 ## References
 1. [SMU](./Reference:-SMU)
