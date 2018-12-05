@@ -158,3 +158,7 @@ public class Main extends GUI {
 This will result in a GUI that looks like this:
 
 [![](https://i.imgur.com/X98OjYE.png)](https://i.imgur.com/X98OjYE.png)
+
+After clicking "Start":
+
+[![](https://i.imgur.com/RkY0oaX.png)](https://i.imgur.com/RkY0oaX.png)
