@@ -145,3 +145,28 @@ double heat = controller.getHeaterPower(output);
 boolean isAutoHeat = controller.isHeaterAuto(output);
 boolean isAutoFlow = controller.isFlowAuto(output);
 ```
+
+## Being Clever with Multiple Outputs
+Much like with an `MCSMU`, a temperature controller with multiple outputs (or if you like, multiple control loops) can be split into individual "virtual" objects. For example, let's say we have an LS336 with output 0 controlling a cryostat base and output 1 controlling the corresponding sample stage temperature. Then by use of `getOutput(...)`:
+```java
+LS336 tc = new LS336(new SerialAddress(4));
+
+TController base  = tc.getOutput(0);
+TController stage = tc.getOutput(1);
+```
+This now helps make our code more readable as now you can control each PID-loop using `base` and `stage`. For instance, to check their temperatures:
+```java
+double baseTemperature  = base.getTemperature();
+double stageTemperature = stage.getTemperature();
+```
+Now, let's say we wanted the sample stage to be at 150 K, and the base to be as low as possible to act as a heat-sink:
+```java
+// Make the base as cold as possible
+base.setTargetTemperature(0);
+base.setManualHeater(0);
+
+// We want the sample stage to be 150 K
+stage.setTargetTemperature(150);
+stage.useAutoHeater();
+stage.useAutoPID(true);
+```
