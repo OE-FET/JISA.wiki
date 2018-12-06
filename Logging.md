@@ -85,7 +85,7 @@ You may also wish to show a plot for your log. In general this could lead to the
 For example, in `public static void main(...)`:
 ```java
 Plot tempPlot = new Plot("Temperature Log", stream, 0, 1);
-tempPlot.setMaxRange(24 * 60 * 60); // 30 minutes
+tempPlot.setMaxRange(24 * 60 * 60); // 24 hours
 tempPlot.showMarkers(false);
 tempPlot.show();
 ```
