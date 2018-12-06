@@ -1,6 +1,9 @@
 # Using SMUs
 This is a guide to using the standard implementation of SMUs within JISA, including Multi-Channel SMUs. Specifically, we shall cover:
 * Operating Principles
+* Averaging
+* Integration Time
+* Ranges and Limits
 * Sweeps
 * Multi-Channel SMU Basics
 * Treating a Single MCSMU as Separate SMUs
