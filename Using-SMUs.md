@@ -1,14 +1,16 @@
 # Using SMUs
 This is a guide to using the standard implementation of SMUs within JISA, including Multi-Channel SMUs. Specifically, we shall cover:
-* Operating Principles
-* Averaging
-* Integration Time
-* Ranges and Limits
-* Sweeps
-* Multi-Channel SMU Basics
-* Treating a Single MCSMU as Separate SMUs
-* Treating Multiple SMUs as a Single MCSMU
-* Multi-Channel Sweeps
+* [Operating Principles](#operating-principles)
+* [Averaging](#averaging-filtering)
+* [Integration Time](#integration-time)
+* [Ranges and Limits](#ranges-and-limits)
+* [Sweeps](#sweeps)
+* [Multi-Channel SMU Basics](#multi-channel-smu-basics)
+* [Sweeps with MCSMUs](#sweeps-with-mcsmus)
+* [Treating a Single MCSMU as Separate SMUs](#treating-a-single-mcsmu-as-separate-smus)
+* [Treating Multiple SMUs as a Single MCSMU](#treating-multiple-smus-as-a-single-mcsmu)
+* [Example: Sweeping a Resistor](#example-program-sweeping-a-resistor)
+* [Example: In Python](#example-in-python)
 
 ## Operating Principles
 Whilst each model of SMU will have its own way of operating at a hardware level, the JISA library aims to provide a common interface for all devices. As such, all SMUs when controlled through JISA have the same operating principles, be they reflected in the hardware or simulated at the software level.
