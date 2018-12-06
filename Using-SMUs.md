@@ -93,6 +93,16 @@ smu.setAverageCount(5);
 smu.setAverageMode(SMU.AMode.MEAN_MOVING);
 ```
 
+## Integration Time
+Most SMUs offer a means of setting the width of their measurement aperture in time, aka their integration time. Most modern SMUs provide this as a multiple or fraction of one power-line cycle whilst older SMUs (such as the Keithley 236) offer only a few discrete options.
+
+The integration time of an SMU can be set and queried in `JISA` using the following methods:
+```java
+smu.setIntegrationTime(seconds);
+double seconds = smu.getIntegrationTime();
+```
+For SMUs with only discrete options, the closest over-estimate is chosen.
+
 ## Ranges and Limits
 SMUs typically allow you to specify what range of values to use for both source and measurement quantities, defining the accuracy to which these values can be set and read. All `SMU` classes provide the following methods to let you do this, either from a source/measure or a voltage/current perspective:
 ```java
