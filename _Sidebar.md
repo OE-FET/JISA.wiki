@@ -12,6 +12,7 @@
 11. [Interfaces and Threads](./Interfaces,-Threading-and-Synchronisation)
 12. [Advanced GUI Creation](./Advanced-GUI-Creation)
 13. [Logging](./Logging)
+14. [Configurations](./Saving-and-Loading-Configurations)
 
 ## References
 1. [SMU](./Reference:-SMU)
