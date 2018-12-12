@@ -340,6 +340,8 @@ Clicking on a "browse" button will present the user with a file save or open dia
 
 You should notice that each time we added a field, we got a `SetGettable<...>` object in return. The name between the `<...>` indicates what type of value we expect the field to hold (ie addTextField will hold strings, addIntegerField will hold integers). These are our handle onto these fields and allow us to retrieve what is currently written in their respective field or set the value ourselves.
 
+`SetGettable` objects provide two methods: `set(...)` and `get()`, as the name would suggest. `set(...)` lets you set the value of whatever the `SetGettable` is representing (in our case, a field), whereas `get()` will return the value currently stored in the field.
+
 For example, let's say the user has typed in their info:
 
 [![](https://i.imgur.com/c0NMlUd.png)](https://i.imgur.com/c0NMlUd.png)
