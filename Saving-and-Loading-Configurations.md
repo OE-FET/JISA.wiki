@@ -44,6 +44,7 @@ You can check whether the config actually has the information you are looking fo
 ```java
 double lastMinVoltage = 0;
 
+// If minV is there, then use that value, otherwise leave it as 0
 if (config.has("minV")) {
     lastMinVoltage = config.getDouble("minV");
 }
