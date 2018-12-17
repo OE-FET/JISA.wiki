@@ -163,7 +163,7 @@ double iLimit = smu.getCurrentLimit();
 double mlimit = smu.getOutputLimit();
 ```
 
-Again, as with the ranges, what happens to this after switching source mode is not defined, so make sure to set this after switching.
+These settings are stored and linked to the measured quantity. That is to say, you can individually set a voltage and current limit and the SMU will use the relevant one depending on which quantity is being measured.
 
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
