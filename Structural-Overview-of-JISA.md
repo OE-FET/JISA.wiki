@@ -65,7 +65,7 @@ The second method, `getInstruments()` successively calls the `search()` methods 
 In essence then, `VISA` is a static class that acts to combine all the individual drivers into a standard means of opening communications with an instrument.
 
 ### Connection Objects
-`JISA` also defines an interface called `Connection`. An object/class that implements this is then required to provide:
+`JISA` also defines an interface called `Connection`. This is what is returned when opening a connection using a `Driver` visa `VISA`. These objects are required to provide:
 ```java
 public interface Connection {
 
