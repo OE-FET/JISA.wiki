@@ -15,10 +15,10 @@
 14. [Configurations](./Saving-and-Loading-Configurations)
 
 ## References
-1. [SMU](./Reference:-SMU)
-2. [MCSMU](./Reference:-MCSMU)
-3. [LockIn](./Reference:-LockIn)
-4. [Structural Overview](./Structural-Overview-of-JISA)
+1. [Structural Overview](./Structural-Overview-of-JISA)
+2. [SMU](./Reference:-SMU)
+3. [MCSMU](./Reference:-MCSMU)
+4. [LockIn](./Reference:-LockIn)
 
 ## Examples
 1. [Testing SR830](./Example:-Testing-SR830)
