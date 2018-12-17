@@ -138,6 +138,10 @@ public class VISADevice {
         return read();
     }
 
+    public double queryDouble(String command, Object... args) throws IOException {
+        return Double.valueOf(query(command, args));
+    }
+
 }
 ```
 The result of this is that now a connection can be established by instatiating an object, allowing extensions of `VISADevice` to be made which further utilise the read/write methods it provides to implement specific device commands like so:
