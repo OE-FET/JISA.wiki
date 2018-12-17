@@ -133,7 +133,7 @@ double  iRange = smu.getCurrentRange();
 boolean vAuto  = smu.isVoltageRangeAuto();
 boolean iAuto  = smu.isCurrentRangeAuto();
 ```
-If the SMU in question has only discrete options available for any of these range values then the option that most closely matches your value will be selected (over-estimate for source limit, under-estimate for measure limit).
+If the SMU in question has only discrete options available for any of these range values then the closest over-estimate will be chosen.
 
 It is important to note that what happens to these settings after changing source mode (ie changing from sourcing `VOLTAGE` to `CURRENT` or vice-versa) is undefined and up to the SMU itself. Therefore, it is recommended that you specify these every time you change mode.
 
