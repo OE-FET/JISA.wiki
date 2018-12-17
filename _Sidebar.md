@@ -18,6 +18,7 @@
 1. [SMU](./Reference:-SMU)
 2. [MCSMU](./Reference:-MCSMU)
 3. [LockIn](./Reference:-LockIn)
+4. [Structural Overview](./Structural-Overview-of-JISA)
 
 ## Examples
 1. [Testing SR830](./Example:-Testing-SR830)
