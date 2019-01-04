@@ -211,6 +211,30 @@ SMU.TType.BNC     // BNC/Coaxial connectors
 SMU.TType.BANANA  // Banana plug connectors
 SMU.TType.NONE    // Terminals do not exist
 ```
+To check which type of terminals are currently in use, you can do something like:
+```java
+SMU.TType type = smu.getTerminalType(smu.getTerminals());
+
+switch(type) {
+
+    case TRIAX:
+        System.out.println("Triaxial connectors in use");
+        break;
+
+    case PHOENIX:
+        System.out.println("Phoenix connectors in use");
+        break;
+
+    case BNC:
+        System.out.println("BNC connectors in use");
+        break;
+
+    case BANANA:
+        System.out.println("Banana connectors in use");
+        break;
+
+}
+```
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
 ```
