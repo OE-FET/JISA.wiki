@@ -165,6 +165,51 @@ double mlimit = smu.getOutputLimit();
 
 These settings are stored and linked to the measured quantity. That is to say, you can individually set a voltage and current limit and the SMU will use the relevant one depending on which quantity is being measured.
 
+## Terminal Selection
+Some SMUs offer terminals on both the front and rear of the instrument. For example, Keithley 2450s have a set of banana plugs on the front and a set of triax connectors on the back. You can select which set of terminals to use by use of the `setTerminals(...)` method like so:
+```java
+smu.setTerminals(SMU.Terminals.FRONT);
+smu.setTerminals(SMU.Terminals.REAR);
+```
+Note that if you select a set of terminals that does not exist (ie you select `FRONT` on a Keithley 236 which only has rear-facing terminals), then the method call will simply be ignored.
+
+To check which terminals are currently being used:
+```java
+SMU.Terminals terminals = smu.getTerminals();
+
+switch (terminals) {
+
+    case FRONT:
+        System.out.println("Front terminals in use");
+        break;
+
+    case REAR:
+        System.out.println("Rear terminals in use");
+        break;
+
+}
+```
+
+You can check both the type of connectors for each set of terminals and whether they actually exist by use of the `getTerminalType(...)` method. For example, to check what terminals are on the front:
+```java
+SMU.TType type = smu.getTerminalType(SMU.Terminals.FRONT);
+```
+In the case of a Keithley 2450 this will return:
+```java
+SMU.TType.BANANA
+```
+but for a Keithley 236:
+```java
+SMU.TType.NONE
+```
+Below is a complete list of `SMU.TType` values:
+```java
+SMU.TType.TRIAX   // Triaxial connectors
+SMU.TType.PHOENIX // Phoenix connectors
+SMU.TType.BNC     // BNC/Coaxial connectors
+SMU.TType.BANANA  // Banana plug connectors
+SMU.TType.NONE    // Terminals do not exist
+```
 ## Sweeps
 Performing a single-channel sweep with an SMU can be achieved by use of the `do...Sweep(...)` methods. Currently there are three:
 ```
