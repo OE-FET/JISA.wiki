@@ -4,6 +4,7 @@ This is a guide to using the standard implementation of SMUs within JISA, includ
 * [Averaging](#averaging-filtering)
 * [Integration Time](#integration-time)
 * [Ranges and Limits](#ranges-and-limits)
+* [Terminals Selection](#terminals-selection)
 * [Sweeps](#sweeps)
 * [Multi-Channel SMU Basics](#multi-channel-smu-basics)
 * [Sweeps with MCSMUs](#sweeps-with-mcsmus)
@@ -165,7 +166,7 @@ double mlimit = smu.getOutputLimit();
 
 These settings are stored and linked to the measured quantity. That is to say, you can individually set a voltage and current limit and the SMU will use the relevant one depending on which quantity is being measured.
 
-## Terminal Selection
+## Terminals Selection
 Some SMUs offer terminals on both the front and rear of the instrument. For example, Keithley 2450s have a set of banana plugs on the front and a set of triax connectors on the back. You can select which set of terminals to use by use of the `setTerminals(...)` method like so:
 ```java
 smu.setTerminals(SMU.Terminals.FRONT);
