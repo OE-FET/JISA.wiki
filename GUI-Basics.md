@@ -98,6 +98,15 @@ The result looks like this:
 
 This table updates automatically every time something new is added to our `ResultList`, so it gives us a real-time view of our results.
 
+When `clear()` is called on the `ResultList` object it is watching, the `Table` will also clear:
+```java
+list.clear();
+```
+If you want to clear the `Table` only (ie keep the data in the `ResultList`):
+```java
+table.clear();
+```
+
 ## Plot
 Perhaps the coolest of them all is the plot element. This will plot one column of the `ResultList` against another, displaying updates in real-time with some nifty animations.
 
@@ -131,6 +140,12 @@ plot.watchList(list, 1, 0, "Frequency", Color.BLUE);
 This will tell the `Plot` to plot Current vs Voltage in red labelled as "Current" in the legend, and Frequency vs Voltage in blue labelled as "Frequency" in the legend.
 
 [![](https://i.imgur.com/pM3wBsd.png)](https://i.imgur.com/pM3wBsd.png)
+
+The same principles apply to `Plot` objects as do to `Table` objects when it comes to clearing:
+```java
+list.clear(); // Clears the data and the plot
+plot.clear(); // Clears the plot only
+```
 
 ## Progress
 In many cases, it is useful to display the current progress of an operation by use of a progress bar. This is easily implemented using JISA by use of the `Progress` class. Simple create a `Progress` object and `show()` it like so:
