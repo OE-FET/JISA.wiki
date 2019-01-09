@@ -1,3 +1,4 @@
+
 # GUI Basics
 This page is to give you an overview of how to build a simple GUI to observe the progress, and potentially control your experiment.
 
@@ -10,6 +11,16 @@ This page serves as a tutorial for using these pre-defined GUI blocks.
 <aside class="notice">
 Note that data shown in these examples is all completely ficticious, mostly radomly generated since I didn't have any instruments connected to perform actual measurements.
 </aside>
+
+## Contents
+1. [Set-Up](#Set-Up)
+2. [Tables](#Table)
+3. [Plots](#Plot)
+4. [Progress Bars](#Progress)
+5. [Grid Containers](#Grid)
+6. [Input Fields](#Fields)
+7. [Tabbed Containers](#Tabs)
+8. [Dialogue Boxes](#Dialogue-Boxes)
 
 ## Set-Up
 If you want to use GUI elements in your application you will need to first make a small change to you `Main` class. Specifically you will need to make it extend `GUI`, so that it now looks like:
@@ -309,11 +320,13 @@ After pressing the button:
 [![](https://i.imgur.com/X1Ixz27.png)](https://i.imgur.com/X1Ixz27.png)
 
 ## Fields
-It is reasonable to assume that your program might require some user-input. To achieve this, the `Fields` GUI element can be used. To such an element you can add text-boxes for accepting:
-* Text
-* Integers
-* Doubles
-* Files
+It is reasonable to assume that your program might require some user-input. To achieve this, the `Fields` GUI element can be used. To a `Fields` element you can add (the types of variable they return are shown in brackets):
+* Text inputs (`String`)
+* Integer inputs (`int`)
+* Double inputs (`double`)
+* File selectors (`String`)
+* Check boxes (`boolean`)
+* Drop down / choice boxes (`int`)
 
 Creating a `Fields` object is done like this:
 ```java
@@ -321,11 +334,11 @@ Creating a `Fields` object is done like this:
 Fields               inputs = new Fields("Title Goes Here");
 
 // Add the fields
-SetGettable<String>  name   = inputs.addTextField("Name");
-SetGettable<Integer> age    = inputs.addIntegerField("Age");
-SetGettable<Double>  height = inputs.addDoubleField("Height (cm)");
-SetGettable<String>  save   = inputs.addFileSave("Write data to");
-SetGettable<String>  open   = inputs.addFileOpen("Get data from");
+Field<String>  name   = inputs.addTextField("Name");
+Field<Integer> age    = inputs.addIntegerField("Age");
+Field<Double>  height = inputs.addDoubleField("Height (cm)");
+Field<String>  save   = inputs.addFileSave("Write data to");
+Field<String>  open   = inputs.addFileOpen("Get data from");
 
 // Show the window
 inputs.show();
@@ -338,9 +351,9 @@ Clicking on a "browse" button will present the user with a file save or open dia
 
 [![](https://i.imgur.com/UXXVXr1.png)](https://i.imgur.com/UXXVXr1.png)
 
-You should notice that each time we added a field, we got a `SetGettable<...>` object in return. The name between the `<...>` indicates what type of value we expect the field to hold (ie addTextField will hold strings, addIntegerField will hold integers). These are our handle onto these fields and allow us to retrieve what is currently written in their respective field or set the value ourselves.
+You should notice that each time we added a field, we got a `Field<...>` object in return. The name between the `<...>` indicates what type of value we expect the field to hold (ie addTextField will hold strings, addIntegerField will hold integers). These are our handle onto these fields and allow us to retrieve what is currently written in their respective field or set the value ourselves.
 
-`SetGettable` objects provide two methods: `set(...)` and `get()`, as the name would suggest. `set(...)` lets you set the value of whatever the `SetGettable` is representing (in our case, a field), whereas `get()` will return the value currently stored in the field.
+`Field` objects provide four methods, the two most important of which are: `set(...)` and `get()`. `set(...)` lets you set the value of whichever input the `Field` is representing, whereas `get()` will return the value currently stored in the field.
 
 For example, let's say the user has typed in their info:
 
@@ -374,6 +387,20 @@ which will result in:
 
 [![](https://i.imgur.com/0t3Gvr6.png)](https://i.imgur.com/0t3Gvr6.png)
 
+`Field` objects also allow you to define what should happen when the contents of an input field is changed, like so:
+```java
+Field<String> name = inputs.addTextField("Name");
+name.setOnChange(() -> {
+	System.out.printf("Name changed to: %s\n", name.get());
+});
+```
+Now, whenever the text in the "Name" text-box is changed, the new value is output to the terminal. For example, if it is empty and we type in "Bob", the terminal output will look like this:
+```
+Name changed to: B
+Name changed to: Bo
+Name changed to: Bob
+```
+
 You can add buttons, like the one in the above example, to the `Fields` container by use of `addButton(...)`, specifying text for the button and what to do when clicked like so:
 ```java
 input.addButton("Accept", () -> {
@@ -388,11 +415,11 @@ or
 ```java
 public class Main {
 
-    static SetGettable<String>  name;
-    static SetGettable<Integer> age;
-    static SetGettable<Double>  height;
-    static SetGettable<String>  save;
-    static SetGettable<String>  open;
+    static Field<String>  name;
+    static Field<Integer> age;
+    static Field<Double>  height;
+    static Field<String>  save;
+    static Field<String>  open;
 
     public static void main(String[] args) {
 
@@ -457,9 +484,9 @@ public class Main {
         Plot   plot   = new Plot("Plot of Results", list);
 
         // Add the fields to the Fields block
-        SetGettable<Double>  minV = inputs.addDoubleField("Min Voltage [V]");
-        SetGettable<Double>  maxV = inputs.addDoubleField("Max Voltage [V]");
-        SetGettable<Integer> step = inputs.addIntegerField("No. Steps");
+        Field<Double>  minV = inputs.addDoubleField("Min Voltage [V]");
+        Field<Double>  maxV = inputs.addDoubleField("Max Voltage [V]");
+        Field<Integer> step = inputs.addIntegerField("No. Steps");
 
         // Set default values
         minV.set(min);
@@ -519,7 +546,21 @@ Then we can press the "Start" button to run the SMU sweep resulting in:
 
 [![](https://i.imgur.com/ho0wzUc.png)](https://i.imgur.com/ho0wzUc.png)
 
+You can add a check-box by use of:
+```java
+Field<Boolean> tick = inputs.addCheckBox("Name goes here");
+```
+To add a drop-down "choice box", use to following:
+```java
+Field<Integer> choice = inputs.addChoice("Name", "Option 1", "Option 2", etc...);
+```
+When you use `choice.get()`, it will return an integer representing which option is selected (ie `0` for `"Option 1"`, `1` for `"Option 2"` etc).
 
+Additionally for choices, you can use the `editValues()` method to change what options are available:
+```java
+choice.editValues("Option A", "Option B", "Option C");
+```
+The above example will change our choice box to now offer the choices of "Option A", "Option B" and "Option C" instead of whatever the options were before.
 ## Tabs
 You may find that you will want multiple GUI elements grouped into separate sections. This is where the `Tabs` element comes into play. Much like `Grid`, it takes other GUI elements (including `Grid` elements) and sorts them into tabs. Each element you add will appear in its own tab bearing the title it was given when created.
 
@@ -535,10 +576,10 @@ Plot  plot    = new Plot("Plot of Results", list);
 Fields params = new Fields("Parameters");
 Fields output = new Fields("Output");
 
-SetGettable<Double>  minVoltage = params.addDoubleField("Min Voltage [V]");
-SetGettable<Double>  maxVoltage = params.addDoubleField("Max Voltage [V]");
-SetGettable<Integer> numVoltage = params.addIntegerField("No. Steps");
-SetGettable<String>  outputFile = output.addFileSave("Output File");
+Field<Double>  minVoltage = params.addDoubleField("Min Voltage [V]");
+Field<Double>  maxVoltage = params.addDoubleField("Max Voltage [V]");
+Field<Integer> numVoltage = params.addIntegerField("No. Steps");
+Field<String>  outputFile = output.addFileSave("Output File");
 
 
 Grid results = new Grid("Results", table, plot);
@@ -636,4 +677,4 @@ This will create a window that looks like:
 
 [![](https://i.imgur.com/sDp1e77.png)](https://i.imgur.com/sDp1e77.png)
 
-Clicking on one of the `Select >` buttons will return the VISA address object of that instrument. Clicking `cancel` will cause it to return `null`.
+Clicking on one of the `Select >` buttons will return the VISA address object of that instrument. Clicking `cancel` will cause it to return `null`
