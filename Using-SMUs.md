@@ -136,6 +136,15 @@ boolean iAuto  = smu.isCurrentRangeAuto();
 ```
 If the SMU in question has only discrete options available for any of these range values then the closest over-estimate will be chosen.
 
+Alternatively, you can configure both voltage and current ranges together like so:
+```java
+// Set manual ranges
+smu.setRanges(voltageRange, currentRange);
+
+// Use auto ranging for both
+smu.useAutoRanges();
+```
+
 It is important to note that what happens to these settings after changing source mode (ie changing from sourcing `VOLTAGE` to `CURRENT` or vice-versa) is undefined and up to the SMU itself. Therefore, it is recommended that you specify these every time you change mode.
 
 For all of these methods, a range value of `n` means a range of `-n to +n`.
@@ -143,12 +152,10 @@ For all of these methods, a range value of `n` means a range of `-n to +n`.
 Most of the time you will simply want to use auto-ranging:
 ```java
 smu.setSource(SMU.Source.VOLTAGE);
-smu.useAutoMeasureRange();
-smu.useAutoSourceRange();
+smu.useAutoRanges();
 
 smu.setSource(SMU.Source.CURRENT);
-smu.useAutoMeasureRange();
-smu.useAutoSourceRange();
+smu.useAutoRanges();
 ```
 
 Limits or Compliance values are another important parameter when configuring your SMU. This is the limit on the uncontrolled quantity. That is to say, if you are sourcing voltage then this will be the limit on current, and for sourcing current it will be the limit on voltage. The idea being that you don't want to accidentally fry your device with high currents because you didn't realise the voltage you were applying would drive a huge current.
@@ -165,6 +172,11 @@ double mlimit = smu.getOutputLimit();
 ```
 
 These settings are stored and linked to the measured quantity. That is to say, you can individually set a voltage and current limit and the SMU will use the relevant one depending on which quantity is being measured.
+
+Like with ranges, you can set the values for both voltage and current simultaneously:
+```java
+smu.setLimits(voltageLimit, currentLimit);
+```
 
 ## Terminals Selection
 Some SMUs offer terminals on both the front and rear of the instrument. For example, Keithley 2450s have a set of banana plugs on the front and a set of triax connectors on the back. You can select which set of terminals to use by use of the `setTerminals(...)` method like so:
