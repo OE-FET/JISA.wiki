@@ -185,7 +185,7 @@ window.setExitOnClose(true/false); // default: false
 ```
 
 ## Controller Class - The Long Way
-This section covers how to create the controller the "long way round". This version gives you insight into what actually happens whereas the simpler version before essentially cuts out a lot of detail.
+This section covers how to create the controller the "long way round". This version gives you insight into what actually happens whereas the simpler version before essentially cuts out a lot of detail. However, when creating your own GUI for real, it is better to use the `JFXWindow` method as it provides a lot of useful functionality that we don't implement here.
 
 To start with:
 ```java
