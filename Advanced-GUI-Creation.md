@@ -105,8 +105,87 @@ We will also want the button to run a function when it is clicked (to change the
 
 We are now ready to start writing our controller.
 
-## Controller Class
-We should now create a new Java class where we shall write the code to control our GUI. We are going to do this "the long way round" first then look at a simpler way after. The reason being that the longer version gives you insight into what actually happens whereas the simpler version is a shortcut that cuts all of that out.
+
+## Controller Class - The Simple Way
+Now that we have our layout and given our important elements their own IDs etc, we can write the code to control it all. To do this, we create a class which is referred to as the "controller". Doing this from scratch can be a bit fiddly, however `JISA` provides the `JFXWindow` class that we can extend which makes things far simpler.
+
+To begin, let's do that:
+```java
+public class MessageGUI extends JFXWindow {
+
+}
+```
+At this point, your java IDE might be putting scary red lines under things. Do not fear! This is simply because we need to create a constructor for our class (ie the code that is run when we create an object of it). All we need to put in this constructor is a call to the constructor of `JFXWindow` by calling `super()` like so:
+```java
+public class MessageGUI extends JFXWindow {
+
+    public MessageGUI() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+}
+```
+As we can see the `JFXWindow` constructor takes two arguments, the first being the title we want to show in the title-bar of our window and the second being the (relative) path to our FXML file.
+
+Next up, we want to get a handle on the elements that we gave special `fx:id` values. To do this, simply give the class `public` properties of the same type and name as the element. In our case, we had a `Label` called `message`, so we would put:
+```java
+public class MessageGUI extends JFXWindow {
+
+    public Label message;
+
+    public MessageGUI() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+}
+```
+How this works is that when we call `super(...)` (ie the `JFXWindow` constructor), any elements with an `fx:id` are automatically assigned to a matching class property (if it exists). So, in our case, it finds a `Label` with `fx:id="message"`, then finds a class property of type `Label` called `message` and thus assigns the `Label` defined in our FXML file to the class property. Clever, innit?
+
+Finally, we just need to create methods to match those we set as the `onActions` properties of things like buttons etc. In our example we gave the button an `onAction` value of `changeMessage`, so we need to create a matching method:
+```java
+public class MessageGUI extends JFXWindow {
+
+    public Label message;
+
+    public MessageGUI() throws IOException {
+        super("Window Title", "path/to/fxml/file.fxml");
+    }
+
+    public void changeMessage() {
+        message.setText("Hooray!");
+    }
+
+}
+```
+Now, when the button is clicked, the `changeMessage()` method will be run causing the text displayed in our `Label` to change to say "Hooray!".
+
+Our controller is now complete and we can use our new GUI window in our existing code by instantiating an object of it and calling `show()` like so:
+```java
+MessageGUI window = new MessageGUI();
+window.show();
+```
+Since we extended the `JFXWindow` class, we inherit some useful methods:
+```java
+// Makes the window show/open
+window.show();
+
+// Makes the window close but keep running
+window.hide();
+
+// Makes the window close and not keep running
+window.close();
+
+// Makes the window maximised (true) 
+// or un-maximised (false)
+window.setMaximised(true/false); // default: false
+
+// Makes the programme terminate when 
+// this window is closed (true) or not (false)
+window.setExitOnClose(true/false); // default: false
+```
+
+## Controller Class - The Long Way
+This section covers how to create the controller the "long way round". This version gives you insight into what actually happens whereas the simpler version before essentially cuts out a lot of detail.
 
 To start with:
 ```java
