@@ -115,7 +115,7 @@ public class MessageGUI extends JFXWindow {
 
 }
 ```
-At this point, your java IDE might be putting scary red lines under things. Do not fear! This is simply because we need to create a constructor for our class (ie the code that is run when we create an object of it). All we need to put in this constructor is a call to the constructor of `JFXWindow` by calling `super()` like so:
+At this point, your java IDE might be putting scary red lines under things. Do not fear! This is simply because we need to create a constructor for our class (ie the code that is run when we create an object of it). All we need to put in this constructor is a call to the constructor of `JFXWindow`. Since `JFXWindow` is the "next level up" in our class hierarchy (ie it's the one `MessageGUI` inherits from), Java refers to it as the "super" class of `MessageGUI`. Therefore, in code, it is referred to as `super`. So to call its constructor:
 ```java
 public class MessageGUI extends JFXWindow {
 
@@ -125,7 +125,7 @@ public class MessageGUI extends JFXWindow {
 
 }
 ```
-As we can see the `JFXWindow` constructor takes two arguments, the first being the title we want to show in the title-bar of our window and the second being the (relative) path to our FXML file.
+As we can see the `JFXWindow` constructor takes two arguments, the first being the title we want to show in the title-bar of our window and the second being the (relative) path to our FXML file. When called, the `JFXWindow` constructor reads the specified FXML file and builds the GUI layout from it, then puts it in a window and links the whole thing to this `MessageGUI` object.
 
 Next up, we want to get a handle on the elements that we gave special `fx:id` values. To do this, simply give the class `public` properties of the same type and name as the element. In our case, we had a `Label` called `message`, so we would put:
 ```java
