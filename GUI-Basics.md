@@ -70,6 +70,18 @@ public class Main {
 ```
 this way, the GUI thread will keep going until `GUI.stopGUI()` is called. Trying to use any GUI elements before `GUI.startGUI()` is called or after `GUI.stopGUI()` will cause an exception.
 
+If you wish to use these GUI elements in Python, then the manual start and stop methods are your only choice.
+```python
+from JISA.GUI import GUI;
+
+def main():
+    GUI.startGUI();
+
+    GUI.stopGUI();
+
+main();
+```
+
 ## Table
 The simplest of these GUI elements is `Table`. This is a window that will display the contents of a `ResultList` object in real-time as a table. Let's say we have a `ResultList` object called `list`,
 ```java
