@@ -92,16 +92,18 @@ double P = controller.getPValue(output);
 double I = controller.getIValue(output);
 double D = controller.getDValue(output);
 ```
-Further to simply setting individual PID values, you can also specify PID "zones". This is when the controller uses a look-up table to automatically adjust the PID values for different temperature ranges. Before using this, you must configure the zones using the `setAutoPIDZones(...)` method. This takes a series of `PIDZone` objects which take the following parameters:
+Further to simply setting individual PID values, you can also specify PID "zones". This is when the controller uses a look-up table to automatically adjust the PID values for different temperature ranges. Before using this, you must configure the zones. Each zone is defined by use of a `PIDZone` object. These are constructed like so:
 ```java
-new PIDZone(minT, maxT, P, I, D);
+PIDZone zone = new PIDZone(minT, maxT, P, I, D);
 ```
-Thus, to configure three zones:
+Where `minT` and `maxT` define the temperature range this zone applies to and `P`, `I` and `D` are the PID values to use for that range.
+
+The configuration is done by giving a series of these objects to the `setAutoPIDZones(...)` method, for example:
 ```java
 controller.setAutoPIDZones(
-    new PIDZone(  0, 150, 20, 10, 0), //   0 K -> 150 K
-    new PIDZone(150, 250, 10, 25, 3), // 150 K -> 250 K
-    new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K
+    new PIDZone(  0, 150, 20, 10, 0), //   0 K -> 150 K : P=20 I=10 D=0
+    new PIDZone(150, 250, 10, 25, 3), // 150 K -> 250 K : P=10 I=25 D=3
+    new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K : P=5  I=5  D=5
 );
 ```
 Then, when the zones are set, you can enable (and disable) auto PID control using `useAutoPID(...)` like so:
