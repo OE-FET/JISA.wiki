@@ -214,5 +214,12 @@ base.setManualHeater(0);
 // We want the sample stage to be 150 K
 stage.setTargetTemperature(150);
 stage.useAutoHeater();
+
+stage.setAutoPIDZones(
+    new PIDZone(  0, 150, 100, 100),
+    new PIDZone(150, 300, 10, 5, 0),
+    new PIDZone(300, 500,  5, 5, 5)
+);
+
 stage.useAutoPID(true);
 ```
