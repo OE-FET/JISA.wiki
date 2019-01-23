@@ -71,6 +71,62 @@ In the above example we have applied the same settings but specifically for the 
 
 If no output number is specified the default output will be used (by default this is output 0, but can be changed by used of `setDefaultOutput(...)`).
 
+## Heater and Gas Flow
+Temperature controllers typically control heater(s) and gas/cryogen flow to achieve temperature control (ie by balancing heating and cooling power). To query and control these aspects directly you can make use of the following methods:
+```java
+// Set heater output to 10% of maximum
+controller.setManualHeater(10.0); 
+// Set gas flow to 25.0 units
+controller.setManualFlow(25.0)
+
+// Switch back to automatic control instead
+controller.useAutoHeater();
+controller.useAutoFlow();
+
+// Query values
+double flow = controller.getGasFlow();
+double heat = controller.getHeaterPower();
+
+// Check whether they are currently automatic or not
+boolean isAutoHeat = controller.isHeaterAuto();
+boolean isAutoFlow = controller.isFlowAuto();
+```
+Heater power is specified as a percentage of the maximum value and gas flow is in arbitrary units, defined by the controller itself. If your temperature controller does not have the ability to control gas flow the "set" gas flow methods will throw a `DeviceException` and "get" methods will return `0` or `false`.
+
+Many controllers offer the ability to change the maximum power output of the heater, often as a series of logarithmic options (eg "High, Med and Low" for LS336). `JISA` allows you to do this by use of the `setHeaterRange(...)` method which sets the maximum allowed heater output power as a percentage of the absolute maximum. For systems with only discrete options (such as the LS336), this will select the closest over-estimate:
+```java
+controller.setHeaterRange(10.0); // Set to 10% of absolute max
+```
+This range can be queried by use of `getHeaterRange()`:
+```java
+double rangePCT = controller.getHeaterRange();
+```
+
+For multi-output controllers:
+```java
+// Set manual values
+// Set heater output to 10% of maximum
+controller.setManualHeater(output, 10.0);
+// Set gas flow to 25.0 units
+controller.setManualFlow(output, 25.0);
+
+// Switch back to automatic control instead
+controller.useAutoHeater(output);
+controller.useAutoFlow(output);
+
+// Query values
+double flow = controller.getGasFlow(output);
+double heat = controller.getHeaterPower(output);
+
+// Check whether they are currently automatic or not
+boolean isAutoHeat = controller.isHeaterAuto(output);
+boolean isAutoFlow = controller.isFlowAuto(output);
+
+// Heater range
+controller.setHeaterRange(output, pct);
+double range = controller.getHeaterRange(output);
+```
+
 ## PID Settings
 Controlling the PID values for the controller is easy. To set them manually and to query them simple use:
 ```java
@@ -94,27 +150,30 @@ double D = controller.getDValue(output);
 ```
 Further to simply setting individual PID values, you can also specify PID "zones". This is when the controller uses a look-up table to automatically adjust the PID values for different temperature ranges. Before using this, you must configure the zones. Each zone is defined by use of a `PIDZone` object. These are constructed like so:
 ```java
-PIDZone zone = new PIDZone(minT, maxT, P, I, D);
+PIDZone zone = new PIDZone(minT, maxT, P, I, D, heaterRange);
 ```
-Where `minT` and `maxT` define the temperature range this zone applies to and `P`, `I` and `D` are the PID values to use for that range.
+Where `minT` and `maxT` define the temperature range this zone applies to, `P`, `I` and `D` are the PID values to use for that range and `heaterRange` is the maximum heater range allowed (percentage of absolute max, see previous section).
 
 The configuration is done by giving a series of these objects to the `setAutoPIDZones(...)` method, for example:
 ```java
 controller.setAutoPIDZones(
-    new PIDZone(  0, 150, 20, 10, 0), //   0 K -> 150 K : P=20 I=10 D=0
-    new PIDZone(150, 250, 10, 25, 3), // 150 K -> 250 K : P=10 I=25 D=3
-    new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K : P=5  I=5  D=5
+    new PIDZone(  0, 150, 20, 10, 0, 100), //   0 K -> 150 K : P=20 I=10 D=0 R=100%
+    new PIDZone(150, 250, 10, 25, 3, 10),  // 150 K -> 250 K : P=10 I=25 D=3 R=10%
+    new PIDZone(250, 500,  5,  5, 5, 1)    // 250 K -> 500 K : P=5  I=5  D=5 R=1%
 );
 ```
-Alternatively, if you wish to define a zone where heater power is set manually (for example a temperature range you only ever go through to warm up), you can simply specify the percentage heater power instead:
+Alternatively, if you wish to define a zone where heater power is set manually (for example a temperature range you only ever go through to warm up), you can simply specify the percentage heater power instead of PID values like so:
+```java
+PIDZone zone = new PIDZone(minT, maxT, heaterPower, heaterRange);
+```
+Therefore, in-line, this looks like:
 ```java
 controller.setAutoPIDZones(
-    new PIDZone(  0, 150, 100),       //   0 K -> 150 K : 100% Heater
-    new PIDZone(150, 250, 10, 25, 3), // 150 K -> 250 K : P=10 I=25 D=3
-    new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K : P=5  I=5  D=5
+    new PIDZone(0, 150, 100, 100),        //   0 K -> 150 K : 100% Heater, 100% Range
+    new PIDZone(150, 250, 10, 25, 3, 10), // 150 K -> 250 K : P=10 I=25 D=3 R=10%
+    new PIDZone(250, 500,  5,  5, 5,  1)  // 250 K -> 500 K : P=5  I=5  D=5 R=1%
 );
 ```
-
 Then, when the zones are set, you can enable (and disable) auto PID control using `useAutoPID(...)` like so:
 ```java
 controller.useAutoPID(true);
@@ -132,49 +191,6 @@ controller.setAutoPIDZones(
 controller.useAutoPID(output, true/false);
 ```
 By default, this auto PID control is implemented at the software level. In such cases, the computer will poll the controller for temperature every 1 second and decide whether to adjust the PID values. In some cases, this feature may be part of the controller itself (such as with the LakeShore 336 controller). In cases like these `JISA` will endeavour to use the feature on the instrument itself if it can. However, there may be restrictions that apply like on the LS336 you can only have a maximum of 10 zones (whereas in software you can have as many as RAM will allow). Therefore `JISA` may switch back to the default software implementation in some cases (ie more than 10 zones for LS336).
-
-## Heater and Gas Flow
-Temperature controllers typically control heater(s) and gas/cryogen flow to achieve temperature control (ie by balancing heating and cooling power). To query and control these aspects directly you can make use of the following methods:
-```java
-// Set heater output to 10% of maximum
-controller.setManualHeater(10.0); 
-// Set gas flow to 25.0 units
-controller.setManualFlow(25.0)
-
-// Switch back to automatic control instead
-controller.useAutoHeater();
-controller.useAutoFlow();
-
-// Query values
-double flow = controller.getGasFlow();
-double heat = controller.getHeaterPower();
-
-// Check whether they are currently automatic or not
-boolean isAutoHeat = controller.isHeaterAuto();
-boolean isAutoFlow = controller.isFlowAuto();
-```
-Heater power is specified as a percentage of the maximum value and gas flow is in arbitrary units, defined by the controller itself. If your temperature controller does not have the ability to control gas flow the "set" gas flow methods will throw a `DeviceException` and "get" methods will return `0` or `false`.
-
-For multi-output controllers:
-```java
-// Set manual values
-// Set heater output to 10% of maximum
-controller.setManualHeater(output, 10.0);
-// Set gas flow to 25.0 units
-controller.setManualFlow(output, 25.0);
-
-// Switch back to automatic control instead
-controller.useAutoHeater(output);
-controller.useAutoFlow(output);
-
-// Query values
-double flow = controller.getGasFlow(output);
-double heat = controller.getHeaterPower(output);
-
-// Check whether they are currently automatic or not
-boolean isAutoHeat = controller.isHeaterAuto(output);
-boolean isAutoFlow = controller.isFlowAuto(output);
-```
 
 ## Being Clever with Multiple Outputs
 Much like with an `MCSMU`, a temperature controller with multiple outputs (or if you like, multiple control loops) can be split into individual "virtual" objects. For example, let's say we have an LS336 with output 0 controlling a cryostat base and output 1 controlling the corresponding sample stage temperature. Then by use of `getOutput(...)`:
