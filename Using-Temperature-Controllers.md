@@ -131,6 +131,7 @@ controller.setAutoPIDZones(
 );
 controller.useAutoPID(output, true/false);
 ```
+By default, this auto PID control is implemented at the software level. In such cases, the computer will poll the controller for temperature every 1 second and decide whether to adjust the PID values. In some cases, this feature may be part of the controller itself (such as with the LakeShore 336 controller). In cases like these `JISA` will endeavour to use the feature on the instrument itself if it can. However, there may be restrictions that apply like on the LS336 you can only have a maximum of 10 zones (whereas in software you can have as many as RAM will allow). Therefore `JISA` may switch back to the default software implementation in some cases (ie more than 10 zones for LS336).
 
 ## Heater and Gas Flow
 Temperature controllers typically control heater(s) and gas/cryogen flow to achieve temperature control (ie by balancing heating and cooling power). To query and control these aspects directly you can make use of the following methods:
