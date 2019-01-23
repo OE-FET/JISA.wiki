@@ -106,6 +106,15 @@ controller.setAutoPIDZones(
     new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K : P=5  I=5  D=5
 );
 ```
+Alternatively, if you wish to define a zone where heater power is set manually (for example a temperature range you only ever go through to warm up), you can simply specify the percentage heater power instead:
+```java
+controller.setAutoPIDZones(
+    new PIDZone(  0, 150, 100),       //   0 K -> 150 K : 100% Heater
+    new PIDZone(150, 250, 10, 25, 3), // 150 K -> 250 K : P=10 I=25 D=3
+    new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K : P=5  I=5  D=5
+);
+```
+
 Then, when the zones are set, you can enable (and disable) auto PID control using `useAutoPID(...)` like so:
 ```java
 controller.useAutoPID(true);
