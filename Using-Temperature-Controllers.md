@@ -92,15 +92,33 @@ double P = controller.getPValue(output);
 double I = controller.getIValue(output);
 double D = controller.getDValue(output);
 ```
-Further to this you can control whether the instrument uses your manually set PID values or its own internal look-up table (ie PID values for different temperature regions) by use of `useAutoPID(...)` like so:
+Further to simply setting individual PID values, you can also specify PID "zones". This is when the controller uses a look-up table to automatically adjust the PID values for different temperature ranges. Before using this, you must configure the zones using the `setAutoPIDZones(...)` method. This takes a series of `PIDZone` objects which take the following parameters:
 ```java
-controller.useAutoPID(true);  // Use look-up table
-controller.useAutoPID(false); // Use manually set values
+new PIDZone(minT, maxT, P, I, D);
 ```
-As before, with multiple outputs just specify which one you want to configure:
+Thus, to configure three zones:
 ```java
-controller.useAutoPID(output, true);
-controller.useAutoPID(output, false);
+controller.setAutoPIDZones(
+    new PIDZone(  0, 150, 20, 10, 0), //   0 K -> 150 K
+    new PIDZone(150, 250, 10, 25, 3), // 150 K -> 250 K
+    new PIDZone(250, 500,  5,  5, 5)  // 250 K -> 500 K
+);
+```
+Then, when the zones are set, you can enable (and disable) auto PID control using `useAutoPID(...)` like so:
+```java
+controller.useAutoPID(true);
+// == or to disable ==
+controller.useAutoPID(false);
+```
+For multi-output controllers:
+```java
+controller.setAutoPIDZones(
+    output,
+    new PIDZone(...),
+    new PIDZone(...),
+    ...
+);
+controller.useAutoPID(output, true/false);
 ```
 
 ## Heater and Gas Flow
