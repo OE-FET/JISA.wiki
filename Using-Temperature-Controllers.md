@@ -216,9 +216,9 @@ stage.setTargetTemperature(150);
 stage.useAutoHeater();
 
 stage.setAutoPIDZones(
-    new PIDZone(  0, 150, 20, 10, 0),
-    new PIDZone(150, 300, 10,  5, 0),
-    new PIDZone(300, 500,  5,  5, 5)
+    new PIDZone(  0, 150, 20, 10, 0, 100),
+    new PIDZone(150, 300, 10,  5, 0, 100),
+    new PIDZone(300, 500,  5,  5, 5, 100)
 );
 
 stage.useAutoPID(true);
