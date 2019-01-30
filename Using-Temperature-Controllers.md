@@ -1,5 +1,5 @@
 # Using Temperature Controllers
-This page is intended to give you an overview of how to use devices that extend the `TController` class or one of its derivatives.
+This page is intended to give you an overview of how to use devices that extend the `TC` class or one of its derivatives.
 
 ## Basic Principles
 By and large, temperature controllers all have a very similar set of features. Essentially, they are PID controllers that allow you to specify a set-point. However, some controllers have multiple temperature sensors and some have multiple control outputs. For this reason there are three different abstract classes for temperature controllers in `JISA`:
@@ -9,7 +9,7 @@ By and large, temperature controllers all have a very similar set of features. E
 
 The difference between these largely comes down to giving you the ability to specify which channel a command should apply to (much like with `MCSMU` vs `SMU`).
 
-In general, however, all `TControllers` should provide you with the means to:
+In general, however, all `TCs` should provide you with the means to:
 * Acquire temperature measurements
 * Set the target temperature (set point)
 * Manually or automatically control heater and/or gas flow
@@ -56,7 +56,7 @@ double currentTemperature = controller.getTemperature(sensorNumber);
 ```
 If no sensor number is specified the default sensor will be used (by default this is sensor 0, but can be changed by used of `setDefaultSensor(...)`).
 
-In the case of a `MSMOTController` (such as the LakeShore 336) you can specify which output channel these settings are to apply to by specifying the channel number (starts with 0, so 2 output channels would be: 0, 1):
+In the case of a `MSMOTC` (such as the LakeShore 336) you can specify which output channel these settings are to apply to by specifying the channel number (starts with 0, so 2 output channels would be: 0, 1):
 ```java
 LS336 controller = new LS336(new GPIBAddress(0,25));
 
@@ -148,30 +148,30 @@ double P = controller.getPValue(output);
 double I = controller.getIValue(output);
 double D = controller.getDValue(output);
 ```
-Further to simply setting individual PID values, you can also specify PID "zones". This is when the controller uses a look-up table to automatically adjust the PID values for different temperature ranges. Before using this, you must configure the zones. Each zone is defined by use of a `PIDZone` object. These are constructed like so:
+Further to simply setting individual PID values, you can also specify PID "zones". This is when the controller uses a look-up table to automatically adjust the PID values for different temperature ranges. Before using this, you must configure the zones. Each zone is defined by use of a `TC.PIDZone` object. These are constructed like so:
 ```java
-PIDZone zone = new PIDZone(minT, maxT, P, I, D, heaterRange);
+TC.PIDZone zone = new TC.PIDZone(minT, maxT, P, I, D, heaterRange);
 ```
 Where `minT` and `maxT` define the temperature range this zone applies to, `P`, `I` and `D` are the PID values to use for that range and `heaterRange` is the maximum heater range allowed (percentage of absolute max, see previous section).
 
 The configuration is done by giving a series of these objects to the `setAutoPIDZones(...)` method, for example:
 ```java
 controller.setAutoPIDZones(
-    new PIDZone(  0, 150, 20, 10, 0, 100), //   0 K -> 150 K : P=20 I=10 D=0 R=100%
-    new PIDZone(150, 250, 10, 25, 3, 10),  // 150 K -> 250 K : P=10 I=25 D=3 R=10%
-    new PIDZone(250, 500,  5,  5, 5, 1)    // 250 K -> 500 K : P=5  I=5  D=5 R=1%
+    new TC.PIDZone(  0, 150, 20, 10, 0, 100), //   0 K -> 150 K : P=20 I=10 D=0 R=100%
+    new TC.PIDZone(150, 250, 10, 25, 3, 10),  // 150 K -> 250 K : P=10 I=25 D=3 R=10%
+    new TC.PIDZone(250, 500,  5,  5, 5, 1)    // 250 K -> 500 K : P=5  I=5  D=5 R=1%
 );
 ```
 Alternatively, if you wish to define a zone where heater power is set manually (for example a temperature range you only ever go through to warm up), you can simply specify the percentage heater power instead of PID values like so:
 ```java
-PIDZone zone = new PIDZone(minT, maxT, heaterPower, heaterRange);
+TC.PIDZone zone = new TC.PIDZone(minT, maxT, heaterPower, heaterRange);
 ```
 Therefore, in-line, this looks like:
 ```java
 controller.setAutoPIDZones(
-    new PIDZone(0, 150, 100, 100),        //   0 K -> 150 K : 100% Heater, 100% Range
-    new PIDZone(150, 250, 10, 25, 3, 10), // 150 K -> 250 K : P=10 I=25 D=3 R=10%
-    new PIDZone(250, 500,  5,  5, 5,  1)  // 250 K -> 500 K : P=5  I=5  D=5 R=1%
+    new TC.PIDZone(0, 150, 100, 100),        //   0 K -> 150 K : 100% Heater, 100% Range
+    new TC.PIDZone(150, 250, 10, 25, 3, 10), // 150 K -> 250 K : P=10 I=25 D=3 R=10%
+    new TC.PIDZone(250, 500,  5,  5, 5,  1)  // 250 K -> 500 K : P=5  I=5  D=5 R=1%
 );
 ```
 Then, when the zones are set, you can enable (and disable) auto PID control using `useAutoPID(...)` like so:
@@ -184,8 +184,8 @@ For multi-output controllers:
 ```java
 controller.setAutoPIDZones(
     output,
-    new PIDZone(...),
-    new PIDZone(...),
+    new TC.PIDZone(...),
+    new TC.PIDZone(...),
     ...
 );
 controller.useAutoPID(output, true/false);
@@ -197,8 +197,8 @@ Much like with an `MCSMU`, a temperature controller with multiple outputs (or if
 ```java
 LS336 tc = new LS336(new SerialAddress(4));
 
-TController base  = tc.getOutput(0);
-TController stage = tc.getOutput(1);
+TC base  = tc.getOutput(0);
+TC stage = tc.getOutput(1);
 ```
 This now helps make our code more readable as now you can control each PID-loop using `base` and `stage`. For instance, to check their temperatures:
 ```java
@@ -216,9 +216,9 @@ stage.setTargetTemperature(150);
 stage.useAutoHeater();
 
 stage.setAutoPIDZones(
-    new PIDZone(  0, 150, 20, 10, 0, 100),
-    new PIDZone(150, 300, 10,  5, 0, 100),
-    new PIDZone(300, 500,  5,  5, 5, 100)
+    new TC.PIDZone(  0, 150, 20, 10, 0, 100),
+    new TC.PIDZone(150, 300, 10,  5, 0, 100),
+    new TC.PIDZone(300, 500,  5,  5, 5, 100)
 );
 
 stage.useAutoPID(true);
