@@ -3,9 +3,9 @@ This page is intended to give you an overview of how to use devices that extend 
 
 ## Basic Principles
 By and large, temperature controllers all have a very similar set of features. Essentially, they are PID controllers that allow you to specify a set-point. However, some controllers have multiple temperature sensors and some have multiple control outputs. For this reason there are three different abstract classes for temperature controllers in `JISA`:
-* `TController` - Standard single-channel temperature controller
-* `MSTController` - Multiple sensor temperature controller
-* `MSMOTController` Multiple sensor, multiple output temperature controller
+* `TC` - Standard single-channel temperature controller
+* `MSTC` - Multiple sensor temperature controller
+* `MSMOTC` Multiple sensor, multiple output temperature controller
 
 The difference between these largely comes down to giving you the ability to specify which channel a command should apply to (much like with `MCSMU` vs `SMU`).
 
