@@ -78,45 +78,51 @@ https://www.jetbrains.com/idea/download/
 
 The set-up should be straight forward, just use the default options whenever it asks you for anything.
 
-## 4. Project Template
-The final part of the set-up is to acquire the project template from here:
+## 4. Download the JISA Library
 
-https://github.com/OE-FET/JISA/raw/master/Experiment.zip
+You can download yourself a copy of the compiled JISA library from here:
 
-When it has downloaded, you will need to find the template folder for IDEA and copy `Experiment.zip` into it. 
+[https://github.com/OE-FET/JISA/raw/master/JISA.jar](https://github.com/OE-FET/JISA/raw/master/JISA.jar)
 
-**Windows**
-```
-C:\Users\yourUsername\.IdeaICxxxx.x\config\projectTemplates
-```
-where `xxxx.x` are numbers (that change depending on the version of IDEA you have installed)
+Make sure you put this somewhere that you can find. If you have Java set-up properly, you should be able to run this `JISA.jar` file to run an instrument control test (try it).
 
-**Linux/Mac**
-```
-~/.IdeaICxxxx.x/config/projectTemplates
-```
-(where `~` is your home directory)
-
-## 5. Create and Go!
+## 5. Create Project and Go!
 
 Now everything is set-up so you can start IDEA. Upon doing so you'll be greeted with a welcome window. On it click "Create New Project":
-![](https://i.imgur.com/fvBfb56.png)
+![](https://i.imgur.com/JoNNvcX.png)
 
-Then when it asks what sort of project you want, go to "User Defined", then select "Experiment" the press "Next":
+Then when it asks what sort of project you want, just make sure "Java" is selected on the left and press "Next".
 
-![](https://i.imgur.com/nfEP2QN.png)
+When it offers you the option to create your project from a template, tick the box and select "Command Line App".
 
-Then name your project whatever you want and press "Finish". You can test that it has worked by pressing the "play" button on the top toolbar.
+![](https://i.imgur.com/9gGPsqK.png)
 
-![](https://i.imgur.com/5JXNPZa.png)
+Feel free to give your project whatever name you wish. The punnier the better, of course. When you have finished that, you will now have a very basic Java program structure open in-front of you that looks something like this:
 
-If it's working you should get an "error" window saying that you haven't written any code. 
+![](https://i.imgur.com/0Xxd9o6.png)
 
-![](https://i.imgur.com/SNUlsMp.png)
+On the right will be the automatically generated code, reading something like:
 
-This is caused by the line of code in `run()` that says:
 ```java
-GUI.errorAlert("No Code", "No Code!", "You haven't written any code!");
+package PackageName;
+
+public class Main {
+
+    public static void main(String[] args) {
+    // write your code here
+    }
+
+}
 ```
 
-Simply replace this code with your own and you're good to go!
+On the left you will see a file-browser showing you all the files and folders in your new project. You should be able to see that the currently open file, called `Main.java` is found at `src > PackageName > Main`. The files in `.idea` and anything ending in `.iml` are simply configuration files that IDEA uses, you can ignore these.
+
+Now what you want to do is put your copy of `JISA.jar` into your project. You can do this by dragging it into the file list on the left.
+
+![](https://i.imgur.com/8xig1UE.png)
+
+Now that the `JISA.jar` file is within your project folder, you can add it as a library by right-clicking on it and selecting the "Add as Library..." option, then just press "OK".
+
+![](https://i.imgur.com/P79tTjd.png)
+
+That's it! You're now ready to write your code. To run it, just press the green "play" button on the toolbar at the top.
