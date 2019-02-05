@@ -101,14 +101,14 @@ Feel free to give your project whatever name you wish. The punnier the better, o
 
 ![](https://i.imgur.com/0Xxd9o6.png)
 
-On the right will be the automatically generated code, reading something like:
+On the right will be the automatically generated code. You will likely want to change the `main` method so that it can throw exceptions by writing `throws Exception` at the end of its declaration like so:
 
 ```java
 package PackageName;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
     // write your code here
     }
 
