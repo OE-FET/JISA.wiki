@@ -126,3 +126,30 @@ Now that the `JISA.jar` file is within your project folder, you can add it as a 
 ![](https://i.imgur.com/P79tTjd.png)
 
 That's it! You're now ready to write your code. To run it, just press the green "play" button on the toolbar at the top.
+
+For example, let's connect to a Keithley 2450 SMU and read out voltage every 5 seconds:
+```java
+package PackageName;
+
+import JISA.Devices.K2450;
+import JISA.Addresses.GPIBAddress;
+import JISA.Util;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+    
+        K2450 smu = new K2450( new GPIBAddress(0, 15) );
+        
+        while (true) {
+
+            double voltage = smu.getVoltage();
+            System.out.printf("Voltage = %e V\n", voltage);
+            Util.sleep(5000);
+
+        }
+
+    }
+
+}
+```
