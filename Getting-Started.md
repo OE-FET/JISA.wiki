@@ -153,3 +153,10 @@ public class Main {
 
 }
 ```
+which results in the voltage being output to the terminal every 5 seconds like so:
+```
+Voltage = 4.312E-4 V
+Voltage = 4.323E-4 V
+Voltage = 4.401E-4 V
+...
+```
