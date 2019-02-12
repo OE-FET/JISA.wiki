@@ -4,7 +4,7 @@ This page is here to show you how to create and utilise `ResultTable` objects to
 ## Creating a List
 To handle results, `JISA` provides an interface called `ResultTable`.
 
-Currently there are two implementations of `ResultTable`: `ResultList` and `ResultStream`. They both work in exactly the same way useage-wise, but underneath they handle the data differently:
+Currently there are two implementations of `ResultTable`: `ResultList` and `ResultStream`. They both work in exactly the same way usage-wise, but underneath they handle the data differently:
 
 * `ResultList` holds the results in memory.
 * `ResultStream` streams any data you add to it directly to a file, saving memory but is slower.
