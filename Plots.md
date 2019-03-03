@@ -83,7 +83,7 @@ Series series = plot.watchList(list, 0, 1, (row) -> row.get(2) < 5.0);
 ```
 The above example will only include rows from the `ResultTable` where column 2 (current) is less than 5.0. To do the same, but with our auto-series splitting example:
 ```java
-Series series = plot.watchList(list, 0, 2, 1, (row) -> row.get(2) < 5.0);
+SeriesGroup group = plot.watchList(list, 0, 2, 1, (row) -> row.get(2) < 5.0);
 ```
 
 ## Styling Series
