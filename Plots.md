@@ -45,7 +45,37 @@ for (double x : values) {
 ![](https://i.imgur.com/68XtLIu.png)
 
 ## Adding Data from ResultTable Objects
+You can create data series that automatically track the contents of a `ResultTable` using the `watchList(...)` methods.
 
+To simply plot one column against another:
+```java
+Plot plot = new Plot("Data", "Time [s]", "Voltage [V] / Current [A]");
+
+ResultTable list = new ResultList("Time", "Voltage", "Current");
+list.setUnits("s", "V", "A");
+
+Series voltSeries = plot.watchList(list, 0, 1, "Voltage", Color.BLUE);
+Series currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE);
+
+plot.show();
+```
+In the above example, we have told it to plot column 0 (time) on the x-axis and column 1 (voltage) on the y-axis in the first series which we've called "Voltage" and set to appear as blue. Then we have told it to plot column 0 (time) on the x-axis and column 2 (current) on the y-axis for the second series which we've called "Current" and set to show as orange.
+
+Now, as data is added to our `ResultTable` object, the plot will automatically update like so:
+
+![](https://i.imgur.com/s2EWl7h.png)
+
+If you have data that you want to split into different series automatically by one of its columns you can do that too using the following `watchList` method:
+```java
+SeriesGroup group = plot.watchList(list, xColumn, yColumn, sColumn);
+```
+In this case `sColumn` is the column number to use to automatically split the data. For example:
+```java
+SeriesGroup group = plot.watchList(list, 0, 2, 1);
+```
+This will plot Current against Time, split by Voltage, looking like:
+
+![](https://i.imgur.com/C2BAdPi.png)
 
 ## Styling Series
 Now that we have a data series, in the form of a `Series` object, we can customise how it looks somewhat. For example, to change its colour use:
