@@ -137,15 +137,26 @@ mySeries.hideLine();
 
 ![](https://i.imgur.com/0dH0fhh.png)
 
-## Working with Series
-Series also allow you to do a few more things. If you want to clear all data points from a series at any time, use the `clear()` method like so:
-```java
-mySeries.clear();
-```
-This will clear out the points, making them disappear from the plot.
+## Working with Large Data-Sets
+When working with large amounts of data (ie thousands, tens of thousands, depending on your hardware), there are several problems you could walk into.
+1. The data itself taking up too much memory
+2. Plotted data points taking up too much memory
+3. Large number of plotted data points causing GUI to become unresponsive
 
-You can also impose a limit on the number of data-points to display on the plot at any given time, this is useful for when you have a large amount of data to show.
+To avoid this `JISA` provides several counter-measures. The first is to use the `ResultStream` implementation of `ResultTable` instead of `ResultList`. This will write your data directly to disk instead of holding it in memory thus allaying the first problem.
+
+There are two methods that can be used to avoid the last two. They both involve limiting the number of points that are displayed on the plot, either by:
+1. Removing every other point each time a maximum number of points is reached
+2. Removing points out of a certain range of the latest
+
+By default, the first is set to occur for series that automatically track `ResultTable` objects when reaching 1000 points. However, you can impose any limit you want (including none at all) by using:
 ```java
-mySeries.setMaxPoints(1000);
+series.setMaxPoints(5000);              // 5000 points
+series.setMaxPoints(Integer.MAX_VALUE); // No Limit
 ```
-In this example, we have set the limit to be 1000 points. Thus, when we try to add our 1001st point, the plot will hide points so that there are never more than 1000 points visible.
+
+The second can be enacted by invoking the `setXAutoRemove(...)` or `setYAutoRemove(...)` method like so:
+```java
+series.setXAutoRemove(52.6);
+```
+This will remove points that are more than 52.6 away from the greatest x value.
