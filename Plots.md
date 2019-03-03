@@ -77,6 +77,15 @@ This will plot Current against Time, split by Voltage, looking like:
 
 ![](https://i.imgur.com/C2BAdPi.png)
 
+You can define any of these `ResultTable` based series with a filter so that it only plots certain data-points:
+```java
+Series series = plot.watchList(list, 0, 1, (row) -> row.get(2) < 5.0);
+```
+The above example will only include rows from the `ResultTable` where column 2 (current) is less than 5.0. To do the same, but with our auto-series splitting example:
+```java
+Series series = plot.watchList(list, 0, 2, 1, (row) -> row.get(2) < 5.0);
+```
+
 ## Styling Series
 Now that we have a data series, in the form of a `Series` object, we can customise how it looks somewhat. For example, to change its colour use:
 ```java
