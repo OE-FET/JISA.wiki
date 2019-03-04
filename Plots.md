@@ -3,6 +3,7 @@ It is often the case that you will want to plot experimental measurements as the
 
 This offers a straight-forward means of creating, managing and displaying plots.
 
+### Contents
 1. [Creating a Plot](#creating-a-plot)
 2. [Adding Data Manually](#adding-data-manually)
 3. [Adding Data from ResultTable Objects](#adding-data-from-resulttable-objects)
