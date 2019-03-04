@@ -151,9 +151,13 @@ There are two methods that can be used to avoid the last two. They both involve 
 
 By default, the first is set to occur for series that automatically track `ResultTable` objects when reaching 1000 points. However, you can impose any limit you want (including none at all) by using:
 ```java
-series.setMaxPoints(5000);              // 5000 points
+series.setMaxPoints(20);                // 20 points
 series.setMaxPoints(Integer.MAX_VALUE); // No Limit
 ```
+The result of no limit vs 20 point limit:
+
+![](https://i.imgur.com/XxKMCAU.png)
+![](https://i.imgur.com/TMBa6we.png)
 
 The second can be enacted by invoking the `setXAutoRemove(...)` or `setYAutoRemove(...)` method like so:
 ```java
