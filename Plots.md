@@ -3,6 +3,12 @@ It is often the case that you will want to plot experimental measurements as the
 
 This offers a straight-forward means of creating, managing and displaying plots.
 
+1. [Creating a Plot](#creating-a-plot)
+2. [Adding Data Manually](#adding-data-manually)
+3. [Adding Data from ResultTable Objects](#adding-data-from-resulttable-objects)
+4. [Styling Series](#styling-series)
+5. [Working with Large Data-Sets](#working-with-large-data-sets)
+
 ## Creating a Plot
 The first this to do is to create a `Plot` object. This is easily done like so:
 ```java
