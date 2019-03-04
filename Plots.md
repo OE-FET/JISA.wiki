@@ -156,8 +156,8 @@ series.setMaxPoints(Integer.MAX_VALUE); // No Limit
 ```
 The result of no limit vs 20 point limit:
 
-![](https://i.imgur.com/UP85JJw.png)
-![](https://i.imgur.com/TPsuqNy.png)
+![](https://i.imgur.com/naEhuty.png)
+![](https://i.imgur.com/tuyXWkh.png)
 
 The second can be enacted by invoking the `setXAutoRemove(...)` or `setYAutoRemove(...)` method like so:
 ```java
