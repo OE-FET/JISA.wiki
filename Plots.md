@@ -153,17 +153,17 @@ When working with large amounts of data (ie thousands, tens of thousands, depend
 To avoid this `JISA` provides several counter-measures. The first is to use the `ResultStream` implementation of `ResultTable` instead of `ResultList`. This will write your data directly to disk instead of holding it in memory thus allaying the first problem.
 
 There are two methods that can be used to avoid the last two. They both involve limiting the number of points that are displayed on the plot, either by:
-1. Removing every other point each time a maximum number of points is reached
+1. Intelligently removing points when hitting a maximum value whilst preserving shape as best as possible
 2. Removing points out of a certain range of the latest
 
 By default, the first is set to occur for series that automatically track `ResultTable` objects when reaching 1000 points. However, you can impose any limit you want (including none at all) by using:
 ```java
-series.setMaxPoints(15);                // 20 points
+series.setMaxPoints(40);                // 40 points
 series.setMaxPoints(Integer.MAX_VALUE); // No Limit
 ```
-The result of no limit vs 15 point limit:
+The result of no limit vs 40 point limit:
 
-![](https://i.imgur.com/K46Uqls.png)
+![](https://i.imgur.com/6UvXhgp.png)
 
 The second can be enacted by invoking the `setXAutoRemove(...)` or `setYAutoRemove(...)` method like so:
 ```java
