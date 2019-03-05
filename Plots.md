@@ -84,6 +84,8 @@ This will plot Current against Time, split by Voltage, looking like:
 
 ![](https://i.imgur.com/C2BAdPi.png)
 
+It is important to note that the `SeriesGroup` object returned by this method contains each data series automatically created to contain the split data. It has all the same methods as a regular `Series` but will instead perform the relevant action on all series that it holds (as well as applying those settings to any series that are created within it in the future).
+
 You can define any of these `ResultTable` based series with a filter so that it only plots certain data-points:
 ```java
 Series series = plot.watchList(list, 0, 1, (row) -> row.get(2) < 5.0);
@@ -170,3 +172,51 @@ The second can be enacted by invoking the `setXAutoRemove(...)` or `setYAutoRemo
 series.setXAutoRemove(52.6);
 ```
 This will remove points that are more than 52.6 away from the greatest x value.
+
+## Controlling Plots
+You can control the plot in multiple ways. For example, you can control the limits on each axis like so:
+```java
+myPlot.setXLimits(min, max);
+myPlot.setYLimits(min, max);
+```
+or, to return them to auto:
+```java
+myPlot.autoXLimits();
+myPlot.autoYLimits();
+```
+Alternatively, you can make them "track" the latest values like so:
+```java
+myPlot.setXAutoTrack(range);
+myPlot.setYAutoTrack(range);
+```
+this will cause the limits to automatically adjust to view only points within the given range of the largest value point in that axis. For example, if you are displaying a temperature log and set the range to 1 hour, then the plot will focus on the last 1 hours worth of data.
+
+## Allowing User-Interaction
+You can give the user some control over the plot by enabling the toolbar. This is done with the method:
+```java
+myPlot.showToolbar(true);  // Show toolbar
+myPlot.showToolbar(false); // Hide toolbar
+```
+Enabling the toolbar will result in the following:
+
+![](https://i.imgur.com/kfIotzS.png)
+
+As we can see, the toolbar offers 3 modes for the user:
+1. Full: Automatically set the x and y limits to see the full plot
+
+![](https://i.imgur.com/KVUZNKH.png)
+
+2. Drag: Allows the user to move the plot around by dragging the mouse
+
+![](https://i.imgur.com/ozwg8ac.png)
+
+3. Zoom: Allows the user to zoom in on an area by drawing a box by dragging the mouse
+
+![](https://i.imgur.com/lx3Yj5w.png)
+
+You can also activate these modes in code by use of:
+```java
+myPlot.setAutoMode(); // Full
+myPlot.setDragMode(); // Drag
+myPlot.setZoomMode(); // Zoom
+```
