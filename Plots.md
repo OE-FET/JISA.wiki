@@ -9,6 +9,8 @@ This offers a straight-forward means of creating, managing and displaying plots.
 3. [Adding Data from ResultTable Objects](#adding-data-from-resulttable-objects)
 4. [Styling Series](#styling-series)
 5. [Working with Large Data-Sets](#working-with-large-data-sets)
+6. [Controlling Plots](#controlling-plots)
+7. [Allowing User-Interaction](#allowing-user-interaction)
 
 ## Creating a Plot
 The first this to do is to create a `Plot` object. This is easily done like so:
