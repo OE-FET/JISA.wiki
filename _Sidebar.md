@@ -1,4 +1,4 @@
-## Basics and General
+## General
 1. [Getting Started](./Getting-Started)
 2. [Program Structure](./Program-Structure)
 3. [Using JISA in Python](./Using-JISA-in-Python)
