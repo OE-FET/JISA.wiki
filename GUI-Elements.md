@@ -17,7 +17,7 @@ You can then make it close by use of:
 ```java
 window.close();
 ```
-or just to quickly hide it (it the window closes but is kept in memory):
+or just to quickly hide it (it closes the window but keeps it in memory):
 ```java
 window.hide();
 ```
