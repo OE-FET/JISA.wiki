@@ -15,7 +15,7 @@
 1. [Result Tables](./Result-Handling-Basics)
 2. Data Processing
 3. [Logging and Large Data](./Logging)
-## GUI Creation
+## [GUI Elements](./GUI-Elements)
 1. Dialogues
 2. [Plots](./Plots)
 3. Tables
