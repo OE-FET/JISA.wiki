@@ -15,13 +15,14 @@
 1. [Result Tables](./Result-Handling-Basics)
 2. Data Processing
 3. [Logging and Large Data](./Logging)
-## [GUI Elements](./GUI-Elements)
-1. Dialogues
-2. [Plots](./Plots)
-3. Tables
-4. [User-Input](./User-Inputs)
-5. Instrument Configs
-6. Grids and Tabs
+## GUI Creation
+1. [GUI Elements](./GUI-Elements)
+2. Dialogues
+3. [Plots](./Plots)
+4. Tables
+5. [User-Input](./User-Inputs)
+6. Instrument Configs
+7. Grids and Tabs
 ## References
 1. [Structural Overview](./Structural-Overview-of-JISA)
 ## Examples
