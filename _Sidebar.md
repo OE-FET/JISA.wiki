@@ -19,7 +19,7 @@
 1. Dialogues
 2. [Plots](./Plots)
 3. Tables
-4. [User-Input](./User-Input)
+4. [User-Input](./User-Inputs)
 5. Instrument Configs
 6. Grids and Tabs
 ## References
