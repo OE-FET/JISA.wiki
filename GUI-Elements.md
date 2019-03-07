@@ -1,9 +1,17 @@
+
 # GUI Elements
 To make cohesive user-interfaces with minimal effort, `JISA` provides several graphical "blocks" that you can combine to create graphical user interfaces without having to build them from scratch yourself. These are called "elements" and include plots, tables, user-input fields, toolbars, grids and tabs. These all derive from the `JFXWindow` class thus they all share some common basic functionality.
 
 This page serves as a guide on this shared functionality including window control (opening, closing, maximising etc), creating layouts and defining what happens when the user closes a window.
 
+### Contents
+1. [Opening and Closing Windows](#opening-and-closing-windows)
+2. [Extra Window Features](#extra-window-features)
+3. [Containers](#containers)
+
 ## Opening and Closing Windows
+<p align="right"><a href="#gui-elements">Top ↑</a></p>
+
 All GUI elements can be shown separately in their own window. After creating such an element, for example a `Table`, we can make it show-up in its own window by use of `show()` like so:
 ```java
 Table window = new Table("Title");
@@ -23,6 +31,8 @@ window.hide();
 ```
 
 ## Extra Window Features
+<p align="right"><a href="#gui-elements">Top ↑</a></p>
+
 Sometimes, you may wish for your window to maximise, to do this you can use the `setMaximised(...)` method like so:
 ```java
 window.setMaximised(true);  // This will make the window maximised
@@ -35,6 +45,8 @@ window.setExitOnClose(false); // Does not terminate when closed
 ```
 
 ## Containers
+<p align="right"><a href="#gui-elements">Top ↑</a></p>
+
 Some GUI elements act as "containers". That is they exist to hold other GUI elements together in a single window. These elements implement the `Container` interface as well as being subclasses of `JFXWindow`, so they provide all the same common functionality as any other GUI element, but with some additions.
 
 To look at this, let's start by creating an example:
