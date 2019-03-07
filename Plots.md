@@ -13,8 +13,8 @@ This offers a straight-forward means of creating, managing and displaying plots.
 5. [Working with Large Data-Sets](#working-with-large-data-sets)
 6. [Controlling Plots](#controlling-plots)
 7. [Allowing User-Interaction](#allowing-user-interaction)
-8. [Plot Reference](#plot-reference)
-9. [Series Reference](#series-reference)
+8. [Plot Methods Reference](#plot-reference)
+9. [Series Methods Reference](#series-reference)
 
 ## Creating a Plot
 <p align="right"><a href="#plots">Top ↑</a></p>
