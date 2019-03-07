@@ -352,4 +352,20 @@ Field<E> field = ...; // eg Field<String> or Field<Integer> etc
 			Returns whether the field is disabled or not.
 		</td>
 	</tr>
+        <tr>
+		<td valign="middle">
+			<pre lang="java">field.editValues(String... values);</pre>
+		</td>
+		<td valign="middle">
+			Changes the available choices for a choice box. Has no effect for other types of field.
+		</td>
+	</tr>
+	<tr>
+		<td valign="middle">
+			<pre lang="java">boolean flag = field.isDisabled();</pre>
+		</td>
+		<td valign="middle">
+			Returns whether the field is disabled or not.
+		</td>
+	</tr>
 </table>
