@@ -153,9 +153,9 @@ mySeries.setLineWidth(15.0);
 
 ![](https://i.imgur.com/9UF0YRX.png)
 
-You can set the width to 0 to hide the line, or use the method:
+You can set the width to 0:
 ```java
-mySeries.hideLine();
+mySeries.setLineWidth(0.0);
 ```
 
 ![](https://i.imgur.com/0dH0fhh.png)
