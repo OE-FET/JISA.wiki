@@ -141,7 +141,7 @@ container.clear();
 		<td valign="middle">Adds all the specified GUI elements to the container in order.</td>
 	</tr>
 	<tr>
-		<td valign="middle"><pre lang="java">container.addAll(Collection e);</pre></td>
+		<td valign="middle"><pre lang="java">container.addAll(Collection&lt;Element&gt; e);</pre></td>
 		<td valign="middle">Adds all the GUI elements in the collection to the container.</td>
 	</tr>
 	<tr>
@@ -153,7 +153,7 @@ container.clear();
 		<td valign="middle">Removes all the specified elements from the container (if present).</td>
 	</tr>
 	<tr>
-		<td valign="middle"><pre lang="java">container.removeAll(Collection e);</pre></td>
+		<td valign="middle"><pre lang="java">container.removeAll(Collection&lt;Element&gt; e);</pre></td>
 		<td valign="middle">Removes all the elements in the collection from the container (if present).</td>
 	</tr>
 	<tr>
