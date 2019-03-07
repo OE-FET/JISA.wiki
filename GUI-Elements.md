@@ -8,6 +8,8 @@ This page serves as a guide on this shared functionality including window contro
 1. [Opening and Closing Windows](#opening-and-closing-windows)
 2. [Extra Window Features](#extra-window-features)
 3. [Containers](#containers)
+4. [JFXWindow/Element Method Reference](#jfxwindowelement-reference)
+5. [Container Method Reference](#container-reference)
 
 ## Opening and Closing Windows
 <p align="right"><a href="#gui-elements">Top ↑</a></p>
@@ -88,3 +90,78 @@ You can also remove all elements by use of:
 ```java
 container.clear();
 ```
+## JFXWindow/Element Reference
+<p align="right"><a href="#gui-elements">Top ↑</a></p>
+
+<table>
+	<tr>
+		<th>Method</th>
+		<th>Description</th>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">window.show();</pre></td>
+		<td valign="middle">Makes the GUI element show itself in its own window.</td>
+	</tr>
+		<tr>
+		<td valign="middle"><pre lang="java">window.hide();</pre></td>
+		<td valign="middle">Make the open window close whilst remaining active in memory.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">window.close();</pre></td>
+		<td valign="middle">Makes the GUI element close and remove itself from memory.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">window.setMaximised(boolean max);</pre></td>
+		<td valign="middle">Sets whether the window is maximised or not.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">window.close();</pre></td>
+		<td valign="middle">Makes the GUI element close and remove itself from memory.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">window.setExitOnClose(boolean exit);</pre></td>
+		<td valign="middle">Sets whether the program should terminate when this window is closed.</td>
+	</tr>
+</table>
+
+## Container Reference
+<p align="right"><a href="#gui-elements">Top ↑</a></p>
+
+<table>
+	<tr>
+		<th>Method</th>
+		<th>Description</th>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.add(Element e);</pre></td>
+		<td valign="middle">Adds the specified GUI element to the container.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.addAll(Element... e);</pre></td>
+		<td valign="middle">Adds all the specified GUI elements to the container in order.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.addAll(Collection e);</pre></td>
+		<td valign="middle">Adds all the GUI elements in the collection to the container.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.remove(Element e);</pre></td>
+		<td valign="middle">Removes the specified element from the container (if it is present).</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.removeAll(Element... e);</pre></td>
+		<td valign="middle">Removes all the specified elements from the container (if present).</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.removeAll(Collection e);</pre></td>
+		<td valign="middle">Removes all the elements in the collection from the container (if present).</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">container.clear();</pre></td>
+		<td valign="middle">Removes all elements from the container.</td>
+	</tr>
+	<tr>
+		<td valign="middle"><pre lang="java">List&lt;Element&gt; list = container.getElements();</pre></td>
+		<td valign="middle">Returns a list of all elements in the container. Changes to this list do <b>not</b> propagate back to the container.</td>
+	</tr>
+</table>
