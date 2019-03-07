@@ -1,4 +1,5 @@
 
+
 # Plots
 It is often the case that you will want to plot experimental measurements as they are being taken. To allow this, `JISA` provides the `Plot` class as part of its `GUI` package.
 
@@ -12,8 +13,12 @@ This offers a straight-forward means of creating, managing and displaying plots.
 5. [Working with Large Data-Sets](#working-with-large-data-sets)
 6. [Controlling Plots](#controlling-plots)
 7. [Allowing User-Interaction](#allowing-user-interaction)
+8. [Plot Reference](#plot-reference)
+9. [Series Reference](#series-reference)
 
 ## Creating a Plot
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 The first this to do is to create a `Plot` object. This is easily done like so:
 ```java
 Plot myPlot = new Plot("Title", "X Label", "Y Label");
@@ -26,6 +31,8 @@ we will see the following window appear:
 ![](https://i.imgur.com/rG8uJjP.png)
 
 ## Adding Data Manually
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 We can now start adding data. To do this, we need to first create a series to add data to like so:
 ```java
 Series mySeries = myPlot.createSeries("Name", Color.TEAL);
@@ -55,6 +62,8 @@ for (double x : values) {
 ![](https://i.imgur.com/68XtLIu.png)
 
 ## Adding Data from ResultTable Objects
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 You can create data series that automatically track the contents of a `ResultTable` using the `watchList(...)` methods.
 
 To simply plot one column against another:
@@ -99,6 +108,8 @@ SeriesGroup group = plot.watchList(list, 0, 2, 1, (row) -> row.get(2) < 5.0);
 ```
 
 ## Styling Series
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 Now that we have a data series, in the form of a `Series` object, we can customise how it looks somewhat. For example, to change its colour use:
 ```java
 mySeries.setColour(Color.PURPLE);
@@ -150,6 +161,8 @@ mySeries.hideLine();
 ![](https://i.imgur.com/0dH0fhh.png)
 
 ## Working with Large Data-Sets
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 When working with large amounts of data (ie thousands, tens of thousands, depending on your hardware), there are several problems you could walk into.
 1. The data itself taking up too much memory
 2. Plotted data points taking up too much memory
@@ -177,6 +190,8 @@ series.setXAutoRemove(52.6);
 This will remove points that are more than 52.6 away from the greatest x value.
 
 ## Controlling Plots
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 You can control the plot in multiple ways. For example, you can control the limits on each axis like so:
 ```java
 myPlot.setXLimits(min, max);
@@ -195,6 +210,8 @@ myPlot.setYAutoTrack(range);
 this will cause the limits to automatically adjust to view only points within the given range of the largest value point in that axis. For example, if you are displaying a temperature log and set the range to 1 hour, then the plot will focus on the last 1 hours worth of data.
 
 ## Allowing User-Interaction
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 You can give the user some control over the plot by enabling the toolbar. This is done with the method:
 ```java
 myPlot.showToolbar(true);  // Show toolbar
@@ -224,6 +241,8 @@ myPlot.setDragMode(); // Drag
 myPlot.setZoomMode(); // Zoom
 ```
 ## Plot Reference
+<p align="right"><a href="#plots">Top ↑</a></p>
+
 *NB: Arguments shown in square brackets ([...]) are optional*
 <table>
 <tr>
@@ -451,6 +470,206 @@ plot.setYAutoTrack(double range);
 </td>
 <td valign="middle">
 Sets the y-axis to automatically adjust limits to only show data points with the specified range of the greatest x-value.
+</td>
+</tr>
+</table>
+
+## Series Reference
+<p align="right"><a href="#plots">Top ↑</a></p>
+
+*NB: Arguments shown in square brackets ([...]) are optional*
+<table>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.addPoint(
+    double x,
+    double y
+);
+</pre>
+</td>
+<td valign="middle">
+Adds a data-points to the series with the given x and y values.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+List points = series.getPoints();
+</pre>
+</td>
+<td valign="middle">
+Returns a list of the data-points in the series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.clear();
+</pre>
+</td>
+<td valign="middle">
+Removes all data-points from the series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.showMarkers(boolean show);
+</pre>
+</td>
+<td valign="middle">
+Sets whether markers indicating the positions of individual data-points should be shown.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setMarkerShape(
+    Series.Shape shape,
+    [double size]
+);
+</pre>
+</td>
+<td valign="middle">
+Sets the shape and, optionally, size of markers used for plotting this series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setLineWidth(double width);
+</pre>
+</td>
+<td valign="middle">
+Sets the thickness of the line used by this series. Set to 0 to hide the line.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setColour(Color colour);
+</pre>
+</td>
+<td valign="middle">
+Sets the colour used to plot this series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+Color colour = series.getColour();
+</pre>
+</td>
+<td valign="middle">
+Returns the colour used to plot this series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setName(String name);
+</pre>
+</td>
+<td valign="middle">
+Sets the name of this series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+String name = series.getName();
+</pre>
+</td>
+<td valign="middle">
+Returns the name of this series.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setAutoReduction(
+    int reduceTo,
+    int limit
+);
+</pre>
+</td>
+<td valign="middle">
+Sets the series to automatically reduce to <code>reduceTo</code> points when the number of points exceeds <code>limit</code>. If <code>limit</code> is set to <code>Integer.MAX_VALUE</code> then this reduction will only happen if triggered manually by <code>reduceNow()</code>.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.reduceNow();
+</pre>
+</td>
+<td valign="middle">
+Manually triggers the point-reduction to the size specified by <code>setAutoReduction(...)</code>.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.disableAutoReduction();
+</pre>
+</td>
+<td valign="middle">
+Disables any auto-reduction set by <code>setAutoReduction(...)</code>.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setXAutoRemove(double range);
+</pre>
+</td>
+<td valign="middle">
+Sets the series to automatically remove points that are <code>range</code> behind the leading x-value.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.setYAutoRemove(double range);
+</pre>
+</td>
+<td valign="middle">
+Sets the series to automatically remove points that are <code>range</code> behind the leading y-value.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.disableXAutoRemove();
+</pre>
+</td>
+<td valign="middle">
+Stops removing points automatically based on x-value.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.disableYAutoRemove();
+</pre>
+</td>
+<td valign="middle">
+Stops removing points automatically based on y-value.
+</td>
+</tr>
+<tr>
+<td valign="middle">
+<pre lang="java">
+series.restore();
+</pre>
+</td>
+<td valign="middle">
+Restores any removed/hidden points due to point-reduction or auto-removing.
 </td>
 </tr>
 </table>
