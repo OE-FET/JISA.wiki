@@ -176,8 +176,8 @@ There are two methods that can be used to avoid the last two. They both involve 
 
 By default, the first is set to occur for series that automatically track `ResultTable` objects when reaching 1000 points. However, you can impose any limit you want (including none at all) by using:
 ```java
-series.setMaxPoints(40);                // 40 points
-series.setMaxPoints(Integer.MAX_VALUE); // No Limit
+series.setAutoReduction(40, 80); // Reduce to 40 points when hitting 80
+series.disableAutoReduction();   // No Limit
 ```
 The result of no limit vs 40 point limit:
 
