@@ -77,3 +77,48 @@ if (result) {
 ```
 
 ![](https://i.imgur.com/EgiFVwy.png)
+
+## Choices
+You can offer the user a choice between several options by use of the choice window:
+```java
+int choice = GUI.choiceWindow(
+    "Title", 
+    "Header", 
+    "Message", 
+    "Choice 0", 
+    "Choice 1",
+    etc...
+);
+```
+This will create a dialogue with buttons to represent each option. Clicking a button will close the dialogue and return an integer representing the button that was pressed (starting at `0` for the first button).
+
+For example:
+```java
+int choice = GUI.choiceWindow(
+    "Choice",
+    "Select an option",
+    "What do you want to do?",
+    "Sweep Voltage",
+    "Sweep Current",
+    "Quit"
+);
+
+switch (choice) {
+
+    case 0:
+        // Code to sweep voltage
+        break;
+
+    case 1:
+        // Code to sweep current
+        break;
+
+    case 2:
+        System.exit(0);
+
+}
+
+```
+This results in:
+
+![](https://i.imgur.com/3ZFue67.png)
