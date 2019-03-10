@@ -1,4 +1,5 @@
 
+
 # Dialogues
 One of the most basic means of (or tool to use when) creating a GUI is that of dialogue boxes. These are pop-up windows that offer a "one-shot" means of interacting with the user. The `GUI` class within `JISA` provides several methods for easy dialogues.
 
@@ -122,3 +123,42 @@ switch (choice) {
 This results in:
 
 ![](https://i.imgur.com/3ZFue67.png)
+
+## Inputs
+You can create dialogues that ask for the user to type in some input. This is done by opening an "Input Window" like so:
+```java
+String[] responses = GUI.inputWindow(
+    "Title",
+    "Header",
+    "Message",
+    "Field 1",
+    "Field 2",
+    etc...
+);
+```
+Like with `GUI.choiceWindow` you specify the fields you want the user to be presented with by adding their names after the first three normal arguments. When submitted, all the user-input are returned as an array of strings (in the order the fields were specified). For example:
+```java
+String[] responses = GUI.inputWindow(
+    "Info",
+    "Info Needed",
+    "Please fill in the following info...",
+    "Name",
+    "Age",
+    "Height",
+    "Eye Colour"
+);
+```
+which will result in:
+
+![](https://i.imgur.com/TBvS2ma.png)
+
+when pressing "OK" after entering the displayed information, the array returned into `resonses` will look like:
+
+|Index|Code          |Value      |
+|-----|--------------|-----------|
+|0    |`responses[0]`|`Bob Smith`|
+|1    |`responses[1]`|`28`       |
+|2    |`responses[2]`|`175 cm`   |
+|3    |`responses[3]`|`Green`    |
+
+If the user pressed "Cancel" instead, then the method will return `null` in `responses` instead of an array.
