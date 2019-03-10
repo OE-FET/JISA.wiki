@@ -161,4 +161,4 @@ when pressing "OK" after entering the displayed information, the array returned 
 |2    |`responses[2]`|`175 cm`   |
 |3    |`responses[3]`|`Green`    |
 
-If the user pressed "Cancel" instead, then the method will return `null` in `responses` instead of an array.
+If the user pressed "Cancel" instead, then the method will return `null` into `responses` instead of an array.
