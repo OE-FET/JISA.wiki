@@ -1,0 +1,79 @@
+
+# Dialogues
+One of the most basic means of (or tool to use when) creating a GUI is that of dialogue boxes. These are pop-up windows that offer a "one-shot" means of interacting with the user. The `GUI` class within `JISA` provides several methods for easy dialogues.
+
+### Contents
+1. Alerts
+2. Confirmation
+3. Choices
+4. Inputs
+5. File Save and Open
+6. VISA Instrument Browser
+
+## Alerts
+The most basic dialogues are those that simply deliver a message to the user for them to acknowledge (by pressing "OK"). These are called "Alerts" and come in three varieties:
+* Information
+* Warning
+* Error
+
+Each time you want to display one of these you need to provide 3 pieces of information:
+1. Title Text - The text to show in the title-bar of the window
+2. Header Text - The text to show at the top of the window content
+3. Message Text - The message to show in the window
+
+To make a dialogue appear, use one of the following:
+```java
+// Information
+GUI.infoAlert("Title Text", "Header Text", "Message Text");
+
+// Warning
+GUI.warningAlert("Title Text", "Header Text", "Message Text");
+
+// Error
+GUI.errorAlert("Title Text", "Header Text", "Message Text");
+```
+### Information
+![](https://i.imgur.com/ZQ44o5H.png)
+### Warning
+![](https://i.imgur.com/MHmWyKH.png)
+### Error
+![](https://i.imgur.com/4QpOmXp.png)
+
+These methods will not return until "OK" has been pressed, meaning that your code will halt at the line where you call one of these dialogues until the user has acknowledged the message.
+
+If needed, you can change the width of the dialogue by adding your custom width as a fourth argument:
+```java
+// Info dialogue that is 500 pixels wide
+GUI.infoAlert("Title", "Header", "Message", 500);
+```
+
+![](https://i.imgur.com/RNb51yM.png)
+
+(this applies for all three types).
+
+## Confirmation
+The next type of dialogue is the one that gives the user a yes/no or ok/cancel choice. This is called a confirmation window and is called much like the alerts, except that this time it will return a `boolean` indicating the user's choice:
+```java
+boolean choice = GUI.confirmWindow("Title", "Header", "Message");
+```
+which will result in:
+
+![](https://i.imgur.com/kCZyFbo.png)
+
+Again, this will not return until the user has pressed either "OK" or "Cancel". Pressing "OK" will return `true` and pressing "Cancel" will return `false`. For example, you could use this to confirm exiting the program:
+```java
+boolean result = GUI.confirmWindow(
+    "Confirm Quit", 
+    "Quit?", 
+    "Do you really want to quit?"
+);
+
+if (result) {
+    System.out.println("Goodbye!");
+    System.exit(0);
+} else {
+    System.out.println("Quit aborted.");
+}
+```
+
+![](https://i.imgur.com/EgiFVwy.png)
