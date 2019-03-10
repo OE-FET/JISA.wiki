@@ -17,7 +17,7 @@
 3. [Logging and Large Data](./Logging)
 ## GUI Creation
 1. [GUI Elements](./GUI-Elements)
-2. Dialogues
+2. [Dialogues](./Dialogues)
 3. [Plots](./Plots)
 4. Tables
 5. [User-Input](./User-Inputs)
