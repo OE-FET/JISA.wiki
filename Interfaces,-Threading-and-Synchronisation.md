@@ -1,3 +1,4 @@
+
 # Interfaces, Threading and Synchronisation
 This page serves to give you an overview of how Java deals with multi-threading (doing multiple things at the same time). This requires a knowledge of Java interfaces (hence their inclusion) as well as how to make sure these threads are kept under control and synchronised where necessary by use of `Semaphore` objects.
 
@@ -116,6 +117,90 @@ causing lines like:
 Measurement: 10; V = 25e-6 Volts; I = 50e-3 Amps
 ```
 to be written to the terminal upon the completion of each measurement in the sweep.
+
+## Predicate Interface
+There is another fairly useful interface that is often used. This is the so-called `Predicate<...>` interface. As denoted by the `<...>` this is a generic interface (ie it can be used with different types). It is often used to specify a filter or condition by providing a method that tests a given object and returns true or false based on some logic. The interface looks like this:
+```java
+public interface Predicate<E> {
+
+    boolean test(E toTest);
+
+}
+```
+An example of how this is used is when you want to filter a list of items based on a condition. Let's say we have an `ArrayList` of `String` objects. That is:
+```java
+List<String> list = new ArrayList<>();
+list.add("Hello");
+list.add("Goodbye");
+list.add("Alice");
+list.add("Bob");
+list.add("Eve");
+```
+So we basically have: `["Hello", "Goodbye", "Alice", "Bob", "Eve"]`. `List` objects provide a means of removing all elements from themselves that match a given set of criteria. To do this, you provide a `Predicate<>` to specify these criteria.
+
+For example, if we wanted to remove all strings in our list that contain the letter "e", then we'd create the following predicate:
+```java
+Predicate<String> filter = (toTest) -> {
+    return toTest.contains("e");
+};
+```
+or, if you're old-school and want to write it out fully:
+```java
+Predicate<String> filter = new Predicate<String>() {
+
+    boolean test(String toTest) {
+        return toTest.contains("e");
+    }
+
+};
+```
+We can then give this `Predicate` to the list telling it to remove any elements that return true when given to our `Predicate`:
+```java
+list.removeIf(filter);
+```
+The result will be that our list now only contains `"Bob"` since everything else contains the letter "e".
+
+We could, of course, do this all at once like so:
+```java
+list.removeIf((v) -> { 
+    return v.contains("e"); 
+});
+```
+Since our expression only contains a return statement all on one line, we can actually shorten this further by ditching the `{`, `}` and `return` like so:
+```java
+list.removeIf((v) -> v.contains("e"));
+```
+What the `List` effectively does is it loops through all of its elements, passing each to the `test` method in our `Predicate` and remove the element if it returns `true`. We could do the same externally like so:
+```java
+List<String> toRemove = new ArrayList<>();
+
+for (String element : list) {
+
+    if (filter.test(element) {
+        toRemove.add(element);
+    }
+    
+}
+
+list.removeAll(toRemove);
+```
+Note that we build up a list of what we want to remove and then actually do the removal after the loop. This is necessary as you cannot modify a list whilst looping over it becuase doing so could potential alter the order of items in the list, thus meaning the loop would have to adjust (which is something it can't do). 
+
+>If you really need to though, you will have to work in terms of the list's `Iterator`:
+>```java
+>Iterator<String> itr = list.iterator();
+>
+>// Keep going so-long as there is another item in the list
+>while (itr.hasNext()) {
+>
+>    // Retrieve the next item in the list
+>    String element = itr.next();
+>    if (filter.test(element)) {
+>        itr.remove(); // Remove the last returned item
+>    }
+>
+>}
+>```
 ## Threads
 When making a simple command-line based program, it is easy to think that a program is just a sequence of steps executed one after the other. In truth, this need not be the case. Computers are perfectly capable of performing multiple tasks at once and so are individual programs. To do this, we introduce the concept of a "thread". Each thread is like a traditional program, executing one step after another, but they run concurrently to one another. Therefore, you can have one thread performing one task whilst another thread does something else.
 
