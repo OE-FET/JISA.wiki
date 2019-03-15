@@ -176,7 +176,7 @@ List<String> toRemove = new ArrayList<>();
 
 for (String element : list) {
 
-    if (filter.test(element) {
+    if (filter.test(element)) {
         toRemove.add(element);
     }
     
