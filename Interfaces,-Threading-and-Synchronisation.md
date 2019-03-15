@@ -187,20 +187,20 @@ list.removeAll(toRemove);
 Note that we build up a list of what we want to remove and then actually do the removal after the loop. This is necessary as you cannot modify a list whilst looping over it becuase doing so could potential alter the order of items in the list, thus meaning the loop would have to adjust (which is something it can't do). 
 
 >If you really need to though, you will have to work in terms of the list's `Iterator`:
->```java
->Iterator<String> itr = list.iterator();
->
->// Keep going so-long as there is another item in the list
->while (itr.hasNext()) {
->
->    // Retrieve the next item in the list
->    String element = itr.next();
->    if (filter.test(element)) {
->        itr.remove(); // Remove the last returned item
->    }
->
->}
->```
+```java
+Iterator<String> itr = list.iterator();
+
+// Keep going so-long as there is another item in the list
+while (itr.hasNext()) {
+
+    // Retrieve the next item in the list
+    String element = itr.next();
+    if (filter.test(element)) {
+        itr.remove(); // Remove the last returned item
+    }
+
+}
+```
 ## Threads
 When making a simple command-line based program, it is easy to think that a program is just a sequence of steps executed one after the other. In truth, this need not be the case. Computers are perfectly capable of performing multiple tasks at once and so are individual programs. To do this, we introduce the concept of a "thread". Each thread is like a traditional program, executing one step after another, but they run concurrently to one another. Therefore, you can have one thread performing one task whilst another thread does something else.
 
