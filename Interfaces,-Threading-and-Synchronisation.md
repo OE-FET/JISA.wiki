@@ -59,6 +59,10 @@ Stringable object = (arg1, arg2) -> {
     return String.format("Number: %d, String: %s", arg1, arg2);
 };
 ```
+Java provides several short-hand ways of writing out these. If, like the above example, your lambda expression contains only a `return` line, then you can simplify it even further:
+```java
+Stringable object = (arg1, arg2) -> String.format("Number: %d, String: %s", arg1, arg2);
+```
 ## Runnable Interface
 Perhaps the most useful end to which interfaces are used is to provide a means of you effectively passing code as an argument. The purest form of this comes as the `Runnable` interface:
 ```java
