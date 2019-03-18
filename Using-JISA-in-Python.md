@@ -294,7 +294,7 @@ u'KEITHLEY INSTRUMENTS,MODEL 2450,12345678,654321'
 <p align="right"><a href="#using-jisa-in-python">Top ↑</p>
 
 ```python
-# Standard import header from above:
+# ================ Import Header From Wiki: =======================
 import sys;
 sys.path.append("/home/william/JISA/JISA.jar");
 
@@ -324,7 +324,7 @@ from JISA.Devices       import *;
 from javafx.scene.paint import Color; # Used for plot colours
 from java.lang          import Math;  # Useful high-precision maths
 
-# Begin actual script:
+# ==================== Begin actual script: =======================
 
 # Connect to SMU
 smu = K2600B(TCPIPAddress("192.168.0.5"));
@@ -348,42 +348,26 @@ grid = Grid("Sweep Program");
 grid.addAll(params, plot);
 
 def doMeasurement():
-    
-    # Start with SMU off, set to min voltage
+
     smu.turnOff();
-    smu.setVoltage(minV.get());
-    
-    # Generate array of voltage values to use
+
     voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get());
-    
-    # Begin!
+
+    # Make sure we start at the first voltage value
+    smu.setVoltage(voltages[0]);
     smu.turnOn();
     
-    # Step through voltages, waiting 0.5 s each time
-    # before recording data into results
     for v in voltages:
-        
         smu.setVoltage(v);
-        
         Util.sleep(500);
-        
-        results.addData([
-            smu.getVoltage(),
-            smu.getCurrent()
-        ]);
+        results.addData([smu.getVoltage(), smu.getCurrent()]);
         
     # Turn off now we're done
     smu.turnOff();
 
-# Add the start button to the toolbar, telling
-# it to run our "doMeasurement()" method when clicked
+
 grid.addToolbarButton("Start", doMeasurement);
-
-# Make sure the program terminates when we close
-# the main window
 grid.setExitOnClose(True);
-
-# Show the main window
 grid.show();
 ```
 Executing this script using Jython gives us:
