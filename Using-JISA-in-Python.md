@@ -237,7 +237,7 @@ Trying Linux GPIB (libgpib) driver...   Success.
 Trying NI-GPIB (ni4882) driver...       Success.
 Trying Serial driver...                 Success.
 Trying Raw TCP-IP driver...             Success.
-Successfully loaded 2 drivers.
+Successfully loaded 5 drivers.
 ```
 ```python
 >>> smu = K2450(GPIBAddress(0,15));
