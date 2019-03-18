@@ -188,7 +188,7 @@ For structures that require you to specify code to run (for example, adding a to
 
 In Python you write a lambda like so:
 ```python
-lambda arg1, arg2 : doSomethingWith(arg1, arg2);
+lambda arg1, arg2 : doSomethingWith(arg1, arg2)
 ```
 which would be the same as, in Java:
 ```java
