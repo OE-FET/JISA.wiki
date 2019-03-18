@@ -146,7 +146,7 @@ This structure is **not** just a means of incrementing a number, it is actually 
 For example, this could equally be done using a String:
 ```java
 for (String str = "a"; !str.equals("aaaa"); str += "a") {
-    System.out.println(i);
+    System.out.println(str);
 }
 ```
 which would result in:
