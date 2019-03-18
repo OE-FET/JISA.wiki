@@ -35,29 +35,54 @@ For instance your device might be connected via:
 * Ethernet TCP-IP
 * Serial Port / RS232
 
-To manage these different protocols and to allow JISA to know which one you are using, you will need to create an object representing its address on that protocol. These go like this:
+To specify the protocol and address, `JISA` provides a selection of `Address` objects. If you know the VISA resource-name (ie the VISA address) of the instrument then you can enter it directly by use of `StrAddress`. For example:
 ```java
-new GPIBAddress( boardNumber, addressNumber );
-new USBAddress( manufacturer, model, serial );
-new TCPIPAddress( address );
-new SerialAddress( comPortNumber );
+new StrAddress("GPIB0::15::INSTR");
+```
+However, `JISA` also implements more specialised `Address` classes to allow you to more easily specify instrument addresses, including:
+```java
+// GPIB
+new GPIBAddress(int boardNumber, int addressNumber);
+
+// Serial
+new SerialAddress(int portNumber);
+
+// TCPIP (VXI-11)
+new TCPIPAddress(String hostAddress);
+
+// USB
+new USBAddress(int vendorID, int productID, String serialNumber);
 ```
 
-For instance, if my instrument is connected via GPIB to the first GPIB card/adapter connected to the computer (ie board 0) and is set to be at address 15 then I would write:
+So we could write our `"GPIB0::15:INSTR"` address instead using:
 ```java
 new GPIBAddress(0, 15);
 ```
-or if it is connected via TCP-IP on an ethernet cable at IP address ``192.168.0.5`` then I would write:
+or if it were connected via TCP-IP instead with IP address `192.168.0.5` then I would write:
 ```java
 new TCPIPAddress("192.168.0.5");
 ```
 
-Once we have figured out which address object to use and what parameters to supply it with, we can move on to instantiating an object to represent the instrument itself. For example, let us say we want to connect to a Keithley 2450 SMU on GPIB board 0, address 15, we would use the K2450 class like so:
+Connecting to an instrument is then done by instantiating the relevant class. For example, if I wanted to connect to a Keithley 2450, then I will want to use the `K2450` class/driver. When doing this, you need to provide the address. So for our example where it was connected via GPIB, we would write:
 ```java
 K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
-
 Provided nothing goes wrong here, your connection is now established and the object `smu` is ready to be used to control your SMU.
+
+Some more examples:
+```java
+// ITC-503 t-controller on GPIB address 20
+ITC503 itc503 = new ITC503(new GPIBAddress(0, 20));
+
+// SR830 lock-in on serial port 5
+SR830 sr830 = new SR830(new SerialAddress(5));
+
+// Keithley 2600B series at IP address 192.168.0.2
+K2600B k2600b = new K2600B(new TCPIPAddress("192.168.0.2"));
+
+// Keithley 2450 with serial number 57463 connected via USB
+K2450 k2450 = new K2450(new USBAddress(0x05E6, 0x2450, 57463));
+```
 
 ## Basic control examples
 The following is an example of something you might do using your newly instantiated K2450 object:
@@ -98,13 +123,13 @@ for (IVPoint point : points) {                           // Loop through each da
 ## Searching for instruments using VISA
 If you are unsure on the address of your device you can ask VISA to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
 ```java
-InstrumentAddress[] addresses = VISA.getInstruments();
+Address[] addresses = VISA.getInstruments();
 ```
 
-You can then loop through this array and output the raw VISA address as a string using `.getVISAAddress()` like this:
+You can then loop through this array and output the raw VISA address as a string using `.toString()` like this:
 ```java
-for (InstrumentAddress address : addresses) {
-    System.out.println(address.getVISAAddress());
+for (Address address : addresses) {
+    System.out.println(address.toString());
 }
 ```
 
