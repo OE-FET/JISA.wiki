@@ -232,9 +232,9 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 ```
 Attempting to load drivers.
-Trying VISA driver...                   Nope.
-Trying Linux GPIB (libgpib) driver...   Nope.
-Trying NI-GPIB (ni4882) driver...       Nope.
+Trying VISA driver...                   Success.
+Trying Linux GPIB (libgpib) driver...   Success.
+Trying NI-GPIB (ni4882) driver...       Success.
 Trying Serial driver...                 Success.
 Trying Raw TCP-IP driver...             Success.
 Successfully loaded 2 drivers.
