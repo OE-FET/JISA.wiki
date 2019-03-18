@@ -160,25 +160,8 @@ System.out.printf(
 ![](https://i.imgur.com/sDp1e77.png)
 
 ## VISA and VISADevice classes
-The class `VISA` is completely static. Its purpose is to provide access to the native VISA library on the system, but wrapping it in a Java-friendly way. In general, you should never need to use/read/change this class, with the only exception being `VISA.getInstruments()`.
+All instrument classes derive from the `VISADevice` base class. This provides the basic functionality used to write to and read from the instrument. For instance, we could connect to our Keithley 2450 using `VISADevice` and then use it to send the SCPI commands that it uses directly like so:
 
-It provides methods like:
-```java
-// Open communications with an instrument
-long instrumentHandle = VISA.openInstrument("VISA::ADDRESS::INSTR");
-
-// Write to the instrument
-VISA.write(instrumentHandle, "Command to write to device");
-
-// Read from the instrument
-String response = VISA.read(instrumentHandle);
-
-// Close communications with the instrument
-VISA.closeInstrument(instrumentHandle);
-```
-Clearly this is quite cumbersome, therefore the `VISADevice` class is introduced to wrap this up nicely. Each `VISADevice` object represents an instrument and provides the basic read and write functions that are used to send all device commands and read device responses. All device classes (such as `K2450`, `K236`, `SR830` etc) derive from this class, extending upon it by implementing methods like `getVoltage()` which simply call the `write()` and `read()` methods inherited from `VISADevice` to carry out the requested action without you, the user, ever having to know the actual command to send to the instrument.
-
-For example, querying the instrument to measure voltage:
 ```java
 VISADevice instrument = new VISADevice(new GPIBAddress(0, 15));
 
@@ -187,8 +170,7 @@ double voltage = instrument.readDouble();
 // === OR ===
 double voltage = instrument.queryDouble("MEASURE:VOLT?");
 ```
-
-This is then neatly packaged into the `getVoltage()` method in the `K2450` class like so:
+The `K2450` class then builds on this foundation by packing all these SCPI commands into aptly named methods like so:
 ```java
 public class K2450 extends VISADevice {
     ...
@@ -225,15 +207,15 @@ we will be required to implement the functions `getVoltage()`, `getCurrent()`, `
 However, not all methods in `SMU` are abstract. Since it is implied and required that extending classes will implement all the abstract methods, non-abstract (referred to as "concrete") methods can be made that make calls to these not-yet existent methods to perform more complex functions, such as sweeps:
 
 ```java
-public DataPoint[] doSweep(Source source, double[] values, long delay, boolean symmetric) {
+public IVPoint[] doSweep(Source source, double[] values, long delay, boolean symmetric) {
     ...
 }
 
-public DataPoint[] doLinearSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
+public IVPoint[] doLinearSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
     ...
 }
 
-public DataPoint[] doLogarithmicSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
+public IVPoint[] doLogarithmicSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
     ...
 }
 ```
