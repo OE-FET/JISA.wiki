@@ -281,7 +281,7 @@ This interchangability extends even the the idea of SMUs with multiple channels.
 
 To allow for the straight-forward exchange of multiple SMUs with a Multi-Channel SMU you can extract each channel from an `MCSMU` object as its own virtual `SMU` object like so:
 ```java
-MCSMU multiChannel = new new K2600(new GPIBAddress(0, 14));
+MCSMU multiChannel = new K2600B(new GPIBAddress(0, 14));
 SMU   channel0     = multiChannel.getChannel(0);
 SMU   channel1     = multiChannel.getChannel(1);
 ```
