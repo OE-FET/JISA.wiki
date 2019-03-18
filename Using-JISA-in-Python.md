@@ -220,3 +220,38 @@ from java.lang          import Math;  # Useful high-precision maths
 Just copy-paste and change the `"/path/to/JISA.jar"` as needed. 
 
 You could even save this as a script file and call  it from your other scripts by use of `execfile(...)`.
+
+For example, from the Jython interpreter console:
+```
+Jython 2.7.0 (default:9987c746f838, Apr 29 2015, 02:25:11) 
+[Java HotSpot(TM) 64-Bit Server VM (Oracle Corporation)] on java1.8.0_201
+Type "help", "copyright", "credits" or "license" for more information.
+```
+```python
+>>> execfile("/home/william/JISA.py")
+```
+```
+Attempting to load drivers.
+Trying VISA driver...                   Nope.
+Trying Linux GPIB (libgpib) driver...   Nope.
+Trying NI-GPIB (ni4882) driver...       Nope.
+Trying Serial driver...                 Success.
+Trying Raw TCP-IP driver...             Success.
+Successfully loaded 2 drivers.
+```
+```python
+>>> smu = K2450(GPIBAddress(0,15));
+```
+Now, I can mess around with the SMU:
+```python
+>>> smu.turnOn();
+>>> smu.setCurrent(5e-3);
+>>> smu.getVoltage();
+0.543632
+>>> smu.isOn();
+True
+>>> smu.getSource();
+CURRENT
+>>> smu.getIDN();
+u'KEITHLEY INSTRUMENTS,MODEL 2450,12345678,654321'
+```
