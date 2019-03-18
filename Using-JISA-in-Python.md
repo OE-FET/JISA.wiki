@@ -327,7 +327,7 @@ from java.lang          import Math;  # Useful high-precision maths
 # Begin actual script:
 
 # Connect to SMU
-smu = K2600B(TCPIPAddress("192.168.0.5");
+smu = K2600B(TCPIPAddress("192.168.0.5"));
 
 # Create results table to store data
 results = ResultList(["Voltage", "Current"]);
