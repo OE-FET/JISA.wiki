@@ -295,7 +295,7 @@ IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 would only need to change to:
 ```java
-MCSMU smu  = new K2600(new GPIBAddress(0,14));
+MCSMU smu  = new K2600B(new GPIBAddress(0,14));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);
 
