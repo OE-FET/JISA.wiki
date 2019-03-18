@@ -1,3 +1,4 @@
+
 # Using JISA in Python
 One of the advantages of writing `JISA` is a language like Java (ie a VM-based language) is that it can be easily ported over to many other languages with little to no effort.
 
@@ -182,7 +183,40 @@ for element in elements:
 will result in the same. As you can see the syntax is very similar, with the `:` in Java being substituted for `in` (and of course the variable typing in Java not being present in Python).
 
 However, if you are after a more traditional for-loop you may run into issues. If you are simply iterating over integers then you can use the `range(...)` method to generate an array of integers to iterate over. However, for the more complex `for` structures as demonstrated with the `String`, you will probably have to make use of a `while` loop instead.
+### Lambda Expressions
+For structures that require you to specify code to run (for example, adding a toolbar button to a `Grid`), you use a lambda expression in Java. In Python you do the same, except that Python's implementation of Lambdas is not a flexible. Specifically, they can only contain one line and use a slightly different syntax.
 
+In Python you write a lambda like so:
+```python
+lambda arg1, arg2 : doSomethingWith(arg1, arg2);
+```
+which would be the same as, in Java:
+```java
+(arg1, arg2) -> { doSomethingWith(arg1, arg2); }
+```
+However, as mentioned we cannot add any more lines the Python lambda, thus instead we must define a method with our desired functionality like so:
+```python
+def onClick():
+    print("Button Clicked!");
+    GUI.infoAlert("", "Clicked", "You Clicked It!");
+
+grid = Grid("Title");
+grid.addToolbarButton("Button", lambda: onClick());
+```
+In Java, if you have a method that matches the argument of the lambda, you can simply reference the method:
+```java
+grid.addToolbarButton("Button", this::methodName);
+```
+The same applied in Python:
+```python
+def onClick():
+    print("Button Clicked!");
+    GUI.infoAlert("", "Clicked", "You Clicked It!");
+
+grid = Grid("Title");
+grid.addToolbarButton("Button", onClick);
+```
+This might be the simplest way of implementing these sorts of arguments.
 ## Copy-Paste Imports
 <p align="right"><a href="#using-jisa-in-python">Top ↑</p>
 
