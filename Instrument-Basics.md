@@ -1,6 +1,22 @@
 # Instrument Basics
-This page is designed to give you an overview of how one establishes communications to a device using JISA as well as the basic structure of the instrument class hierachy and its exploitation of polymorphism.
+This page exists to show you how to connect to an instrument and give you an idea of how you might then use that connection to control the instrument.
 
+Connecting to an instrument in `JISA` is as simple as instantiating the relevant object. For example, the using the `K2450` class for a Keithley 2450 SMU connected to GPIB 15:
+### Java
+```java
+K2450 smu = new K2450(new GPIBAddress(0,15));
+```
+### Python
+```python
+smu = K2450(GPIBAddress(0,15));
+```
+You can then use this `smu` object to control the instrument like so:
+```java
+smu.setVoltage(5.0);
+smu.useAutoRanges();
+smu.setIntegrationTime(0.2);
+smu.turnOn();
+```
 ### Contents
 1. [Drivers](#drivers)
 2. [Connecting to Instruments](#connecting-to-instruments)
