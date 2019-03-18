@@ -1,12 +1,18 @@
 # Instrument Basics
-This page is designed to give you an overview of how one establishes communications to a device using JISA as well as an overview of how the structure of the library works. Specifically:
-* Connecting to instruments
-* Basic control examples
-* Searching for instruments using VISA
-* VISA and VISADevice classes
-* Abstract classes
+This page is designed to give you an overview of how one establishes communications to a device using JISA as well as the basic structure of the instrument class hierachy and its exploitation of polymorphism.
+
+### Contents
+1. [Drivers](#drivers)
+2. [Connecting to Instruments](#connecting-to-instruments)
+3. [Basic Control Example](#basic-control-example)
+4. [Searching for Instruments](#searching-for-instruments)
+5. [The `VISA` and `VISADevice` classes](#visa-and-visadevice-classes)
+6. [Abstract Classes](#abstract-classes)
+7. [Why Java?](#yes-but-will-why-didnt-you-write-it-in-python)
 
 ## Drivers
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+
 As mentioned in the [Getting Started](./Getting-Started) guide, there are several different drivers `JISA` will try to use. These are:
 * VISA
 * Linux-GPIB
@@ -26,7 +32,9 @@ This will tell you which drivers are working and which are not. Typically the fi
 
 When connecting to an instrument, `JISA` will attempt to connect using each of these drivers in the order they are listed here. So in the case of the system that gave the above output it will try VISA first, failing that it will try NI-GPIB and failing that it will try direct COM port access.
 
-## Connecting to instruments
+## Connecting to Instruments
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+
 The most basic thing to do, and probably first thing you will do, is to establish communications with an instrument. Before doing this, you need to know how your instrument is connected to your computer and any relevant address that might go with that.
 
 For instance your device might be connected via:
@@ -84,44 +92,48 @@ K2600B k2600b = new K2600B(new TCPIPAddress("192.168.0.2"));
 K2450 k2450 = new K2450(new USBAddress(0x05E6, 0x2450, 57463));
 ```
 
-## Basic control examples
+## Basic Control Example
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+
 The following is an example of something you might do using your newly instantiated K2450 object:
 ```java
-K2450 smu = new K2450(new GPIBAddress(0, 15));           // Connect to instrument
-                                                         //
-smu.setVoltage(5.0);                                     // Set to source 5 volts
-smu.turnOn();                                            // Turn on the output
-                                                         //
-double voltage = smu.getVoltage();                       // Ask SMU for a voltage measurement
-double current = smu.getCurrent();                       // Ask SMU for a current measurement
-                                                         //
-System.out.printf(                                       // Output the voltage and current to
-    "A current of %e A flows under a bias of %e V\n",    // the terminal. %e specifies to output
-    current,                                             // a number in scientific notation
-    voltage                                              //
-);                                                       //
-                                                         //
-IVPoint[] points = smu.doLinearSweep(                    // Instruct the SMU to perform a linear sweep
-    SMU.Source.VOLTAGE,                                  // of voltage from 0 V to 20 V in 10 steps
-    0,                                                   // with a 500 ms delay before each measurement.
-    20,                                                  //
-    10,                                                  // Returns data as an array of IVPoint objects
-    500,                                                 // each containing a current and voltage value
-    false                                                // "false" indicates sweep is one-way
-);                                                       //
-                                                         //
-for (IVPoint point : points) {                           // Loop through each data point in the returned array
-                                                         //
-    System.out.printf(                                   // Output the data point to the terminal
-        "A current of %e flows under a bias of %e V\n",  //
-        point.current,                                   //
-        point.voltage                                    //
-    );                                                   //
-}                                                        //
+// Connect to the SMU, storing it in "smu"
+K2450 smu = new K2450(new GPIBAddress(0, 15));
+
+// Make array of numbers ranging from 0 to 60, in 61 steps
+double[] voltages = Util.makeLinearArray(0, 60, 61);
+
+// Set to source 0 volts and turn on output
+smu.setVoltage(0.0);
+smu.turnOn();
+
+// Loop over voltage values
+for (double v : voltages) {
+
+    // Tell SMU to source this voltage
+    smu.setVoltage(v);
+    
+    // Wait 0.5 seconds (500 ms)
+    Util.sleep(500);
+    
+    // Take a voltage then a current reading
+    double voltage = smu.getVoltage();
+    double current = smu.getCurrent();
+    
+    double power      = voltage * current;
+    double resistance = voltage / current;
+
+    //...do something with values...
+}
+
+// Turn off output now that we're done
+smu.turnOff();
 ```
 
-## Searching for instruments using VISA
-If you are unsure on the address of your device you can ask VISA to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
+## Searching for Instruments
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+
+If you are unsure on the address of your device you can ask `JISA` to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
 ```java
 Address[] addresses = VISA.getInstruments();
 ```
@@ -150,7 +162,7 @@ K2450 smu = new K2450(new GPIBAddress(0, 15));
 
 Alternatively, if you wish to use a GUI, you can call the `GUI.browseVISA()` method (more info in [GUI Basics](./GUI-Basics)) to open a VISA Instrument selection dialogue:
 ```java
-InstrumentAddress address = GUI.browseVISA();
+Address address = GUI.browseVISA();
 System.out.printf(
     "You chose: %s",
     address == null ? "Nothing" : address.getVISAAddress()
@@ -159,7 +171,11 @@ System.out.printf(
 
 ![](https://i.imgur.com/sDp1e77.png)
 
-## VISA and VISADevice classes
+## VISA and VISADevice Classes
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+
+The `VISA` class is completely static and provides a unified means of attempting to establish communications with an instrument at a given address. Basically, it acts as our gateway to the low-level hardware libraries for communicating over the various protocals (ie GPIB, USB, Serial etc). For more details on this, please refer to the structural overview page.
+
 All instrument classes derive from the `VISADevice` base class. This provides the basic functionality used to write to and read from the instrument. For instance, we could connect to our Keithley 2450 using `VISADevice` and then use it to send the SCPI commands that it uses directly like so:
 
 ```java
@@ -183,6 +199,8 @@ public class K2450 extends VISADevice {
 thus sparing the user from having to know that `MEASURE:VOLT?` is the command to query the voltage value for a Keithley 2450.
 
 ## Abstract classes
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+
 This simple model of direct inheritance is not actually quite how things are done. In our previous example, we wrote that the class `K2450` extends the `VISADevice` class directly. In fact, it does not. There is another class in-between: `SMU`. The reasons for this should become clear after explaining what `SMU` is.
 
 The class `SMU` is what is known as an "abstract" class. This means that it contains one or more methods that are themselves "abstract". If a method is abstract, it means that its name, return type and arguments are defined but it has no implementation (ie it has no code in it!). The result of this is that we cannot instantiate an SMU object since parts of it are missing!
@@ -204,6 +222,12 @@ public class K2450 extends SMU { ... }
 ```
 we will be required to implement the functions `getVoltage()`, `getCurrent()`, `setVoltage(...)`, `setCurrent(...)` or else we will get an error and our code will not compile or run.
 
+This means that we can actually treat a `K2450` object as simply an `SMU` object:
+```java
+SMU smu = new K2450(new GPIBAddress(0,15));
+```
+The result is that we can freely swap out `K2450` for any other `SMU` class, for example `K236`, and the rest of the code will not see any difference. That is to say, as far as java is concerned they are both just `SMU` objects and both provide the same standard set of methods (ie `getVoltage()`, `getCurrent()` etc) as defined by the `SMU` abstract class. It cannot see that they are a `K2450` and `K236` respectively.
+
 However, not all methods in `SMU` are abstract. Since it is implied and required that extending classes will implement all the abstract methods, non-abstract (referred to as "concrete") methods can be made that make calls to these not-yet existent methods to perform more complex functions, such as sweeps:
 
 ```java
@@ -219,6 +243,7 @@ public IVPoint[] doLogarithmicSweep(Source source, double min, double max, int n
     ...
 }
 ```
+Therefore, by extending the `SMU` class we get some additional, standard functionality for "free".
 
 This all has four huge advantages:
 1. All `SMU` classes will have the same set of methods for users to use, meaning they only need to learn how to control one SMU to know how to control all SMUs
@@ -229,12 +254,12 @@ This all has four huge advantages:
 
 4. Extending and properly implementing classes will get some standard functionality (like sweeps) for "free".
 
-The same concept used here for SMU instruments also applies to every other device type controlled by JISA. So far, these abstract classes are:
-* `SMU` : Source Measure Units
-* `MCSMU` : Multiple-Channel Source Measure Units
-* `LockIn` : Lock-in amplifiers
-* `DPLockIn` : Lock-in amplifiers with dual-phase features
-* `DCPower` : DC power supplies
+The same concept used here for SMU instruments also applies to almost every other type of instrument controllable with `JISA`, including:
+* Source-Measure Units
+* Temperature Controllers
+* Lock-In Amplifiers
+* DC Power Supplies
+* Voltage Pre-Amplifiers
 
 This interchangability extends even the the idea of SMUs with multiple channels. Such instruments extend the `MCSMU` class which in-turn extends `SMU`, offering all the same functions but requiring you to specify which channel you are referring to.
 
@@ -249,8 +274,8 @@ thus allowing you to control each channel as if it was a separate SMU. The obvio
 SMU smu1 = new K2450(new GPIBAddress(0,15));
 SMU smu2 = new K236(new GPIBAddress(0,16));
 
-IVPoint [] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-IVPoint [] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+IVPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 would only need to change to:
 ```java
@@ -258,16 +283,18 @@ MCSMU smu  = new K2600(new GPIBAddress(0,14));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);
 
-IVPoint [] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-IVPoint [] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+IVPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
+IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
 ```
 
-### Petty, vengeful comment about Python
-Python can't do this. Yeah, take that.
+## *"Yes but Will, why didn't you write it in Python?"*
+<p align="right"><a href="#instrument-basics">Top ↑</a></p>
 
-Although, in all seriousness, if you want to know why I wrote this in Java as opposed to Python, it is largely due to the power of abstract classes, as well as various ideological differences between Python and Java regarding code sanity and backwards compatibility.
+Simply put, everything I talked about in the last section, Python cannot do. It doesn't allow for proper abstractification and generally lacks the rigidity that is needed for creating a well maintainable library.
 
-Python has a "live and let live" attitude to coding. It works very well for projects with a single developer, allowing you quickly hack together a program to do what you want. However, it falls down when it comes to projects that are collaborative or in situations where you expect your code to be extended by someone else in the future. In this respect it is much like MATLAB. Personally, I have found that whenever I have come across something written in Python or MATLAB, it is usually easier for me to start from scratch than try to understand what's been written and extend it.
+Python has a "live and let live" attitude to coding. It works very well for projects with a single developer, allowing you to quickly hack together a program to do what you want. However, it falls down when it comes to projects that are collaborative or in situations where you expect your code to be extended by someone else in the future. In this respect it is much like MATLAB. Personally, I have found that whenever I have come across something written in Python or MATLAB, it is usually easier for me to start from scratch than try to understand what's been written and extend it.
+
+To highlight this, the closest to an abstract method you can get in Python is to make the base method simply throw an exception so if extending classes do not override the method then calling it will cause your program to crash. Therefore, an unimplemented method could go unused and thus un-noticed for years before someone uses it and everything blows up, with the user mostly clueless about why it just won't work. This is in stark contrast to Java where the code will not even compile unless all required methods are implemented, thus forcing you to implement everything you are supposed to.
 
 The reason for this is that Python has a very weak implementation of object orientation. Part of the OO philosophy is designed to provide an in-code means of aiding collaborative work. To Python, this would be considered "hand-holding" and is thus not implemented in favour of a simplified syntax.
 
@@ -279,7 +306,14 @@ Java is also compiled. It first gets compiled to a generic machine code which th
 
 Syntax-wise, it takes the best parts of the C++ syntax whilst removing all the complications that normally come with such a low-level language, providing an experience that is really only slightly more complex than Python. It's in-built documenting system, called "JavaDoc", allows for documentation to be automatically generated as the code is written by use of special comments, further increasing the readability of code.
 
-In essence the choice between them boils down to a trade-off:
+It is also worth nothing that writing a library in Java offers the ability to import and use it in many different languages, including:
+* Java (duh)
+* Python (using Jython interpreter)
+* Even gosh-darn MATLAB (since MATLAB is written in Java)
+
+Therefore, writing the library in Java provides much more flexibility in how it can be used, allowing it to be used in multiple different languages despite only be written in one of them.
+
+Last point asside, the choice largely boiled down:
 
 * Python has a slightly more gradual learning-curve in the short term, but will likely cause crappy, unreadable, broken code in the long-run as other people try to extend the library.
 
