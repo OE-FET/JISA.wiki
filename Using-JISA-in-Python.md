@@ -14,13 +14,14 @@ You will also need a copy of the `JISA` library (the `JISA.jar` file), which you
 
 [https://github.com/OE-FET/JISA/raw/master/JISA.jar](https://github.com/OE-FET/JISA/raw/master/JISA.jar)
 
-If you are short on time, then skip to the last section to get the import code that you can just copy-paste directly into your script.
+If you are short on time, then skip to the second to last section to get the import code that you can just copy-paste directly into your script.
 
 ### Contents
 1. [Writing a JISA Python Script](#writing-a-jisa-python-script)
 2. [Using GUI Elements in Python](#using-gui-elements-in-python)
 3. [Slight Differences when in Python vs Java](#slight-differences-when-in-python-vs-java)
 4. [Copy-Paste Imports](#copy-paste-imports)
+5. [Full Example](#full-example)
 
 ## Writing a JISA Python Script
 <p align="right"><a href="#using-jisa-in-python">Top ↑</p>
@@ -188,7 +189,7 @@ For structures that require you to specify code to run (for example, adding a to
 
 In Python you write a lambda like so:
 ```python
-lambda arg1, arg2 : doSomethingWith(arg1, arg2)
+lambda arg1, arg2 : doSomethingWith(arg1, arg2);
 ```
 which would be the same as, in Java:
 ```java
@@ -289,3 +290,106 @@ CURRENT
 >>> smu.getIDN();
 u'KEITHLEY INSTRUMENTS,MODEL 2450,12345678,654321'
 ```
+## Full Example
+<p align="right"><a href="#using-jisa-in-python">Top ↑</p>
+
+```python
+# Standard import header from above:
+import sys;
+sys.path.append("/home/william/JISA/JISA.jar");
+
+# Start with GUI
+from JISA.GUI import GUI;
+GUI.startGUI();
+
+# Import everything else
+from JISA.Addresses  import *;
+from JISA.Control    import *;
+from JISA.Experiment import *;
+from JISA.GUI        import *;
+from JISA.VISA       import *;
+from JISA            import Util;
+
+# K2600B needs importing twice in Jython for some reason
+# it will throw an exception the first time
+try:
+    from JISA.Devices import K2600B;
+except:
+    from JISA.Devices import K2600B;
+
+# Now we can safely import the rest of the devices
+from JISA.Devices       import *;
+
+# Useful java classes for JISA
+from javafx.scene.paint import Color; # Used for plot colours
+from java.lang          import Math;  # Useful high-precision maths
+
+# Begin actual script:
+
+# Connect to SMU
+smu = K2600B(TCPIPAddress("192.168.0.5");
+
+# Create results table to store data
+results = ResultList(["Voltage", "Current"]);
+results.setUnits(["V", "A"]);
+
+# Create plot and make it plot current vs voltage in red
+plot = Plot("Plot of Results", "Voltage [V]", "Current [V]");
+plot.watchList(results, 0, 1, "Sweep", Color.RED);
+
+# Create parameter inputs
+params = Fields("Parameters");
+minV   = params.addDoubleField("Start [V]");
+maxV   = params.addDoubleField("Stop [V]");
+numV   = params.addIntegerField("No. Steps");
+
+# Create grid and add inputs and plot to it
+grid = Grid("Sweep Program");
+grid.addAll(params, plot);
+
+def doMeasurement():
+    
+    # Start with SMU off, set to min voltage
+    smu.turnOff();
+    smu.setVoltage(minV.get());
+    
+    # Generate array of voltage values to use
+    voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get());
+    
+    # Begin!
+    smu.turnOn();
+    
+    # Step through voltages, waiting 0.5 s each time
+    # before recording data into results
+    for v in voltages:
+        
+        smu.setVoltage(v);
+        
+        Util.sleep(500);
+        
+        results.addData([
+            smu.getVoltage(),
+            smu.getCurrent()
+        ]);
+        
+    # Turn off now we're done
+    smu.turnOff();
+
+# Add the start button to the toolbar, telling
+# it to run our "doMeasurement()" method when clicked
+grid.addToolbarButton("Start", doMeasurement);
+
+# Make sure the program terminates when we close
+# the main window
+grid.setExitOnClose(True);
+
+# Show the main window
+grid.show();
+```
+Executing this script using Jython gives us:
+
+![](https://i.imgur.com/v7Jz9Kd.png)
+
+which after entering in some parameters and pressing "Start" gives us:
+
+![](https://i.imgur.com/lvgh7vn.png)
