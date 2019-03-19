@@ -13,7 +13,7 @@
 7. Writing New Drivers
 ## Data Handling
 1. [Result Tables](./Result-Handling-Basics)
-2. Data Processing
+2. [Data Fitting](./Data-Fitting)
 3. [Logging and Large Data](./Logging)
 ## GUI Creation
 1. [GUI Elements](./GUI-Elements)
