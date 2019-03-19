@@ -54,7 +54,7 @@ They either be in the order that you specified them in when defining the fit or 
 
 You can plot a function in a `Plot` by use of the `plotFunction(...)` method like so:
 ```java
-plot.plotFunction(Function f, double minX, double maxX, int steps);
+plot.plotFunction(Function f, double minX, double maxX, int steps, String name, Color colour);
 ```
 Where `f` is the function to plot, `minX` and `maxX` specify the range over which you want to plot it and `steps` specifies how many points to plot in total.
 
