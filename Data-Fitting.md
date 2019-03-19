@@ -22,7 +22,7 @@ public interface Function {
 ```
 Thus you can specify a `Function` object with a lambda-expression. For example, if I wanted to represent the mathematical function:
 
-<center><img src="https://i.imgur.com/xeEDmFs.png"/></center>
+<p align="center"><img src="https://i.imgur.com/xeEDmFs.png"/></p>
 
 Then we would write:
 ```java
@@ -191,7 +191,7 @@ Function fitted = results.polyFit(0,1,4);
 
 If you have a more general function to fit, then you can use the `fit(...)` method. To define a function to fit you need to create a `PFunction` object. These are almost the same as a `Function` object except that they have some variable parameters. For instance, if we want to fit:
 
-<center><img src="https://i.imgur.com/um1MKFT.png"/></center>
+<p align="center"><img src="https://i.imgur.com/um1MKFT.png"/></p>
 
 Where *a* and *b* are parameters to be fitted, then we would create the following:
 ```java
@@ -245,7 +245,7 @@ System.out.printf("a = %e, b = %e\n", a, b);
 ```
 If the signal was actually:
 
-<center><img src="https://i.imgur.com/ZpWVA6E.png"/></center>
+<p align="center"><img src="https://i.imgur.com/ZpWVA6E.png"/></p>
 
 Then we get:
 
