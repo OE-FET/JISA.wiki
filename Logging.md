@@ -80,16 +80,23 @@ public class Main {
 In the above example, when `Main.startLog()` is called, the code inside the `RTask` will be run every 5 seconds (5000 milliseconds). Each time this happens we log the temperature (`tc.getTemperature()`) and heater power (`tc.getHeaterPower()`) being reported by the temperature controller `tc` along with the number of seconds since the log was started by use of `logger.getSecFromStart()`.
 
 ## Plot Limits
-You may also wish to show a plot for your log. In general this could lead to the out of memory problem returning since each point on the plot would take up space in RAM. To get around this, you can specify a limit on the range of the x-axis. Doing so will remove point that are more than a given distance away from the latest point.
+As discussed on the [Plots](./Plots#working-with-large-data-sets) page, you can set a plot `Series` to limit the number of data-points it displays on-screen (and thus holds in memory). You can get it to do this by either:
+* Intelligently reduce the number of points to a given value when exceeding a given count whilst retaining shape
+* Removing points that are further away from the greatest point than a given range
+or a combination of both.
 
-For example, in `public static void main(...)`:
 ```java
-Plot tempPlot = new Plot("Temperature Log", stream, 0, 1);
-tempPlot.setMaxRange(24 * 60 * 60); // 24 hours
-tempPlot.showMarkers(false);
-tempPlot.show();
+Series data = ...;
+
+// Reduce to 40points every time we hit 80 points or more
+data.setAutoReduction(40, 80)
+
+// Remove points that are 50.0 away on the x-axis from the
+// greatest x-value
+data.setXAutoRemove(50.0);
 ```
-Here we have set the range to be `24 * 60 * 60` seconds, ie 24 hours. The units here are seconds because the value we are plotting on the x-axis is in seconds. The result of this is that the plot will show, at most, data from the previous 24 hours. So at any one time, only 24 hours worth of points (at most) will be stored in RAM. We have also use `showMarkers(false)` to disable the marker symbols on the plot, so only the line is plotted.
+
+![](https://i.imgur.com/6UvXhgp.png)
 
 ## Full Example with GUI
 Now, using what we've covered, let's create a full example of a temperature logger using GUI components.
