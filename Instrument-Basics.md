@@ -107,11 +107,44 @@ K2600B k2600b = new K2600B(new TCPIPAddress("192.168.0.2"));
 // Keithley 2450 with serial number 57463 connected via USB
 K2450 k2450 = new K2450(new USBAddress(0x05E6, 0x2450, 57463));
 ```
+The same examples, but in Python (where there is no strong variable typing and the `new` keyword isn't used to instantiate objects):
+```python
+# ITC-503 t-controller on GPIB address 20
+itc503 = ITC503(GPIBAddress(0, 20));
+
+# SR830 lock-in on serial port 5
+sr830 = SR830(SerialAddress(5));
+
+# Keithley 2600B series at IP address 192.168.0.2
+k2600b = K2600B(TCPIPAddress("192.168.0.2"));
+
+# Keithley 2450 with serial number 57463 connected via USB
+k2450 = K2450(USBAddress(0x05E6, 0x2450, 57463));
+```
+These objects now "represent" your instrument in the program. Calling their methods will cause commands to be sent to the instrument and/or data to be read from it. For example we can tell the ITC-503 to change its set-point to 100 K, then tell it to use automatica heater control, then take a temperature reading and output it to the terminal like so:
+**Java**
+```java
+itc503.setTargetTemperature(100.0);
+itc503.useAutoHeater();
+
+double temp = itc503.getTemperature();
+System.out.printf("Temperature is %e K\n", temp);
+```
+**Python**
+```python
+itc503.setTargetTemperature(100.0);
+itc503.useAutoHeater();
+
+temp = itc503.getTemperature();
+print("Temperature is %e K" % temp);
+```
 
 ## Basic Control Example
 <p align="right"><a href="#instrument-basics">Top ↑</a></p>
 
 The following is an example of something you might do using your newly instantiated K2450 object:
+
+**Java**
 ```java
 // Connect to the SMU, storing it in "smu"
 K2450 smu = new K2450(new GPIBAddress(0, 15));
@@ -145,20 +178,66 @@ for (double v : voltages) {
 // Turn off output now that we're done
 smu.turnOff();
 ```
+**Python**
+```python
+# Connect to the SMU, storing it in "smu"
+smu = K2450(GPIBAddress(0, 15));
+
+# Make array of numbers ranging from 0 to 60, in 61 steps
+voltages = Util.makeLinearArray(0, 60, 61);
+
+# Set to source 0 volts and turn on output
+smu.setVoltage(0.0);
+smu.turnOn();
+
+# Loop over voltage values
+for v in voltages:
+
+    # Tell SMU to source this voltage
+    smu.setVoltage(v);
+    
+    # Wait 0.5 seconds (500 ms)
+    Util.sleep(500);
+    
+    # Take a voltage then a current reading
+    voltage = smu.getVoltage();
+    current = smu.getCurrent();
+    
+    power      = voltage * current;
+    resistance = voltage / current;
+
+    #...do something with values...
+
+# Turn off output now that we're done
+smu.turnOff();
+```
 
 ## Searching for Instruments
 <p align="right"><a href="#instrument-basics">Top ↑</a></p>
 
 If you are unsure on the address of your device you can ask `JISA` to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
+
+**Java**
 ```java
 Address[] addresses = VISA.getInstruments();
 ```
+**Python**
+```python
+addresses = VISA.getInstruments();
+```
 
 You can then loop through this array and output the raw VISA address as a string using `.toString()` like this:
+
+**Java**
 ```java
 for (Address address : addresses) {
     System.out.println(address.toString());
 }
+```
+**Python**
+```python
+for address in addresses:
+    print(address.toString());
 ```
 
 This will output something like:
@@ -175,13 +254,32 @@ K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
 // === OR ===
 K2450 smu = new K2450(new GPIBAddress(0, 15));
 ```
+```python
+smu = K2450(StrAddress("GPIB0::15::INSTR"));
+// === OR ===
+smu = K2450(GPIBAddress(0, 15));
+```
 
-Alternatively, if you wish to use a GUI, you can call the `GUI.browseVISA()` method (more info in [GUI Basics](./GUI-Basics)) to open a VISA Instrument selection dialogue:
+Alternatively, if you wish to use a GUI, you can call the `GUI.browseVISA()` method (more info in [Dialogues](./Dialogues#visa-instrument-browser)) to open a VISA Instrument selection dialogue. This will return the `Address` object representing the selected instrument, or `null` (`None` in Python) if cancelled.
+
+**Java**
 ```java
 Address address = GUI.browseVISA();
+
+// Need to check that it isn't "null"
 System.out.printf(
-    "You chose: %s",
-    address == null ? "Nothing" : address.getVISAAddress()
+    "You chose: %s\n", 
+    address == null ? "Nothing" : address.toString()
+);
+```
+**Python**
+```python
+address = GUI.browseVISA();
+
+# Need to check that it isn't "None"
+print(
+    "You chose: %s" 
+    % "Nothing" if address is None else address.toString()
 );
 ```
 
