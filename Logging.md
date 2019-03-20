@@ -129,17 +129,20 @@ public class Main extends GUI {
         });
 
         // Create plots
-        Plot tempPlot = new Plot("Temperature", stream, 0, 1);
-        Plot heatPlot = new Plot("Heater", stream, 0, 2);
+        Plot tempPlot = new Plot("Temperature", "Time [s]", "Temperature [K]");
+        Plot heatPlot = new Plot("Heater", "Time [s]", "Heater [%]");
+
+        Series tSeries = tempPlot.watchList(stream, 0, 1, "Data", Color.RED);
+        Series hSeries = heatPlot.watchList(stream, 0, 2, "Data", Color.RED);
 
         // Put plots in grid
         Grid grid     = new Grid("Log", tempPlot, heatPlot);
 
         // Set range to 24 hours for both, hide markers
-        tempPlot.setMaxRange(24 * 60 * 60);
-        heatPlot.setMaxRange(24 * 60 * 60);
-        tempPlot.showMarkers(false);
-        heatPlot.showMarkers(false);
+        tSeries.setXAutoRemove(24 * 60 * 60);
+        hSeries.setXAutoRemove(24 * 60 * 60);
+        tSeries.showMarkers(false);
+        hSeries.showMarkers(false);
 
         // Add toolbar buttons to start and stop the logger
         grid.addToolbarButton("Start", Main::startLog);
