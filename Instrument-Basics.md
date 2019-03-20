@@ -2,11 +2,12 @@
 This page exists to show you how to connect to an instrument and give you an idea of how you might then use that connection to control the instrument.
 
 Connecting to an instrument in `JISA` is as simple as instantiating the relevant object. For example, the using the `K2450` class for a Keithley 2450 SMU connected to GPIB 15:
-### Java
+
+**Java**
 ```java
 K2450 smu = new K2450(new GPIBAddress(0,15));
 ```
-### Python
+**Python**
 ```python
 smu = K2450(GPIBAddress(0,15));
 ```
@@ -122,6 +123,7 @@ k2600b = K2600B(TCPIPAddress("192.168.0.2"));
 k2450 = K2450(USBAddress(0x05E6, 0x2450, 57463));
 ```
 These objects now "represent" your instrument in the program. Calling their methods will cause commands to be sent to the instrument and/or data to be read from it. For example we can tell the ITC-503 to change its set-point to 100 K, then tell it to use automatica heater control, then take a temperature reading and output it to the terminal like so:
+
 **Java**
 ```java
 itc503.setTargetTemperature(100.0);
