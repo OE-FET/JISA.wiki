@@ -1,6 +1,6 @@
 
 # Using JISA in Python
-One of the advantages of writing `JISA` in Java is that the Java Virtual Machine (JVM) is actually capable of running many different languages, including Python, by compiling them to Java byte-code. The result of this is that the program will have access to anything that Java does, allowing for a library written in Java to be used in a wide array of different languages.
+One of the advantages of writing `JISA` in Java is that the Java Virtual Machine (JVM) is actually capable of running many different languages, including Python. The result of this is that the program will have access to anything that Java does, allowing for a library written in Java to be used in a wide array of different languages.
 
 For Python, this is currently best implemented with Jython interpreter. This is simply the Python interpreter but written and compiled from Java (instead of C++ and Python like the standard interpreter, called "CPython"). Since this interpreter then runs on the JVM, it has access to everything java does, including `JISA`. (It can also run faster than CPython to boot since it can compile your python code into machine code).
 
