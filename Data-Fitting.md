@@ -273,7 +273,7 @@ fit    = plot.plotFunction(fitted, 0, 10, 100, "Fit", Color.RED)
 coeffs = fitted.getCoefficients()
 a      = coeffs[0]
 b      = coeffs[1]
-print("a = %e, b = %e" % a, b);
+print("a = %e, b = %e" % (a, b));
 ```
 If the signal was actually:
 
