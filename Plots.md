@@ -20,11 +20,17 @@ This offers a straight-forward means of creating, managing and displaying plots.
 <p align="right"><a href="#plots">Top ↑</a></p>
 
 The first this to do is to create a `Plot` object. This is easily done like so:
+
+**Java**
 ```java
 Plot myPlot = new Plot("Title", "X Label", "Y Label");
 ```
+**Python**
+```python
+myPlot = Plot("Title", "X Label", "Y Label")
+```
 This will create a plot with the specified title and axis labels. If we now show it like so:
-```java)
+```java
 myPlot.show();
 ```
 we will see the following window appear:
@@ -34,8 +40,14 @@ we will see the following window appear:
 <p align="right"><a href="#plots">Top ↑</a></p>
 
 We can now start adding data. To do this, we need to first create a series to add data to like so:
+
+**Java**
 ```java
 Series mySeries = myPlot.createSeries("Name", Color.TEAL);
+```
+**Python**
+```python
+mySeries = myPlot.createSeries("Name", Color.TEAL)
 ```
 In the above example, we have created a series called "Name" that will appear as teal in colour. Now that we've done that, we can add data points to the series like so:
 ```java
@@ -51,6 +63,8 @@ The result looks like:
 ![](https://i.imgur.com/k3sPPUJ.png)
 
 Alternatively:
+
+**Java**
 ```java
 double[] values = Util.makeLinearArray(0, 2.0*Math.PI, 100);
 
@@ -58,7 +72,13 @@ for (double x : values) {
     mySeries.addPoint(x, Math.sin(x));
 }
 ```
+**Python**
+```python
+values = Util.makeLinearArray(0, 2.0*Math.PI, 100)
 
+for x in values:
+    mySeries.addPoint(x, Math.sin(x))
+```
 ![](https://i.imgur.com/68XtLIu.png)
 
 ## Adding Data from ResultTable Objects
@@ -67,6 +87,8 @@ for (double x : values) {
 You can create data series that automatically track the contents of a `ResultTable` using the `watchList(...)` methods.
 
 To simply plot one column against another:
+
+**Java**
 ```java
 Plot plot = new Plot("Data", "Time [s]", "Voltage [V] / Current [A]");
 
@@ -78,6 +100,19 @@ Series currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE);
 
 plot.show();
 ```
+**Python**
+```python
+plot = Plot("Data", "Time [s]", "Voltage [V] / Current [A]")
+
+list = ResultList(["Time", "Voltage", "Current"])
+list.setUnits(["s", "V", "A"])
+
+voltSeries = plot.watchList(list, 0, 1, "Voltage", Color.BLUE)
+currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE)
+
+plot.show()
+```
+
 In the above example, we have told it to plot column 0 (time) on the x-axis and column 1 (voltage) on the y-axis in the first series which we've called "Voltage" and set to appear as blue. Then we have told it to plot column 0 (time) on the x-axis and column 2 (current) on the y-axis for the second series which we've called "Current" and set to show as orange.
 
 Now, as data is added to our `ResultTable` object, the plot will automatically update like so:
@@ -89,8 +124,14 @@ If you have data that you want to split into different series automatically by o
 SeriesGroup group = plot.watchList(list, xColumn, yColumn, sColumn);
 ```
 In this case `sColumn` is the column number to use to automatically split the data. For example:
+
+**Java**
 ```java
 SeriesGroup group = plot.watchList(list, 0, 2, 1);
+```
+**Python**
+```java
+group = plot.watchList(list, 0, 2, 1)
 ```
 This will plot Current against Time, split by Voltage, looking like:
 
@@ -99,14 +140,25 @@ This will plot Current against Time, split by Voltage, looking like:
 It is important to note that the `SeriesGroup` object returned by this method contains each data series automatically created to contain the split data. It has all the same methods as a regular `Series` but will instead perform the relevant action on all series that it holds (as well as applying those settings to any series that are created within it in the future).
 
 You can define any of these `ResultTable` based series with a filter so that it only plots certain data-points:
+
+**Java**
 ```java
 Series series = plot.watchList(list, 0, 1, (row) -> row.get(2) < 5.0);
 ```
+**Python**
+```python
+series = plot.watchList(list, 0, 1, lambda row : row.get(2) < 5.0)
+```
 The above example will only include rows from the `ResultTable` where column 2 (current) is less than 5.0. To do the same, but with our auto-series splitting example:
+
+**Java**
 ```java
 SeriesGroup group = plot.watchList(list, 0, 2, 1, (row) -> row.get(2) < 5.0);
 ```
-
+**Python**
+```python
+group = plot.watchList(list, 0, 2, 1, lambda row : row.get(2) < 5.0);
+```
 ## Styling Series
 <p align="right"><a href="#plots">Top ↑</a></p>
 
