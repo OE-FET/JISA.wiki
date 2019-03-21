@@ -8,7 +8,7 @@ Using a `ResultStream` is easy as it is almost identical to a `ResultList`, the 
 
 **Java**
 ```java
-ResultStream stream = new ResultStream("file.csv", "Time", "Temperature", "Heater");
+ResultTable stream = new ResultStream("file.csv", "Time", "Temperature", "Heater");
 ```
 **Python**
 ```python
