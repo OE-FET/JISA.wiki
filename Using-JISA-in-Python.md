@@ -323,52 +323,71 @@ from JISA.Devices       import *;
 # Useful java classes for JISA
 from javafx.scene.paint import Color; # Used for plot colours
 from java.lang          import Math;  # Useful high-precision maths
-
+from java.lang          import Exception;
 # ==================== Begin actual script: =======================
-
-# Connect to SMU
-smu = K2600B(TCPIPAddress("192.168.0.5"));
-
-# Create results table to store data
-results = ResultList(["Voltage", "Current"]);
-results.setUnits(["V", "A"]);
-
-# Create plot and make it plot current vs voltage in red
-plot = Plot("Plot of Results", "Voltage [V]", "Current [V]");
-plot.watchList(results, 0, 1, "Sweep", Color.RED);
-
-# Create parameter inputs
-params = Fields("Parameters");
-minV   = params.addDoubleField("Start [V]");
-maxV   = params.addDoubleField("Stop [V]");
-numV   = params.addIntegerField("No. Steps");
-
-# Create grid and add inputs and plot to it
-grid = Grid("Sweep Program");
-grid.addAll(params, plot);
+smu     = None
+results = None
+minV    = None
+maxV    = None
+numV    = None
 
 def doMeasurement():
 
-    smu.turnOff();
+    smu.turnOff()
 
-    voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get());
+    voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get())
 
     # Make sure we start at the first voltage value
-    smu.setVoltage(voltages[0]);
-    smu.turnOn();
+    smu.setVoltage(voltages[0])
+    smu.turnOn()
     
     for v in voltages:
-        smu.setVoltage(v);
-        Util.sleep(500);
-        results.addData([smu.getVoltage(), smu.getCurrent()]);
+        smu.setVoltage(v)
+        Util.sleep(500)
+        results.addData([smu.getVoltage(), smu.getCurrent()])
         
     # Turn off now we're done
-    smu.turnOff();
+    smu.turnOff()
+
+def main():
+    
+    global smu
+    global results
+    global minV
+    global maxV
+    global numV
+    
+    # Connect to SMU
+    try:
+        smu = K2600B(TCPIPAddress("192.168.0.5"))
+    except Exception as e:
+        GUI.errorAlert("Error", "Connection Error", e.getMessage())
+        quit()
+
+    # Create results table to store data
+    results = ResultList(["Voltage", "Current"])
+    results.setUnits(["V", "A"])
+
+    # Create plot and make it plot current vs voltage in red
+    plot = Plot("Plot of Results", "Voltage [V]", "Current [V]")
+    plot.watchList(results, 0, 1, "Sweep", Color.RED)
+
+    # Create parameter inputs
+    params = Fields("Parameters")
+    minV   = params.addDoubleField("Start [V]")
+    maxV   = params.addDoubleField("Stop [V]")
+    numV   = params.addIntegerField("No. Steps")
+
+    # Create grid and add inputs and plot to it
+    grid = Grid("Sweep Program")
+    grid.addAll(params, plot)
 
 
-grid.addToolbarButton("Start", doMeasurement);
-grid.setExitOnClose(True);
-grid.show();
+    grid.addToolbarButton("Start", doMeasurement)
+    grid.setExitOnClose(True)
+    grid.show()
+    
+main()
 ```
 Executing this script using Jython gives us:
 
