@@ -312,13 +312,13 @@ You can integrate a `Measurement` object into a GUI easily too:
 ```java
 public class Main {
 
-    static Fields         params;
-    static Field<Double>  minV;
-    static Field<Double>  maxV;
-    static Field<Integer> numV;
-    static Plot           plot;
-    static Grid           grid;
-    static ResultTable    results;
+    static Fields         params      = null;
+    static Field<Double>  minV        = null;
+    static Field<Double>  maxV        = null;
+    static Field<Integer> numV        = null;
+    static Plot           plot        = null;
+    static Grid           grid        = null;
+    static ResultTable    results     = null;
     static Conductivity   measurement = null;
     static SMU            smu         = null;
     static TC             tc          = null;
@@ -360,7 +360,13 @@ public class Main {
         
         // Clear any previous results from the plot
         plot.clear();
-        plot.watchList(results, Conductivity.COL_V, Conductivity.COL_I, "Data", Color.RED);
+        plot.watchList(
+            results, 
+            Conductivity.COL_V, 
+            Conductivity.COL_I, 
+            "Data", 
+            Color.RED
+        );
 
 	params.setFieldsDisabled(true);
 
@@ -399,8 +405,7 @@ tc          = None;
 
 def start():
 
-    global measurement
-    global results
+    global measurement, results
     
     measurement = Conductivity(smu, tc)
     results     = measurement.newResults()
@@ -408,7 +413,13 @@ def start():
     measurement.startV(minV.get()).stopV(maxV.get()).stepsV(numV.get())
 
     plot.clear()
-    plot.watchList(results, Conductivity.COL_V, Conductivity.COL_I, "Data", Color.RED)
+    plot.watchList(
+        results, 
+        Conductivity.COL_V, 
+        Conductivity.COL_I, 
+        "Data", 
+        Color.RED
+    )
 
     params.setFieldsDisabled(True)
 
@@ -426,14 +437,7 @@ def stop():
 
 def main():
 
-    global smu
-    global tc
-    global params
-    global minV
-    global maxV
-    global numV
-    global plot
-    global grid    
+    global smu, tc, params, minV, maxV, numV, plot, grid    
 
     try:
         smu = K2450(USBAddress(0x05e6, 0x2450, "54543"))
