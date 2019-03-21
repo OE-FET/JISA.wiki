@@ -216,6 +216,8 @@ Again, if you want to filter which data to use you can specify a `Predicate`:
 results.fit(int xData, int yData, Predicate<Result> filter, PFunction f, double... guesses);
 ```
 Looking at a full example:
+
+**Java**
 ```java
 SMU         smu     = new K2450(...);
 ResultTable results = new ResultList("Time", "Voltage", "Current");
@@ -242,6 +244,36 @@ double[] coeffs   = fitted.getCoefficients();
 double   a = coeffs[0];
 double   b = coeffs[1];
 System.out.printf("a = %e, b = %e\n", a, b);
+```
+**Python**
+```python
+smu     = K2450(...)
+results = ResultList(["Time", "Voltage", "Current"])
+plot    = Plot("Results", "Time [s]", "Voltage [V]")
+data    = plot.watchList(results, 0, 1, "Data", Color.BLACK)
+
+data.setLineWidth(0.0)
+
+plot.show()
+
+smu.turnOn()
+
+t = 0;
+while t <= 10.0:
+    results.addData([t, smu.getVoltage(), smu.getCurrent()])
+    Util.sleep(1000)
+    t += 1.0
+
+smu.turnOff();
+
+toFit  = lambda t, p : p[0]*Math.sin(p[1]*t)
+fitted = results.fit(0, 1, toFit, 5.0, 1.0)
+fit    = plot.plotFunction(fitted, 0, 10, 100, "Fit", Color.RED)
+
+coeffs = fitted.getCoefficients()
+a      = coeffs[0]
+b      = coeffs[1]
+print("a = %e, b = %e" % a, b);
 ```
 If the signal was actually:
 
