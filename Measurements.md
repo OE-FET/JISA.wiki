@@ -1,3 +1,4 @@
+
 # Measurements
 Defining a standard measurement is best done by creating a class to represent it. The idea is to end up being able to create the relevant measurement object, feed it parameters and set it off, something like this:
 
@@ -453,3 +454,5 @@ def main():
 
 main();
 ```
+
+![](https://i.imgur.com/YmmtX9x.png)
