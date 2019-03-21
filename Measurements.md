@@ -1,4 +1,5 @@
 
+
 # Measurements
 Defining a standard measurement is best done by creating a class to represent it. The idea is to end up being able to create the relevant measurement object, feed it parameters and set it off, something like this:
 
@@ -397,6 +398,9 @@ smu         = None;
 tc          = None;
 
 def start():
+
+    global measurement
+    global results
     
     measurement = Conductivity(smu, tc)
     results     = measurement.newResults()
@@ -421,7 +425,16 @@ def stop():
 
 
 def main():
-    
+
+    global smu
+    global tc
+    global params
+    global minV
+    global maxV
+    global numV
+    global plot
+    global grid    
+
     try:
         smu = K2450(USBAddress(0x05e6, 0x2450, "54543"))
         tc  = ITC503(GPIBAddress(0,20))
