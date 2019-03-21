@@ -251,6 +251,7 @@ from JISA.Devices       import *;
 # Useful java classes for JISA
 from javafx.scene.paint import Color; # Used for plot colours
 from java.lang          import Math;  # Useful high-precision maths
+from java.lang          import Exception;
 ```
 Just copy-paste and change the `"/path/to/JISA.jar"` as needed. 
 
