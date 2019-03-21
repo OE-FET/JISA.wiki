@@ -106,7 +106,7 @@ SR830 sr830 = new SR830(new SerialAddress(5));
 K2600B k2600b = new K2600B(new TCPIPAddress("192.168.0.2"));
 
 // Keithley 2450 with serial number 57463 connected via USB
-K2450 k2450 = new K2450(new USBAddress(0x05E6, 0x2450, 57463));
+K2450 k2450 = new K2450(new USBAddress(0x05E6, 0x2450, "57463"));
 ```
 The same examples, but in Python (where there is no strong variable typing and the `new` keyword isn't used to instantiate objects):
 ```python
@@ -120,7 +120,7 @@ sr830 = SR830(SerialAddress(5));
 k2600b = K2600B(TCPIPAddress("192.168.0.2"));
 
 # Keithley 2450 with serial number 57463 connected via USB
-k2450 = K2450(USBAddress(0x05E6, 0x2450, 57463));
+k2450 = K2450(USBAddress(0x05E6, 0x2450, "57463"));
 ```
 These objects now "represent" your instrument in the program. Calling their methods will cause commands to be sent to the instrument and/or data to be read from it. For example we can tell the ITC-503 to change its set-point to 100 K, then tell it to use automatica heater control, then take a temperature reading and output it to the terminal like so:
 
