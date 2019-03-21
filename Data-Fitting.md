@@ -25,12 +25,24 @@ Thus you can specify a `Function` object with a lambda-expression. For example, 
 <p align="center"><img src="https://i.imgur.com/xeEDmFs.png"/></p>
 
 Then we would write:
+
+**Java**
 ```java
 Function f = (x) -> 15.0 * Math.exp(x) - Math.pow(x,2);
 ```
+**Python**
+```python
+f = lambda x : 15.0 * Math.exp(x) - Math.pow(x,2)
+```
 We can then evaluate the function at any value of `x` by calling:
+
+**Java**
 ```java
 double valueAt3 = f.value(3.0);
+```
+**Python**
+```python
+valueAt3 = f(3.0)
 ```
 You can then create another `Function` that represents its derivative by use of:
 ```java
