@@ -20,7 +20,7 @@ cond.startV(0.0).stopV(60.0).stepsV(61);
 ResultTable results = cond.newResults();
 
 // Do the measurement
-cond.start();
+cond.performMeasurement();
 
 // Output the results to a file
 results.output("file.csv");        
@@ -302,7 +302,7 @@ Conductivity measumrent   = new Conductivity(...);
 ResultTable  results      = conductivity.newResults();
 
 measumrent.startV(5).stopV(-60).stepsV(66);
-measumrent.start();
+measumrent.performMeasurement();
 
 results.output("results.csv");
 ```
@@ -370,8 +370,8 @@ public class Main {
 
 	params.setFieldsDisabled(true);
 
-        // Calls start() on the measurement and automatically uses dialogues
-        // to indicate completed/stopped/error
+        // Calls performMeasurement() on the measurement and automatically
+        // uses dialogues to indicate completed/stopped/error
         GUI.runMeasurement(measurement);
         
         results.output("data.csv");
