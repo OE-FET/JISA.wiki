@@ -16,6 +16,12 @@ stream = ResultStream("file.csv", ["Time", "Temperature", "Heater"])
 ```
 Now you will only be limited by how much space you have on your hard-drive, which is likely to be vastly more than you have available in RAM.
 
+When you are finished making additions and changes to the `ResultStream` you can release any resources it's holding open (ie the file) by using:
+```java
+stream.finalise();
+```
+Calling `finalise()` on a `ResultTable` object causes it to become read-only and cannot be undone.
+
 ## Repeated Tasks
 To take a measurement periodically, what we essentially want is a piece of code to be run periodically independently of the rest of the code. To achieve this, `JISA` provides the `RTask` class. `RTask` works very similarly to `Thread` in that you provide it code to run and then start it, but differs in the fact that you also need to specify how often you want it to run.
 
