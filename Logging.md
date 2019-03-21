@@ -5,8 +5,14 @@ Often you will want to create some sort of logging feature for your experiment. 
 The first problem you might imagine when taking a large number of data-points is that we could run out of memory. When using a `ResultList` object, each "row" is stored in memory. To counter this, we use instead a `ResultStream` object which directly writes the data to a file instead of holding it in memory.
 
 Using a `ResultStream` is easy as it is almost identical to a `ResultList`, the only difference is you need to specify where to save the file when you create it:
+
+**Java**
 ```java
 ResultStream stream = new ResultStream("file.csv", "Time", "Temperature", "Heater");
+```
+**Python**
+```python
+stream = ResultStream("file.csv", ["Time", "Temperature", "Heater"])
 ```
 Now you will only be limited by how much space you have on your hard-drive, which is likely to be vastly more than you have available in RAM.
 
