@@ -113,6 +113,7 @@ data.setXAutoRemove(50.0);
 ## Full Example with GUI
 Now, using what we've covered, let's create a full example of a temperature logger using GUI components.
 
+**Java**
 ```java
 public class Main extends GUI {
 
@@ -177,10 +178,67 @@ public class Main extends GUI {
 
 }
 ```
+**Python**
+```python
+tc     = None;
+stream = None;
+logger = None;
+
+def doLog():
+    stream.addData([
+        logger.getSecFromStart(),
+        tc.getTemperature(),
+        tc.getHeaterPower()
+    ])
+
+def startLog():
+    logger.start()
+
+def stopLog():
+    logger.stop()
+
+def main():
+    
+    global tc
+    global stream
+    global logger
+
+    GUI.startGUI()
+
+    tc     = ITC503(GPIBAddress(0,20))
+    stream = ResultStream("log.csv", ["Time", "Temperature", "Heater"])
+    stream.setUnits(["s", "K", "%"])
+    logger = RTask(5000, doLog)
+
+    tempPlot = Plot("Temperature", "Time [s]", "Temperature [K]")
+    heatPlot = Plot("Heater", "Time [s]", "Heater [%]")
+
+    tSeries = tempPlot.watchList(stream, 0, 1, "Data", Color.RED)
+    hSeries = heatPlot.watchList(stream, 0, 2, "Data", Color.RED)
+
+    # Put plots in grid
+    grid     = Grid("Log", [tempPlot, heatPlot])
+
+    # Set range to 24 hours for both, hide markers
+    tSeries.setXAutoRemove(24 * 60 * 60)
+    hSeries.setXAutoRemove(24 * 60 * 60)
+    tSeries.showMarkers(False)
+    hSeries.showMarkers(False)
+
+    # Add toolbar buttons to start and stop the logger
+    grid.addToolbarButton("Start", startLog)
+    grid.addToolbarButton("Stop", stopLog)
+
+    # Show the grid
+    grid.setExitOnClose(True)
+    grid.show()
+
+main()
+```
 This will result in a GUI that looks like this:
 
-[![](https://i.imgur.com/X98OjYE.png)](https://i.imgur.com/X98OjYE.png)
+[![](https://i.imgur.com/OnoFHts.png)](https://i.imgur.com/OnoFHts.png)
 
 After clicking "Start":
 
-[![](https://i.imgur.com/RkY0oaX.png)](https://i.imgur.com/RkY0oaX.png)
+[![](https://i.imgur.com/Mfe96EP.png)](https://i.imgur.com/Mfe96EP.png)
