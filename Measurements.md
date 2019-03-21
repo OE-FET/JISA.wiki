@@ -326,7 +326,7 @@ public class Main {
         GUI.startGUI();       
 
         try {
-            smu = new K2450(new USBAddress(0x05e6, 0x2450, 54543));
+            smu = new K2450(new USBAddress(0x05e6, 0x2450, "54543"));
             tc  = new ITC503(new GPIBAddress(0,20));
         } catch (Exception e) {
             GUI.errorAlert("Error", "Connection Error", e.getMessage());
