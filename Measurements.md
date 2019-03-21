@@ -361,9 +361,7 @@ public class Main {
         plot.clear();
         plot.watchList(results, Conductivity.COL_V, Conductivity.COL_I, "Data", Color.RED);
 
-		minV.setDisabled(true);
-		maxV.setDisabled(true);
-		numV.setDisabled(true);
+	params.setFieldsDisabled(true);
 
         // Calls start() on the measurement and automatically uses dialogues
         // to indicate completed/stopped/error
@@ -371,9 +369,7 @@ public class Main {
         
         results.output("data.csv");
 
-		minV.setDisabled(false);
-		maxV.setDisabled(false);
-		numV.setDisabled(false);
+	params.setFieldsDisabled(false);
 
     }
 
@@ -410,17 +406,13 @@ def start():
     plot.clear()
     plot.watchList(results, Conductivity.COL_V, Conductivity.COL_I, "Data", Color.RED)
 
-    minV.setDisabled(True)
-    maxV.setDisabled(True)
-    numV.setDisabled(True)
+    params.setFieldsDisabled(True)
 
     GUI.runMeasurement(measurement)
         
     results.output("data.csv")
 
-    minV.setDisabled(False)
-    maxV.setDisabled(False)
-    numV.setDisabled(False)
+    params.setFieldsDisabled(False)
 
 def stop():
     
