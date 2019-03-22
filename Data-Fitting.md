@@ -66,15 +66,15 @@ They either be in the order that you specified them in when defining the fit or 
 
 You can plot a function in a `Plot` by use of the `plotFunction(...)` method like so:
 ```java
-plot.plotFunction(Function f, double minX, double maxX, int steps, String name, Color colour);
+plot.plotFunction(Function f, String name, Color colour);
 ```
-Where `f` is the function to plot, `minX` and `maxX` specify the range over which you want to plot it and `steps` specifies how many points to plot in total.
+Where `f` is the function to plot. This will plot the function on the axes as a line that adjusts in range and resolution when changing the limits of the plot.
 
 For example:
 ```java
 Function f      = (x) -> Math.sin(x);
 Plot     plot   = new Plot("My Plot", "x", "sin(x)");
-Series   series = plot.plotFunction(f, 0, 2.0*Math.PI, 100, "Sine", Color.BLUE);
+Series   series = plot.plotFunction(f, "Sine", Color.BLUE);
 
 plot.show();
 ```
