@@ -1,7 +1,15 @@
 # Logging
 Often you will want to create some sort of logging feature for your experiment. For example, if you have a cryostat you may wish to keep a running log of temperature, heater power, flow rate etc. To do this, `JISA` provides multiple tools.
 
+### Contents
+1. [Streaming Results](#streaming-results)
+2. [Repeated Tasks](#repeated-tasks)
+3. [Plot Limits](#plot-limits)
+4. [Full Example with GUI](#full-example-with-gui)
+
 ## Streaming Results
+<p align="right"><a href="#logging">Top ↑</a></p>
+
 The first problem you might imagine when taking a large number of data-points is that we could run out of memory. When using a `ResultList` object, each "row" is stored in memory. To counter this, we use instead a `ResultStream` object which directly writes the data to a file instead of holding it in memory.
 
 Using a `ResultStream` is easy as it is almost identical to a `ResultList`, the only difference is you need to specify where to save the file when you create it:
@@ -23,6 +31,8 @@ stream.finalise();
 Calling `finalise()` on a `ResultTable` object causes it to become read-only and cannot be undone.
 
 ## Repeated Tasks
+<p align="right"><a href="#logging">Top ↑</a></p>
+
 To take a measurement periodically, what we essentially want is a piece of code to be run periodically independently of the rest of the code. To achieve this, `JISA` provides the `RTask` class. `RTask` works very similarly to `Thread` in that you provide it code to run and then start it, but differs in the fact that you also need to specify how often you want it to run.
 
 To create an `RTask` you do the following:
@@ -92,6 +102,8 @@ public class Main {
 In the above example, when `Main.startLog()` is called, the code inside the `RTask` will be run every 5 seconds (5000 milliseconds). Each time this happens we log the temperature (`tc.getTemperature()`) and heater power (`tc.getHeaterPower()`) being reported by the temperature controller `tc` along with the number of seconds since the log was started by use of `logger.getSecFromStart()`.
 
 ## Plot Limits
+<p align="right"><a href="#logging">Top ↑</a></p>
+
 As discussed on the [Plots](./Plots#working-with-large-data-sets) page, you can set a plot `Series` to limit the number of data-points it displays on-screen (and thus holds in memory). You can get it to do this by either:
 * Intelligently reduce the number of points to a given value when exceeding a given count whilst retaining shape
 * Removing points that are further away from the greatest point than a given range
@@ -111,6 +123,8 @@ data.setXAutoRemove(50.0);
 ![](https://i.imgur.com/6UvXhgp.png)
 
 ## Full Example with GUI
+<p align="right"><a href="#logging">Top ↑</a></p>
+
 Now, using what we've covered, let's create a full example of a temperature logger using GUI components.
 
 **Java**
