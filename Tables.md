@@ -3,6 +3,7 @@ One of the most obvious ways to display data is in the form of a table. `JISA` p
 ### Contents
 1. [Creating a Table](#creating-a-table)
 2. [Adding Data to a Table](#adding-data-to-a-table)
+3. [Full Example](#full-example)
 ## Creating a Table
 <p align="right"><a href="#tables">Top ↑</a></p>
 
@@ -80,3 +81,115 @@ for x in Util.makeLinearArray(0,10,11):
 will result in:
 
 ![](https://i.imgur.com/cSMGMan.png)
+
+## Full Example
+<p align="right"><a href="#tables">Top ↑</a></p>
+
+**Java**
+```java
+import JISA.GUI.GUI;
+import JISA.GUI.Table;
+import JISA.Experiment.ResultList;
+import JISA.Addresses.USBAddress;
+import JISA.Devices.K2450;
+import JISA.Util;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        GUI.startGUI();
+
+        ResultList results = new ResultList(
+            "Voltage", 
+            "Current", 
+            "Power", 
+            "Resistance"
+        );
+        
+        results.setUnits("V", "A", "W", "Ohm");
+ 
+        Table table = new Table("Results", results);
+        table.setExitOnClose(true);
+        table.show();
+
+		K2450 smu;
+        try {
+            smu = new K2450(new USBAddress(0x05E6, 0x2450, "57463"));
+        } catch (Exception e) {
+            GUI.errorAlert("Error", "Connection Error", e.getMessage());
+            System.exit(0);
+        }
+
+        smu.turnOn();
+        
+        for (double v : Util.makeLinearArray(0,60,61)) {
+            smu.setVoltage(v);
+            Util.sleep(500);
+            results.addData(
+                smu.getVoltage(),
+                smu.getCurrent(),
+                smu.getVoltage() * smu.getCurrent(),
+                smu.getVoltage() / smu.getCurrent()
+            );
+        }
+        
+        smu.turnOff();
+
+    }
+
+}
+```
+**Python**
+```python
+from JISA.GUI import GUI
+GUI.startGUI()
+
+from JISA.GUI        import Table
+from JISA.Experiment import ResultList
+from JISA.Addresses  import USBAddress
+from JISA.Devices    import K2450
+from JISA            import Util
+from java.lang       import Exception
+
+def main():
+    
+    results = ResultList([
+        "Voltage", 
+        "Current", 
+        "Power", 
+        "Resistance"
+    ])
+    
+    results.setUnits(["V", "A", "W", "Ohm"])
+
+    table = Table("Results", results)
+    table.setExitOnClose(True)
+    table.show()
+
+    try:
+        smu = K2450(USBAddress(0x05E6, 0x2450, "57463"))
+    except Exception as e:
+        GUI.errorAlert("Error", "Connection Error", e.getMessage())
+        quit()
+    
+    smu.turnOn()
+
+    for v in Util.makeLinearArray(0,60,61):
+        smu.setVoltage(v)
+        Util.sleep(500)
+        results.addData([
+            smu.getVoltage(),
+            smu.getCurrent(),
+            smu.getVoltage() * smu.getCurrent(),
+            smu.getVoltage() / smu.getCurrent()
+        ])
+    
+    smu.turnOff()
+
+main()
+```
+
+Which results in the following:
+
+![](https://i.imgur.com/Ge2xZ6s.png)
