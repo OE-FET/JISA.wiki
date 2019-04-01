@@ -20,7 +20,7 @@
 1. [GUI Elements](./GUI-Elements)
 2. [Dialogues](./Dialogues)
 3. [Plots](./Plots)
-4. Tables
+4. [Tables](./Tables)
 5. [User-Input](./User-Inputs)
 6. Instrument Configs
 7. Grids and Tabs
