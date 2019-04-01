@@ -1,8 +1,11 @@
 # Tables
 One of the most obvious ways to display data is in the form of a table. `JISA` provides the means of doing this in a GUI in the form of the `Table` GUI element.
 ### Contents
-
+1. [Creating a Table](#creating-a-table)
+2. [Adding Data to a Table](#adding-data-to-a-table)
 ## Creating a Table
+<p align="right"><a href="#tables">Top ↑</a></p>
+
 To create a `Table` element you need simply instantiate a `Table` object:
 
 **Java**
@@ -25,6 +28,8 @@ you will see a blank box:
 this is because the table has no contents
 
 ## Adding Data to a Table
+<p align="right"><a href="#tables">Top ↑</a></p>
+
 The `Table` element is designed to display the contents of a `ResultTable` object. Thus, after creating a table you can make it show this data by use of:
 ```java
 ResultTable results = new ResultList("Voltage", "Current");
