@@ -22,8 +22,10 @@
 3. [Plots](./Plots)
 4. [Tables](./Tables)
 5. [User-Input](./User-Inputs)
-6. Instrument Configs
-7. Grids and Tabs
+6. [Grids](./Grids)
+7. Tabs
+8. Instrument Connections
+9. Instrument Configs
 ## References
 1. [Structural Overview](./Structural-Overview-of-JISA)
 ## Examples
