@@ -1,3 +1,4 @@
+![](https://i.imgur.com/h7gVkKZ.png)
 
 # GUI Elements
 To make cohesive user-interfaces with minimal effort, `JISA` provides several graphical "blocks" that you can combine to create graphical user interfaces without having to build them from scratch yourself. These are called "elements" and include plots, tables, user-input fields, toolbars, grids and tabs. These all derive from the `JFXWindow` class thus they all share some common basic functionality.
