@@ -1,5 +1,4 @@
-
-
+![](https://i.imgur.com/k6zILzA.png)
 
 # Dialogues
 One of the most basic means of (or tool to use when) creating a GUI is that of dialogue boxes. These are pop-up windows that offer a "one-shot" means of interacting with the user. The `GUI` class within `JISA` provides several methods for easy dialogues.
