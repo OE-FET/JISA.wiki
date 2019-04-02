@@ -1,0 +1,186 @@
+# Grids
+One of the simplest containers for GUI elements is the `Grid` element. This takes multiple other elements and arranges them in a grid. This is an incredibly versatile yet basic functionality that allows for more complex GUIs to be built up from the individual element "building block".
+
+### Contents
+1. [Creating a Grid](#creating-a-grid)
+2. [Adding Elements](#adding-elements)
+3. [Number of Columns](#number-of-columns)
+4. [Element Sizing](#element-sizing)
+5. [Variable Column Count](#variable-column-count)
+
+## Creating a Grid
+<p align="right"><a href="#grids">Top ↑</a></p>
+
+Creating a `Grid` element, just like all others, is done by instantiating a `Grid` object:
+
+**Java**
+```java
+Grid grid = new Grid("Title");
+```
+**Python**
+```python
+grid = Grid("Title")
+```
+Then, just like all GUI elements, the `Grid` can be shown in its own window by use of:
+```java
+grid.show();
+```
+
+## Adding Elements
+<p align="right"><a href="#grids">Top ↑</a></p>
+
+As a `Container` element, adding elements to the `Grid` can simply be done by using the `add(...)` and `addAll(...)` methods. For example:
+
+**Java**
+```java
+Grid  grid  = new Grid("Title");
+Plot  plot  = new Plot("Plot Title", "X", "Y");
+Table table = new Table("Table Title");
+
+grid.add(plot);
+grid.add(table);
+// == or ==
+grid.addAll(plot, table);
+
+grid.show();
+```
+**Python**
+```python
+grid  = Grid("Title")
+plot  = Plot("Plot Title", "X", "Y")
+table = Table("Table Title")
+
+grid.add(plot)
+grid.add(table)
+# == or ==
+grid.addAll([plot, table])
+
+grid.show()
+```
+You can also add elements to a `Grid` when instantiating:
+
+**Java**
+```java
+Plot  plot  = new Plot("Plot", "X", "Y");
+Table table = new Table("Table");
+Grid  grid  = new Grid("Title", plot, table);
+grid.show();
+```
+**Python**
+```python
+plot  = Plot("Plot", "X", "Y")
+table = Table("Table")
+grid  = Grid("Title", [plot, table])
+grid.show()
+```
+Each element will be added starting from left to right, starting a new row based on how many columns the grid is set to have.
+
+Whichever way it is done, the above code would produce the following:
+
+![](https://i.imgur.com/SrTG5Kv.png))
+
+## Number of Columns
+<p align="right"><a href="#grids">Top ↑</a></p>
+
+By default, a `Grid` arranges elements in 3 columns, like so:
+
+![](https://i.imgur.com/Kixg2ia.png)
+
+This number can be changed by use of:
+```java
+grid.setNumColumns(int numColumns);
+```
+for example, to set 4 columns:
+```java
+grid.setNumColumns(4);
+```
+leaving us with:
+
+![](https://i.imgur.com/2eWjY4Z.png)
+
+or:
+```java
+grid.setNumColumns(2);
+```
+
+![](https://i.imgur.com/m9zdd01.png)
+
+## Element Sizing
+<p align="right"><a href="#grids">Top ↑</a></p>
+
+You can also configure how elements are sized in the grid. Specifically, you can set whether elements grow to fill space in the horizontal and vertical directions. This is done by using the `setGrowth(...)` method:
+```java
+grid.setGrowth(boolean horizontal, boolean vertical);
+```
+For example, to make the elements grow to fill space only in the vertical direction:
+```java
+grid.setGrowth(false, true);
+```
+
+![](https://i.imgur.com/Ekq920T.png)
+
+alternatively, growth only horizontally:
+```java
+grid.setGrowth(true, false);
+```
+
+![](https://i.imgur.com/DHZgT68.png)
+
+no growth:
+```java
+grid.setGrowth(false, false);
+```
+![](https://i.imgur.com/V1fHXQz.png)
+
+or, full growth:
+```java
+grid.setGrowth(true, true);
+```
+![](https://i.imgur.com/10lBWtx.png)
+
+## Variable Column Count
+<p align="right"><a href="#grids">Top ↑</a></p>
+
+If you want to create a layout where one row has more columns than another, then you might envisage a problem. However, `Container` objects are also counted as `Elements` themselves, so you can actually add a `Grid` to a `Grid`. Therefore, if you wanted a row with three elements followed by a row with only 2 you could do something like this:
+
+**Java**
+```java
+Fields params1 = new Fields("Element 1");
+Fields params2 = new Fields("Element 2");
+Fields params3 = new Fields("Element 3");
+Grid   row1    = new Grid("", params1, params2, params3);
+
+Plot   plot1   = new Plot("Element 4", "X", "Y");
+Plot   plot2   = new Plot("Element 5", "X", "Y");
+Grid   row2    = new Grid("", plot1, plot2);
+
+row1.setNumColumns(3);
+row2.setNumColumns(2);
+
+Grid grid = new Grid("Main Window", row1, row2);
+grid.setNumColumns(1);
+
+grid.show();
+```
+**Python**
+```python
+params1 = Fields("Element 1")
+params2 = Fields("Element 2")
+params3 = Fields("Element 3")
+row1    = Grid("", [params1, params2, params3])
+
+plot1   = Plot("Element 4", "X", "Y")
+plot2   = Plot("Element 5", "X", "Y")
+row2    = Grid("", [plot1, plot2])
+
+row1.setNumColumns(3)
+row2.setNumColumns(2)
+
+grid = Grid("Main Window", [row1, row2])
+grid.setNumColumns(1)
+
+grid.show()
+```
+This will result in:
+
+![](https://i.imgur.com/jk4CKDn.png)
