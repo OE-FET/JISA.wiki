@@ -1,3 +1,5 @@
+![](https://i.imgur.com/Ge2xZ6s.png)
+
 # Tables
 One of the most obvious ways to display data is in the form of a table. `JISA` provides the means of doing this in a GUI in the form of the `Table` GUI element.
 ### Contents
