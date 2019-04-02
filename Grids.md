@@ -1,3 +1,4 @@
+
 ![](https://i.imgur.com/jk4CKDn.png)
 
 # Grids
@@ -9,6 +10,7 @@ One of the simplest containers for GUI elements is the `Grid` element. This take
 3. [Number of Columns](#number-of-columns)
 4. [Element Sizing](#element-sizing)
 5. [Variable Column Count](#variable-column-count)
+6. [Toolbar Buttons](#toolbar-buttons)
 
 ## Creating a Grid
 <p align="right"><a href="#grids">Top ↑</a></p>
@@ -186,3 +188,51 @@ grid.show()
 This will result in:
 
 ![](https://i.imgur.com/jk4CKDn.png)
+
+## Toolbar Buttons
+<p align="right"><a href="#grids">Top ↑</a></p>
+
+You can add buttons to a toolbar at the top of a `Grid` by use of the `addToolbarButton(...)` method. When doing so you will need to provide the text to show in the button as well as what should happen when it is clicked. For example:
+
+**Java, using lambda expression**
+```java
+grid.addToolbarButton("Click Me", () -> {
+    System.out.println("Clicked!");
+    GUI.infoAlert("Clicked", "Button Clicked", "The button was clicked!");
+});
+```
+**Java, using method reference**
+```java
+public class Main {
+
+    public static void main(String[] args) {
+        ...
+        grid.addToolbarButton("Click Me", Main::clicked);
+    }
+
+    public static void clicked() {
+        System.out.println("Clicked!");
+        GUI.infoAlert("Clicked", "Button Clicked", "The button was clicked!");
+    }
+
+}
+```
+**Python, using method reference**
+```python
+def clicked():
+    print("Clicked!")
+    GUI.infoAlert("Clicked", "Button Clicked", "The buttons was clicked!")
+
+def main():
+    ...
+    grid.addToolbarButton("Click Me", clicked)
+
+main()
+```
+This results in:
+
+![](https://i.imgur.com/zC0xieY.png)
+
+and when the button is clicked:
+
+![](https://i.imgur.com/3lw0AHE.png)
