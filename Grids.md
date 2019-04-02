@@ -1,3 +1,5 @@
+![](https://i.imgur.com/jk4CKDn.png)
+
 # Grids
 One of the simplest containers for GUI elements is the `Grid` element. This takes multiple other elements and arranges them in a grid. This is an incredibly versatile yet basic functionality that allows for more complex GUIs to be built up from the individual element "building block".
 
