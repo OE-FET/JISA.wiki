@@ -1,6 +1,4 @@
-
-
-
+![](https://i.imgur.com/Fz1q6NS.png)
 
 # User Inputs
 Obviously a large part of any GUI is the ability to accept user-input. In the context of an experiment, this will largely be in the form of experimental parameters to configure the experiment and file-select windows to specify where to save data to.
