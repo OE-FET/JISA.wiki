@@ -1,4 +1,4 @@
-![](https://i.imgur.com/C2BAdPi.png)
+<p align="center"><img src="https://i.imgur.com/C2BAdPi.png"/></p>
 
 # Plots
 It is often the case that you will want to plot experimental measurements as they are being taken. To allow this, `JISA` provides the `Plot` class as part of its `GUI` package.
