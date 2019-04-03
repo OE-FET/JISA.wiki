@@ -23,7 +23,7 @@
 4. [Tables](./Tables)
 5. [User-Input](./User-Inputs)
 6. [Grids](./Grids)
-7. Tabs
+7. [Tabs](./Tabs)
 8. Instrument Connections
 9. Instrument Configs
 ## References
