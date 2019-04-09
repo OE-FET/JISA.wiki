@@ -179,7 +179,7 @@ import kotlin.system.exitProcess
 var gui = GUI.startGUI()
 
 // Try to connect to SMU
-val smu = connect()
+var smu = connect()
 
 // Create GUI elements
 var results = ResultList("Voltage", "Current")
