@@ -1,3 +1,5 @@
+<p align="center"><img src="https://i.imgur.com/mqiHFC7.png"/></p>
+
 # Writing Programs in Python
 One of the advantages of writing a library that runs on the Java Virtual Machine (JVM) is that the JVM can actually run programs written in many different languages, not just Java, either by compiling other languages into java byte-code or by running an interpreter written in Java. An example of the latter is "Jython", a Python interpreter written in Java.
 
