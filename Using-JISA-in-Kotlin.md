@@ -1,3 +1,5 @@
+<p align="center"><img src="https://i.imgur.com/3v8FhZz.png"/></p>
+
 # Using Kotlin
 As mentioned, writing `JISA` in java allows for many different languages to be used. Kotlin is a relatively new language that is essentially a simplified form of Java. It still gets compiled down to java byte-code so it runs at similar speeds to Java (unlike Python).
 
@@ -164,11 +166,16 @@ fun onClick() {
 
 ## Full Example using GUI Elements
 ```kotlin
-import JISA.Addresses.*  
-import JISA.Control.*  
-import JISA.Devices.* 
-import JISA.Experiment.* 
-import JISA.GUI.*
+import JISA.Addresses.TCPIPAddress  
+import JISA.Control.Field  
+import JISA.Devices.K2600B  
+import JISA.Devices.SMU  
+import JISA.Experiment.ResultList  
+import JISA.Experiment.ResultTable  
+import JISA.GUI.Fields  
+import JISA.GUI.GUI  
+import JISA.GUI.Grid  
+import JISA.GUI.Plot  
 import JISA.Util  
 import javafx.scene.paint.Color  
   
