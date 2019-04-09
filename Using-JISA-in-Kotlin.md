@@ -1,3 +1,4 @@
+
 <p align="center"><img src="https://i.imgur.com/3v8FhZz.png"/></p>
 
 # Using Kotlin
@@ -138,6 +139,42 @@ fun main() {
 
 }
 ```
+### Property Access
+If an object has a pair of matching `set..` and `get...()` methods, for example: `setVoltage(...)` and `getVoltage(...)` or `setCurrent(...)` and `getCurrent(...)`, then Kotlin allows you to use them as if th object simply has a `voltage` or `current` property.
+
+Consider the following code:
+```kotlin
+import JISA.Addresses.*
+import JISA.Devices.*
+
+fun main() {
+
+    var smu = K2450(GPIBAddress(0,20))
+
+    smu.setVoltage(5.0)
+    
+    var voltage = smu.getVoltage()
+    var current = smu.getCurrent()
+
+}
+```
+Instead we can write this in property access form:
+```kotlin
+import JISA.Addresses.*
+import JISA.Devices.*
+
+fun main() {
+
+    var smu = K2450(GPIBAddress(0,20))
+
+    smu.voltage = 5.0
+    
+    var voltage = smu.voltage
+    var current = smu.current
+
+}
+```
+This is certainly interesting.
 ## Using GUI Elements
 Just like in Python, we will need to use the `GUI.startGUI()` method at the beginning of our script to be able to use GUI elements, which means we should be careful to set `setExitOnClose(true)` on our main window:
 ```kotlin
