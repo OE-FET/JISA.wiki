@@ -166,84 +166,76 @@ fun onClick() {
 
 ## Full Example using GUI Elements
 ```kotlin
-import JISA.Addresses.TCPIPAddress  
-import JISA.Control.Field  
-import JISA.Devices.K2600B  
-import JISA.Devices.SMU  
-import JISA.Experiment.ResultList  
-import JISA.Experiment.ResultTable  
-import JISA.GUI.Fields  
-import JISA.GUI.GUI  
-import JISA.GUI.Grid  
-import JISA.GUI.Plot  
-import JISA.Util  
-import javafx.scene.paint.Color  
-  
-lateinit var smu: SMU  
-lateinit var results: ResultTable  
-lateinit var minV: Field<Double>  
-lateinit var maxV: Field<Double>  
-lateinit var numV: Field<Int>  
-  
-fun main() {  
-  
-    // Start GUI thread  
-    GUI.startGUI()  
-  
-    // Try to connect to SMU  
-    try {  
-        smu = K2600B(TCPIPAddress("192.168.0.5"))  
-    } catch (e: Exception) {  
-        GUI.errorAlert("Error", "Connection Error", e.message)  
-        System.exit(0)  
-    }  
-  
-    // Create results table to store data  
-    results = ResultList("Voltage", "Current")  
-    results.setUnits("V", "A")  
-  
-    // Create plot and make it plot current vs voltage in red  
-    var plot = Plot("Plot of Results", "Voltage [V]", "Current [V]")  
-    plot.watchList(results, 0, 1, "Sweep", Color.RED)  
-  
-    // Create parameter inputs  
-    var params = Fields("Parameters")  
-    minV = params.addDoubleField("Start [V]")  
-    maxV = params.addDoubleField("Stop [V]")  
-    numV = params.addIntegerField("No. Steps")  
-  
-    // Create grid and add inputs and plot to it  
-    var grid = Grid("Sweep Program")  
-    grid.addAll(params, plot)  
-  
-  
-    grid.addToolbarButton("Start", ::doMeasurement)  
-    grid.setExitOnClose(true)  
-    grid.show()  
-  
-}  
-  
-fun doMeasurement() {  
-  
-    smu.turnOff()  
-  
-    var voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get())  
-  
-    // Make sure we start at the first voltage value  
-    smu.setVoltage(voltages[0])  
-    smu.turnOn()  
-  
-    for (v in voltages) {  
-  
-        smu.setVoltage(v)  
-        Util.sleep(500)  
-        results.addData(smu.getVoltage(), smu.getCurrent())  
-  
-    }  
-  
-    // Turn off now we 're done  
-    smu.turnOff()  
-    
+import JISA.GUI.*
+import JISA.Devices.*
+import JISA.Addresses.*
+import JISA.Experiment.*
+import JISA.Util
+import javafx.scene.paint.Color
+import kotlin.system.exitProcess
+
+
+// Start GUI thread before we do anything else
+var gui = GUI.startGUI()
+
+// Try to connect to SMU
+val smu = connect()
+
+// Create GUI elements
+var results = ResultList("Voltage", "Current")
+var params  = Fields("Parameters")
+var minV    = params.addDoubleField("Start [V]")
+var maxV    = params.addDoubleField("Stop [V]")
+var numV    = params.addIntegerField("No. Steps")
+var plot    = Plot("Plot of Results", "Voltage [V]", "Current [A]")
+var grid    = Grid("Sweep Program", params, plot)
+
+fun connect() : SMU {
+
+    try {
+        return K2600B(TCPIPAddress("192.168.0.5"))
+    } catch (e : Exception) {
+        GUI.errorAlert("Error", "Connection Error", e.message)
+        exitProcess(0)
+    }
+
+}
+
+fun main() {
+
+    // Set units for results
+    results.setUnits("V", "A")
+
+    // Make the plot follow the results
+    plot.watchList(results, 0, 1, "Sweep", Color.RED)
+
+    // Run doMeasurement() when button is clicked
+    grid.addToolbarButton("Start", ::doMeasurement)
+    grid.setExitOnClose(true)
+    grid.show()
+
+}
+
+fun doMeasurement() {
+
+    smu.turnOff()
+
+    var voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get())
+
+    // Make sure we start at the first voltage value
+    smu.setVoltage(voltages[0])
+    smu.turnOn()
+
+    for (v in voltages) {
+
+        smu.setVoltage(v)
+        Util.sleep(500)
+        results.addData(smu.getVoltage(), smu.getCurrent())
+
+    }
+
+    // Turn off now we 're done
+    smu.turnOff()
 }
 ```
 Running this script gives:
