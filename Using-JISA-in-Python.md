@@ -1,3 +1,4 @@
+
 <p align="center"><img src="https://i.imgur.com/mqiHFC7.png"/></p>
 
 # Writing Programs in Python
@@ -114,34 +115,20 @@ results.output("results.csv");
 ```
 
 ## Using GUI Elements in Python
-You are fully able to use any part of `JISA` in Python, including the GUI elements. To do this, you must first import the `GUI` class and start the GUI thread before importing anything else from `JISA`:
-```python
-from JISA.GUI import GUI
-GUI.startGUI()
-```
-Unlike with making your main class extend `GUI` like you do in Java, this will make the GUI thread keep running regardless of whether there are any windows open or not. Therefore, you need to be careful to make sure that your program exits properly. For example, whichever element is acting as your main window should be set to cause the program to exit upon closing:
+You are fully able to use any part of `JISA` in Python, including the GUI elements. When you first use a GUI element, the GUI thread will being running, and won't stop just because you have no windows open. Therefore, you need to be careful to make sure that your program exits properly. For example, whichever element is acting as your main window should be set to cause the program to exit upon closing:
 ```python
 tabs = Tabs("Main Window")
 tabs.setExitOnClose(True) # Exit when this window is closed
 tabs.show()
 ```
-otherwise the program will keep running even when all windows are closed and it appears to be gone.
-Alternatively, you can stop the GUI thread at any time by use of
-```python
-GUI.stopGUI()
-```
-or simply terminate the program by use of:
+otherwise the program will keep running even when all windows are closed and it appears to be gone. It may be more appropriate in some cases to just end the program like so:
 ```python
 quit()
 ```
 For example, we can make a plot-based temperature logger:
 ```python
-# Import and start GUI thread
-from JISA.GUI import GUI
-GUI.startGUI()
-
 # Import JISA classes
-from JISA.GUI           import Plot
+from JISA.GUI           import GUI, Plot
 from JISA.Devices       import LS336
 from JISA.Addresses     import SerialAddress
 from JISA               import Util
@@ -171,10 +158,7 @@ GUI.infoAlert("Complete", "Logging Finished", "100 second log complete")
 ```
 For GUI elements where we need to specify code to run upon an event occuring (like a button being clicked), the easiest way to achieve this in Python is to write a separate method/function like so:
 ```python
-from JISA.GUI import GUI
-GUI.startGUI()
-
-from JISA.GUI import Fields
+from JISA.GUI import GUI, Fields
 
 def buttonClick():
     GUI.infoAlert("Clicked", "Button Clicked", "The button was clicked")
@@ -192,7 +176,7 @@ This is the same as in Java where we reference another method instead of providi
 import JISA.GUI.GUI
 import JISA.GUI.Fields
 
-public class Main extends GUI {
+public class Main {
 
     public static void main(String[] args) {
         Fields fields = new Fields("Inputs");
@@ -209,16 +193,12 @@ public class Main extends GUI {
 ```
 ## Full Example with GUI
 ```python
-# Need to intialise the GUI before anythying else
-from JISA.GUI import GUI;
-GUI.startGUI();
-
 # JISA classes that we are using
 from JISA            import Util
 from JISA.Addresses  import TCPIPAddress
 from JISA.Devices    import K2600B
 from JISA.Experiment import ResultList
-from JISA.GUI        import Plot, Table, Fields, Grid
+from JISA.GUI        import GUI, Plot, Table, Fields, Grid
 
 # Useful java classes for JISA
 from javafx.scene.paint import Color; # Used for plot colours
