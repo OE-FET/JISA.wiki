@@ -1,4 +1,5 @@
 
+
 <p align="center"><img src="https://i.imgur.com/3v8FhZz.png"/></p>
 
 # Using Kotlin
@@ -176,13 +177,11 @@ fun main() {
 ```
 This is certainly interesting.
 ## Using GUI Elements
-Just like in Python, we will need to use the `GUI.startGUI()` method at the beginning of our script to be able to use GUI elements, which means we should be careful to set `setExitOnClose(true)` on our main window:
+Just like in Java and Python, we should set `setExitOnClose(true)` on our main window, so that the program terminates when it is closed and doesn't just keep running in the background:
 ```kotlin
 import JISA.GUI.*
 
 fun main() {
-
-    GUI.startGUI()
 
     var plot  = Plot("Title", "X", "Y")
     var table = Table("Title")
@@ -210,10 +209,6 @@ import JISA.Experiment.*
 import JISA.Util
 import javafx.scene.paint.Color
 import kotlin.system.exitProcess
-
-
-// Start GUI thread before we do anything else
-var gui = GUI.startGUI()
 
 // Try to connect to SMU
 var smu = connect()
