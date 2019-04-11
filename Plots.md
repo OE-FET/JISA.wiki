@@ -29,6 +29,10 @@ Plot myPlot = new Plot("Title", "X Label", "Y Label");
 ```python
 myPlot = Plot("Title", "X Label", "Y Label")
 ```
+**Kotlin**
+```kotlin
+var myPlot = Plot("Title", "X Label", "Y Label")
+```
 This will create a plot with the specified title and axis labels. If we now show it like so:
 ```java
 myPlot.show();
@@ -48,6 +52,10 @@ Series mySeries = myPlot.createSeries("Name", Color.TEAL);
 **Python**
 ```python
 mySeries = myPlot.createSeries("Name", Color.TEAL)
+```
+**Kotlin**
+```kotlin
+var mySeries = myPlot.createSeries("Name", Color.TEAL)
 ```
 In the above example, we have created a series called "Name" that will appear as teal in colour. Now that we've done that, we can add data points to the series like so:
 ```java
@@ -74,10 +82,18 @@ for (double x : values) {
 ```
 **Python**
 ```python
-values = Util.makeLinearArray(0, 2.0*Math.PI, 100)
+values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
 
 for x in values:
     mySeries.addPoint(x, Math.sin(x))
+```
+**Kotlin**
+```kotlin
+var values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
+
+for (x in values) {
+    mySeries.addPoint(x, Math.sin(x))
+}
 ```
 ![](https://i.imgur.com/68XtLIu.png)
 
@@ -112,6 +128,18 @@ currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE)
 
 plot.show()
 ```
+**Kotlin**
+```kotlin
+var plot = Plot("Data", "Time [s]", "Voltage [V] / Current [A]")
+
+var list = ResultList("Time", "Voltage", "Current")
+list.setUnits("s", "V", "A")
+
+var voltSeries = plot.watchList(list, 0, 1, "Voltage", Color.BLUE)
+var currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE)
+
+plot.show()
+```
 
 In the above example, we have told it to plot column 0 (time) on the x-axis and column 1 (voltage) on the y-axis in the first series which we've called "Voltage" and set to appear as blue. Then we have told it to plot column 0 (time) on the x-axis and column 2 (current) on the y-axis for the second series which we've called "Current" and set to show as orange.
 
@@ -130,8 +158,12 @@ In this case `sColumn` is the column number to use to automatically split the da
 SeriesGroup group = plot.watchList(list, 0, 2, 1);
 ```
 **Python**
-```java
+```python
 group = plot.watchList(list, 0, 2, 1)
+```
+**Kotlin**
+```kotlin
+var group = plot.watchList(list, 0, 2, 1)
 ```
 This will plot Current against Time, split by Voltage, looking like:
 
@@ -143,21 +175,29 @@ You can define any of these `ResultTable` based series with a filter so that it 
 
 **Java**
 ```java
-Series series = plot.watchList(list, 0, 1, (row) -> row.get(2) < 5.0);
+Series series = plot.watchList(list, 0, 1, (r) -> r.get(2) < 5.0, "Name", Color.RED);
 ```
 **Python**
 ```python
-series = plot.watchList(list, 0, 1, lambda row : row.get(2) < 5.0)
+series = plot.watchList(list, 0, 1, lambda r : r.get(2) < 5.0, "Name", Color.RED)
+```
+**Kotlin**
+```kotlin
+series = plot.watchList(list, 0, 1, {r -> r.get(2) < 5.0}, "Name", Color.RED)
 ```
 The above example will only include rows from the `ResultTable` where column 2 (current) is less than 5.0. To do the same, but with our auto-series splitting example:
 
 **Java**
 ```java
-SeriesGroup group = plot.watchList(list, 0, 2, 1, (row) -> row.get(2) < 5.0);
+SeriesGroup group = plot.watchList(list, 0, 2, 1, (r) -> r.get(2) < 5.0);
 ```
 **Python**
 ```python
-group = plot.watchList(list, 0, 2, 1, lambda row : row.get(2) < 5.0);
+group = plot.watchList(list, 0, 2, 1, lambda r : r.get(2) < 5.0)
+```
+**Kotlin**
+```kotlin
+var group = plot.watchList(list, 0, 2, 1, {r -> r.get(2) < 5.0})
 ```
 ## Styling Series
 <p align="right"><a href="#plots">Top ↑</a></p>
