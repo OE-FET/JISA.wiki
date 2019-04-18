@@ -13,7 +13,7 @@
 6. Pre-Amplifiers
 7. Writing New Drivers
 ## Data and Measurements
-1. [Result Tables](./Result-Handling-Basics)
+1. [Result Tables](./Result-Handling)
 2. [Data Fitting](./Data-Fitting)
 3. [Logging and Large Data](./Logging)
 4. [Measurements](./Measurements)
