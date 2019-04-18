@@ -310,20 +310,20 @@ Series dataSeries = plot.watchList(rTable, 1, 2, (r) -> r.get(0) > 5.0);
 ```
 Likewise, this can be done with automatically generated series too:
 ```java
-SeriesGroup group = plot.watchList(rTable, 0, 1, 2, (r) -> r.get(3) == 50.0);
+SeriesGroup group = plot.watchListSplit(rTable, 0, 1, 2, (r) -> r.get(3) == 50.0);
 ```
 In this example, we have created a series group that will plot column 0 on x, 1 on y, split by 2, plotting only points where column 3 is equal to 50.0.
 
 **Kotlin**
 ```kotlin
 var dataSeries = plot.watchList(rTable, 1, 2, { r -> r.get(0) > 5.0 })
-var group      = plot.watchList(rTable, 0, 1, 2, { r -> r.get(3) == 50.0 })
+var group      = plot.watchListSplit(rTable, 0, 1, 2, { r -> r.get(3) == 50.0 })
 ```
 
 **Python**
 ```python
 dataSeries = plot.watchList(rTable, 1, 2, lambda r: r.get(0) > 5.0)
-group      = plot.watchList(rTable, 0, 1, 2, lambda r: r.get(3) == 50.0)
+group      = plot.watchListSplit(rTable, 0, 1, 2, lambda r: r.get(3) == 50.0)
 ```
 
 ### Extra Parameters for `plot.watchList(...)`
