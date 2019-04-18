@@ -11,8 +11,9 @@ Since they both implement `ResultTable`, the way you interact with them is ident
 ### Contents
 1. [Creating a `ResultTable`](#creating-a-resulttable)
 2. [Adding Data](#adding-data)
-2. [Accessing Data](#accessing-data)
-3. [Outputting Data](#outputting-data)
+3. [Accessing Data](#accessing-data)
+4. [Outputting Data](#outputting-data)
+5. [Automatic Columns](#automatic-columns)
 
 ## Creating a `ResultTable`
 <p align="right"><a href="#contents">Top ↑</a></p>
@@ -45,12 +46,59 @@ then we might call:
 results.setUnits("V", "A", "Hz");
 ```
 It helps to visualise the structure we have just defined here:
-
 |Col No.|Col Name|Col Units|
 |-------|--------|---------|
 |0|Voltage|V|
 |1|Current|A|
 |2|Frequency|Hz|
+
+Alternatively you can define column names and units all in one go by use of `Col` object like so:
+
+**Java**
+```java
+ResultTable rList = new ResultList(
+    new Col("Voltage", "V"),
+    new Col("Current", "A"),
+    new Col("Frequency", "Hz")
+);
+
+ResultTable rStream = new ResultStream(
+    "fileName.csv",
+    new Col("Voltage", "V"),
+    new Col("Current", "A"),
+    new Col("Frequency", "Hz")
+);
+```
+**Kotlin**
+```kotlin
+var rList = ResultList(
+    Col("Voltage", "V"),
+    Col("Current", "A"),
+    Col("Frequency", "Hz")
+)
+
+var rStream = ResultStream(
+    "fileName.csv",
+    Col("Voltage", "V"),
+    Col("Current", "A"),
+    Col("Frequency", "Hz")
+)
+```
+**Python**
+```python
+rList = ResultList([
+    Col("Voltage", "V"),
+    Col("Current", "A"),
+    Col("Frequency", "Hz")
+])
+
+rStream = ResultStream(
+    "fileName.csv", [
+    Col("Voltage", "V"),
+    Col("Current", "A"),
+    Col("Frequency", "Hz")
+])
+```
 
 ## Adding Data
 <p align="right"><a href="#contents">Top ↑</a></p>
@@ -219,4 +267,52 @@ In either case, simply specify a file-name to output to a file instead of the te
 ```java
 results.output("data.csv");
 results.outputTable("data-table.txt");
+```
+
+## Automatic Columns
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can specify columns that will automatically compute their value based on other columns. To do this, you need to use the `Col` version of the constructor, ie:
+```java
+ResultTable rTable = new ResultList(
+    new Col("Name", "Unit"),
+    new Col("Name", "Unit"),
+    ...
+);
+```
+To specify a column as automatic, add a lambda expression to the end of its `Col` constructor like so:
+```java
+new Col("Name", "Unit", (r) -> r.get(0) * r.get(1))
+```
+For example:
+```java
+ResultTable rTable = new ResultList(
+    new Col("Voltage", "V"),
+    new Col("Current", "A"),
+    new Col("Power", "W", (r) -> r.get(0) * r.get(1)),
+    new Col("Resistance", "Ohms", (r) -> r.get(0) / r.get(1))
+);
+```
+When adding data to your `ResultTable`, simply omit the columns that are automatic:
+```java
+rTable.addData(smu.getVoltage(), smu.getCurrent());
+```
+
+**Kotlin**
+```kotlin
+var rTable = ResultList(
+    Col("Voltage", "V"),
+    Col("Current", "A"),
+    Col("Power", "W", { r -> r.get(0) * r.get(1) }),
+    Col("Resistance", "Ohms", { r -> r.get(0) / r.get(1) })
+)
+```
+**Python**
+```python
+rTable = ResultList(
+    Col("Voltage", "V"),
+    Col("Current", "A"),
+    Col("Power", "W", lambda r: r.get(0) * r.get(1)),
+    Col("Resistance", "Ohms", lambda r: r.get(0) / r.get(1))
+)
 ```
