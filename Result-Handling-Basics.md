@@ -45,6 +45,7 @@ then we might call:
 results.setUnits("V", "A", "Hz");
 ```
 It helps to visualise the structure we have just defined here:
+
 |Col No.|Col Name|Col Units|
 |-------|--------|---------|
 |0|Voltage|V|
