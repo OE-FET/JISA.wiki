@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/C2BAdPi.png"/></p>
+<p align="center"><img src="https://i.imgur.com/D4f3KIN.png"/></p>
 
 # Plots
 It is often the case that you will want to plot experimental measurements as they are being taken. To allow this, `JISA` provides the `Plot` class as part of its `GUI` package.
@@ -8,16 +8,29 @@ This offers a straight-forward means of creating, managing and displaying plots.
 ### Contents
 1. [Creating a Plot](#creating-a-plot)
 2. [Adding Data Manually](#adding-data-manually)
-3. [Adding Data from ResultTable Objects](#adding-data-from-resulttable-objects)
+3. [Live Plotting ResultTable Objects](#live-plotting-resulttable-objects)
+	* [Quick Plot](#quick-plot)
+	* [Plot with Custom Columns](#plot-with-custom-columns)
+	* [Multiple Series](#multiple-series)
+	* [Automatic Series](#automatic-series)
+	* [Filtered Series](#filtered-series)
+	* [Extra Parameters for  `plot.watchList(...)`](#extra-parameters-for-plotwatchlist)
+	* [Plotting Functions of Columns](#plotting-functions-of-columns)
 4. [Styling Series](#styling-series)
+	* [Changing Colours](#changing-colours)
+	* [Customising the Markers](#customising-the-markers)
+	* [Customising the Line](#customising-the-line)
 5. [Working with Large Data-Sets](#working-with-large-data-sets)
 6. [Controlling Plots](#controlling-plots)
-7. [Allowing User-Interaction](#allowing-user-interaction)
-8. [Plot Methods Reference](#plot-reference)
-9. [Series Methods Reference](#series-reference)
+	* [Axis Limits](#axis-limits)
+	* [Axis Scaling (Linear or Log)](#axis-scaling)
+	* [Point Ordering](#point-ordering)
+8. [Allowing User-Interaction](#allowing-user-interaction)
+9. [Plot Methods Reference](#plot-reference)
+10. [Series Methods Reference](#series-reference)
 
 ## Creating a Plot
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 The first this to do is to create a `Plot` object. This is easily done like so:
 
@@ -38,25 +51,47 @@ This will create a plot with the specified title and axis labels. If we now show
 myPlot.show();
 ```
 we will see the following window appear:
-![](https://i.imgur.com/rG8uJjP.png)
+![](https://i.imgur.com/ZO90XQy.png)
 
 ## Adding Data Manually
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 We can now start adding data. To do this, we need to first create a series to add data to like so:
 
 **Java**
 ```java
-Series mySeries = myPlot.createSeries("Name", Color.TEAL);
-```
-**Python**
-```python
-mySeries = myPlot.createSeries("Name", Color.TEAL)
+// Specify name and colour
+Series mySeries = myPlot.createSeries("Name", Colour.TEAL);
+
+// Let JISA decide the colour
+Series mySeries = myPlot.createSeries("Name");
+
+// Let JISA decide the name and colour
+Series mySeries = myPlot.createSeries();
 ```
 **Kotlin**
 ```kotlin
-var mySeries = myPlot.createSeries("Name", Color.TEAL)
+// Specify name and colour
+var mySeries = myPlot.createSeries("Name", Colour.TEAL)
+
+// Let JISA decide the colour
+var mySeries = myPlot.createSeries("Name")
+
+// Let JISA decide the name and colour
+var mySeries = myPlot.createSeries()
 ```
+**Python**
+```python
+# Specify name and colour
+mySeries = myPlot.createSeries("Name", Colour.TEAL);
+
+# Let JISA decide the colour
+mySeries = myPlot.createSeries("Name");
+
+# Let JISA decide the name and colour
+mySeries = myPlot.createSeries();
+```
+
 In the above example, we have created a series called "Name" that will appear as teal in colour. Now that we've done that, we can add data points to the series like so:
 ```java
 mySeries.addPoint(0, 10);
@@ -97,119 +132,304 @@ for (x in values) {
 ```
 ![](https://i.imgur.com/68XtLIu.png)
 
-## Adding Data from ResultTable Objects
-<p align="right"><a href="#plots">Top ↑</a></p>
+## Live Plotting ResultTable Objects
+<p align="right"><a href="#contents">Top ↑</a></p>
 
-You can create data series that automatically track the contents of a `ResultTable` using the `watchList(...)` methods.
+You can create data series that automatically track the contents of a `ResultTable` when using a `Plot`. There are several means of doing this, depending on what you are wanting to achieve. In general, this lets you:
+* Plot one columns of a `ResultTable` against another
+* Automatically split into separate series based on a column
+* Filter rows to plot based on a condition
+* Plot functions of column values
 
-To simply plot one column against another:
+### Quick Plot
+<p align="right"><a href="#contents">Top ↑</a></p>
 
-**Java**
+In the simplest case of wanting to plot the first two columns (ie column 0 on the x-axis, column 1 on the y-axis), then we can quickly achieve this by writing:
 ```java
-Plot plot = new Plot("Data", "Time [s]", "Voltage [V] / Current [A]");
+Plot plot = new Plot("Plot Title", rTable);
+```
+If `rTable` was the following:
+```java
+ResultTable rTable = new ResultList("Voltage", "Current");
+rTable.setUnits("V", "A");
+```
+then this will result in the x-axis being `"Voltage [V]"` and the y-axis being `"Current [A]"`, like so (after data is added to `rTable`):
 
-ResultTable list = new ResultList("Time", "Voltage", "Current");
-list.setUnits("s", "V", "A");
+![](https://i.imgur.com/J2WtCWQ.png)
 
-Series voltSeries = plot.watchList(list, 0, 1, "Voltage", Color.BLUE);
-Series currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE);
+This can also be achieved after a `Plot` has been instantiated the normal way by use of `watchList(...)`:
+```java
+Plot   plot       = new Plot("Plot Title", "Voltage [V]", "Current [A]");
+Series dataSeries = plot.watchList(rTable);
+```
 
-plot.show();
+This way you will get a `Series` object that represents the data series which can be used to style, configure and manage the series as shown in later sections.
+
+**Kotlin**
+```kotlin
+// Using constructor
+var quickPlot  = Plot("Plot Title", rTable)
+// Using watchList(...)
+var plot       = Plot("Plot Title", "Voltage [V]", "Current [A]")
+var dataSeries = plot.watchList(rTable)
 ```
 **Python**
 ```python
-plot = Plot("Data", "Time [s]", "Voltage [V] / Current [A]")
+quickPlot  = Plot("Plot Title", rTable)
 
-list = ResultList(["Time", "Voltage", "Current"])
-list.setUnits(["s", "V", "A"])
-
-voltSeries = plot.watchList(list, 0, 1, "Voltage", Color.BLUE)
-currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE)
-
-plot.show()
+plot       = Plot("Plot Title", "Voltage [V]", "Current [A]")
+dataSeries = plot.watchList(rTable)
 ```
+### Plot with Custom Columns
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+In this example we shall use the following `ResultTable`:
+```java
+ResultTable rTable = new ResultList("Voltage", "Current", "Power", "Time");
+rTable.setUnits("V", "A", "W", "s");
+```
+
+If you want to plot something other than the first two columns, you can simply  specify their indices like so:
+```java
+Plot plot = new Plot("Plot Title", rTable, 3, 2);
+```
+In this example we would be plotting column 3 on the x-axis and column 2 on the y-axis, ie `"Time [s]"` on x and `"Power [W]"` on y, like so:
+
+![](https://i.imgur.com/vzGTbEe.png)
+
+The same, but using `watchList(...)`:
+```java
+Plot   plot       = new Plot("Plot Title", "Time [s]", "Power [W]");
+Series dataSeries = plot.watchList(rTable, 3, 2);
+```
+
 **Kotlin**
 ```kotlin
-var plot = Plot("Data", "Time [s]", "Voltage [V] / Current [A]")
-
-var list = ResultList("Time", "Voltage", "Current")
-list.setUnits("s", "V", "A")
-
-var voltSeries = plot.watchList(list, 0, 1, "Voltage", Color.BLUE)
-var currSeries = plot.watchList(list, 0, 2, "Current", Color.ORANGE)
-
-plot.show()
-```
-
-In the above example, we have told it to plot column 0 (time) on the x-axis and column 1 (voltage) on the y-axis in the first series which we've called "Voltage" and set to appear as blue. Then we have told it to plot column 0 (time) on the x-axis and column 2 (current) on the y-axis for the second series which we've called "Current" and set to show as orange.
-
-Now, as data is added to our `ResultTable` object, the plot will automatically update like so:
-
-![](https://i.imgur.com/s2EWl7h.png)
-
-If you have data that you want to split into different series automatically by one of its columns you can do that too using the following `watchList` method:
-```java
-SeriesGroup group = plot.watchList(list, xColumn, yColumn, sColumn);
-```
-In this case `sColumn` is the column number to use to automatically split the data. For example:
-
-**Java**
-```java
-SeriesGroup group = plot.watchList(list, 0, 2, 1);
+// Using constructor
+var quickPlot  = Plot("Plot Title", rTable, 3, 2)
+// Using watchList(...)
+var plot       = Plot("Plot Title", "Time [s]", "Power [W]")
+var dataSeries = plot.watchList(rTable, 3, 2)
 ```
 **Python**
 ```python
-group = plot.watchList(list, 0, 2, 1)
+quickPlot  = Plot("Plot Title", rTable, 3, 2)
+
+plot       = Plot("Plot Title", "Time [s]", "Power [W]")
+dataSeries = plot.watchList(rTable, 3, 2)
 ```
+### Multiple Series
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+To plot multiple series on the same `Plot`, just use the `watchList` methods.
+
+**Java**
+```java
+Plot plot = new Plot("Plot Title", "Time [s]", "Values");
+
+Series voltage = plot.watchList(rTable, 3, 0); // 0 (V) vs 3 (t)
+Series current = plot.watchList(rTable, 3, 1); // 1 (I) vs 3 (t)
+Series power   = plot.watchList(rTable, 3, 2); // 2 (P) vs 3 (t)
+```
+![](https://i.imgur.com/erIEiDW.png)
+
 **Kotlin**
 ```kotlin
-var group = plot.watchList(list, 0, 2, 1)
-```
-This will plot Current against Time, split by Voltage, looking like:
+var plot = Plot("Plot Title", "Time [s]", "Values")
 
-![](https://i.imgur.com/C2BAdPi.png)
+var voltage = plot.watchList(rTable, 3, 0)
+var current = plot.watchList(rTable, 3, 1)
+var power   = plot.watchList(rTable, 3, 2)
+```
+**Python**
+```python
+plot = Plot("Plot Title", "Time [s]", "Values")
+
+voltage = plot.watchList(rTable, 3, 0)
+current = plot.watchList(rTable, 3, 1)
+power   = plot.watchList(rTable, 3, 2)
+```
+### Automatic series
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+If you have data that you want to split into different series automatically by one of its columns you can simply specify the column to split by like so:
+```java
+Plot plot = new Plot("Plot Title", rTable, xColumn, yColumn, sColumn);
+```
+For example if we have the following:
+```java
+ResultTable rTable = new ResultList("Voltage", "Current", "Gate Voltage");
+rTable.setUnits("V", "A", "V");
+```
+then it is likely that we will want to plot current vs voltage, split by gate voltage. To do this we would write:
+```java
+Plot plot = new Plot("Plot Title", rTable, 0, 1, 2);
+```
+or, to do it manually, you need to use `watchListSplit(...)`:
+```java
+Plot        plot       = new Plot("Plot Title", "Voltage [V]", "Current [A]");
+SeriesGroup autoSeries = plot.watchListSplit(rTable, 0, 1, 2);
+```
+This results in:
+![](https://i.imgur.com/D4f3KIN.png)
 
 It is important to note that the `SeriesGroup` object returned by this method contains each data series automatically created to contain the split data. It has all the same methods as a regular `Series` but will instead perform the relevant action on all series that it holds (as well as applying those settings to any series that are created within it in the future).
 
-You can define any of these `ResultTable` based series with a filter so that it only plots certain data-points:
+**Kotlin**
+```kotlin
+var quickPlot  = Plot("Plot Title", rTable, 0, 1, 2)
 
-**Java**
-```java
-Series series = plot.watchList(list, 0, 1, (r) -> r.get(2) < 5.0, "Name", Color.RED);
+var plot       = Plot("Plot Title", "Voltage [V]", "Current [A]")
+var autoSeries = plot.watchListSplit(rTable, 0, 1, 2)
 ```
 **Python**
 ```python
-series = plot.watchList(list, 0, 1, lambda r : r.get(2) < 5.0, "Name", Color.RED)
+quickPlot  = Plot("Plot Title", rTable, 0, 1, 2)
+
+plot       = Plot("Plot Title", "Voltage [V]", "Current [A]")
+autoSeries = plot.watchListSplit(rTable, 0, 1, 2)
 ```
+
+### Filtered Series
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can filter which rows from a `ResultTable` are plotted in any series created by `watchList(...)` by specifying a `Predicate`. As a reminder: a `Predicate` is essentially a test that will return `true` or `false` (specified using a lambda expression). In this case we want to specify a test that will return `true` for rows that we want and `false` for those that we don't.
+
+Let's say we have the following `ResultTable`:
+```java
+ResultTable rTable = new ResultList("Time", "Voltage", "Current");
+rTable.setUnits("s", "V", "A");
+```
+Now, let's say we want to plot current vs voltage, but only values recorded at a time greater than 5 seconds. In this case our predicate will look like:
+```java
+(r) -> r.get(0) > 5.0
+```
+In this lambda expression `r` is the individual row of the `ResultTable` that is being looked at (ie a `Result` object). We are then specifying that column 0 must be greater than 5.0 in value. Using this, we write:
+```java
+Series dataSeries = plot.watchList(rTable, 1, 2, (r) -> r.get(0) > 5.0);
+```
+Likewise, this can be done with automatically generated series too:
+```java
+SeriesGroup group = plot.watchList(rTable, 0, 1, 2, (r) -> r.get(3) == 50.0);
+```
+In this example, we have created a series group that will plot column 0 on x, 1 on y, split by 2, plotting only points where column 3 is equal to 50.0.
+
 **Kotlin**
 ```kotlin
-series = plot.watchList(list, 0, 1, {r -> r.get(2) < 5.0}, "Name", Color.RED)
+var dataSeries = plot.watchList(rTable, 1, 2, { r -> r.get(0) > 5.0 })
+var group      = plot.watchList(rTable, 0, 1, 2, { r -> r.get(3) == 50.0 })
 ```
-The above example will only include rows from the `ResultTable` where column 2 (current) is less than 5.0. To do the same, but with our auto-series splitting example:
+
+**Python**
+```python
+dataSeries = plot.watchList(rTable, 1, 2, lambda r: r.get(0) > 5.0)
+group      = plot.watchList(rTable, 0, 1, 2, lambda r: r.get(3) == 50.0)
+```
+
+### Extra Parameters for `plot.watchList(...)`
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can specify the name and colour of a series when creating it like so:
+```java
+Series series1 = plot.watchList(rTable, 0, 1, "Name", Colour.PURPLE);
+Series series2 = plot.watchList(rTable, 0, 1, (r) -> r.get(2) > 5.0, "Name", Colour.PURPLE);
+```
+Both the name and the colour can be changed later if desired. If you do not specify these, `JISA` will decide what they should be automatically. For names this is generally the title of the column plotted on the y-axis.
+
+For `watchListSplit(...)` you can specify the pattern to use for series names:
+```java
+SeriesGroup split = plot.watchListSplit(rTable, 0, 1, 2, "Gate = %.02f V");
+```
+
+### Plotting Functions of Columns
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+Often you will want to plot not just the raw value in a column, but some function of it or even multiple columns. To do this, you can specify lambda expressions instead of column numbers. This can be done for the x column, y column and even the split column. However, specifying this for one means you must do it this way for all of them.
+
+For example, if we have the following `ResultTable`:
+```java
+ResultTable rTable = new ResultList("Voltage", "Current", "Gate");
+```
+and we wanted to plot the absolute value of current on y and voltage on x, then we would write:
 
 **Java**
 ```java
-SeriesGroup group = plot.watchList(list, 0, 2, 1, (r) -> r.get(2) < 5.0);
-```
-**Python**
-```python
-group = plot.watchList(list, 0, 2, 1, lambda r : r.get(2) < 5.0)
+Series series = plot.watchList(
+    rTable, 
+    (r) -> r.get(0), 
+    (r) -> Math.abs(r.get(1))
+);
 ```
 **Kotlin**
 ```kotlin
-var group = plot.watchList(list, 0, 2, 1, {r -> r.get(2) < 5.0})
+var series = plot.watchList(
+    rTable,
+    { r -> r.get(0) },
+    { r -> Math.abs(r.get(1)) }
+)
 ```
+**Python**
+```python
+series = plot.watchList(
+    rTable,
+    lambda r: r.get(0),
+    lambda r: abs(r.get(1))
+)
+```
+For an auto-splitting series-group:
+
+**Java**
+```java
+SeriesGroup series = plot.watchListSplit(
+    rTable,
+    (r) -> r.get(0),             // x-axis
+    (r) -> Math.abs(r.get(1)),   // y-axis
+    (r) -> r.get(2)              // Split
+);
+```
+**Kotlin**
+```kotlin
+var series = plot.watchListSplit(
+    rTable,
+    { r -> r.get(0) },
+    { r -> Math.abs(r.get(1)) },
+    { r -> r.get(2) }
+)
+```
+**Python**
+```python
+series = plot.watchListSplit(
+    rTable,
+    lambda r: r.get(0),
+    lambda r: abs(r.get(1)),
+    lambda r: r.get(2)
+)
+```
+
 ## Styling Series
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
-Now that we have a data series, in the form of a `Series` object, we can customise how it looks somewhat. For example, to change its colour use:
+Now that we have a data series, in the form of a `Series` object, we can customise how it looks somewhat. Specifically we can:
+* Change its colour
+* Show/hide its markers
+* Change its marker shape
+* Change the line width
+* Hide the line entirely
+
+### Changing Colours
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+To change the colour of a series, use `setColour(...)` like so:
 ```java
-mySeries.setColour(Color.PURPLE);
+mySeries.setColour(Colour.PURPLE);
 ```
 
 ![](https://i.imgur.com/kj9pu7g.png)
 
-We can also hide the data point markers like so:
+### Customising the Markers
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+We can hide the data point markers like so:
 ```java
 mySeries.showMarkers(false);
 ```
@@ -238,6 +458,9 @@ mySeries.setMarkerShape(Series.Shape.STAR, 8.0);
 
 ![](https://i.imgur.com/UthyUUb.png)
 
+### Customising the Line
+<p align="right"><a href="#contents">Top ↑</a></p>
+
 You can alter the line width using:
 ```java
 mySeries.setLineWidth(15.0);
@@ -245,7 +468,7 @@ mySeries.setLineWidth(15.0);
 
 ![](https://i.imgur.com/9UF0YRX.png)
 
-You can set the width to 0:
+You can set the width to 0 to hide the line:
 ```java
 mySeries.setLineWidth(0.0);
 ```
@@ -253,7 +476,7 @@ mySeries.setLineWidth(0.0);
 ![](https://i.imgur.com/0dH0fhh.png)
 
 ## Working with Large Data-Sets
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 When working with large amounts of data (ie thousands, tens of thousands, depending on your hardware), there are several problems you could walk into.
 1. The data itself taking up too much memory
@@ -282,9 +505,17 @@ series.setXAutoRemove(52.6);
 This will remove points that are more than 52.6 away from the greatest x value.
 
 ## Controlling Plots
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
-You can control the plot in multiple ways. For example, you can control the limits on each axis like so:
+There are several ways of controlling the plot. These controls relate to things pertinent to the entire plot, not just a single series. These include:
+* Axis limits
+* Using logarithmic or linear scaling
+* How lines are drawn
+* 
+### Axis Limits
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can manually set the limits on each axis like so:
 ```java
 myPlot.setXLimits(min, max);
 myPlot.setYLimits(min, max);
@@ -301,8 +532,56 @@ myPlot.setYAutoTrack(range);
 ```
 this will cause the limits to automatically adjust to view only points within the given range of the largest value point in that axis. For example, if you are displaying a temperature log and set the range to 1 hour, then the plot will focus on the last 1 hours worth of data.
 
+### Axis Scaling
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can change the scale either of the axes use (linear or logarithmic) by use of `setXAxisType(...)`/`setYAxisType(...)` like so:
+```java
+myPlot.setXAxisType(Plot.AxisType.LINEAR);      // Default
+myPlot.setXAxisType(Plot.AxisType.LOGARITHMIC); // Log scale
+
+myPlot.setYAxisType(Plot.AxisType.LINEAR);      // Default
+myPlot.setYAxisType(Plot.AxisType.LOGARITHMIC); // Log scale
+```
+
+For example, plotting `y = exp(x)`:
+
+![](https://i.imgur.com/quryVSE.png)
+
+### Point Ordering
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+By default, points added to data series will be ordered by their value on the x-axis. If we were to try and plot a circle like so:
+```java
+Series data = myPlot.createSeries("Circle");
+
+for (double t : Util.makeLinearArray(0, 2*Math.PI, 25)) {
+    data,addPoint(Math.cos(t), Math.sin(t));
+}
+
+myPlot.show();
+```
+the lines joining the points will be determined by their order on the x-axis, causing it to be drawn like so:
+
+![](https://i.imgur.com/8f0Cm7N.png)
+
+To change this so that the lines connect the dots in the order that they were added, we need to use the `setPointOrdering(...)` method like so:
+```java
+myPlot.setPointOrdering(Plot.Sort.ORDER_ADDED);
+```
+which will result in:
+
+![](https://i.imgur.com/gYEAJ1R.png)
+
+All available options are:
+```java
+myPlot.setPointOrdering(Plot.Sort.X_AXIS);      // by x-axis value (default)
+myPlot.setPointOrdering(Plot.Sort.Y_AXIS);      // by y-axis value
+myPlot.setPointOrdering(Plot.Sort.ORDER_ADDED); // by order added
+```
+
 ## Allowing User-Interaction
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 You can give the user some control over the plot by enabling the toolbar. This is done with the method:
 ```java
@@ -333,7 +612,7 @@ myPlot.setDragMode(); // Drag
 myPlot.setZoomMode(); // Zoom
 ```
 ## Plot Reference
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 *NB: Arguments shown in square brackets ([...]) are optional*
 <table>
@@ -567,7 +846,7 @@ Sets the y-axis to automatically adjust limits to only show data points with the
 </table>
 
 ## Series Reference
-<p align="right"><a href="#plots">Top ↑</a></p>
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 *NB: Arguments shown in square brackets ([...]) are optional*
 <table>
