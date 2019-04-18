@@ -511,7 +511,7 @@ There are several ways of controlling the plot. These controls relate to things 
 * Axis limits
 * Using logarithmic or linear scaling
 * How lines are drawn
-* 
+
 ### Axis Limits
 <p align="right"><a href="#contents">Top ↑</a></p>
 
