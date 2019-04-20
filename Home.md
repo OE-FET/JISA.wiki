@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/u2BR61T.png"/></p>
+<p align="center"><img src="https://i.imgur.com/4nxCtgl.png"/></p>
 
 # JISA Wiki
 Welcome to the wiki for `JISA`!
@@ -18,7 +18,7 @@ C++     | Can be compiled to java byte-code by use of gcc-bridge
 ## GUI Building
 `JISA` provides a suite of GUI elements that you can piece together to create simple GUIs to control your experiment. They are easy to use for simple tasks but also allow you to do more complex things with them, offering a scale of simplicity and complexity to suit both your needs and ability.
 
-![https://i.imgur.com/ulxcwsw.png](https://i.imgur.com/ulxcwsw.png)
+![https://i.imgur.com/EV394pd.png](https://i.imgur.com/EV394pd.png)
 
 [See More](./GUI-Elements)
 
