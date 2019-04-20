@@ -1,115 +1,90 @@
-# JISA - VISA-based experiment toolkit implemented in Java
-Welcome to the JISA wiki! Very modern, wouldn't you say?
+<p align="center"><img src="https://i.imgur.com/4nxCtgl.png"/></p>
 
-Keep in mind that this wiki is a work-in-progress and parts of it may be slightly out of date.
+# JISA Wiki
+Welcome to the wiki for `JISA`!
 
-## What is JISA?
-JISA is a Java libary that I originally designed because I really really really did not want to use LabView. It is largely comprised of three parts:
-1. Standardised Instrument control via VISA
-2. Dealing with experimental data
-3. Creating simple GUIs to control and observe experiments
+`JISA` is a library written in Java, intended to be used as a means of creating experimental control systems for common laboratory instrumentation. Whilst it is written in Java, it can be used in any language that can run on the JVM (which is just about anything). For example:
+
+Language|How
+--------|---
+Java    | `Java.isJava() == true`
+Kotlin  | Designed to compile to java byte-code (thus fully inter-operable with Java)
+Python  | By running on the Jython interpreter (which is written in Java)
+Ruby    | By running on the jRuby interpreter (which is written in Java)
+MATLAB  | MATLAB is written in Java
+C++     | Can be compiled to java byte-code by use of gcc-bridge
+
+
+## GUI Building
+`JISA` provides a suite of GUI elements that you can piece together to create simple GUIs to control your experiment. They are easy to use for simple tasks but also allow you to do more complex things with them, offering a scale of simplicity and complexity to suit both your needs and ability.
+
+![https://i.imgur.com/ulxcwsw.png](https://i.imgur.com/ulxcwsw.png)
+
+[See More](./GUI-Elements)
 
 ## Instrument Control
-The guiding principle behind the instrument control is to provide a common interface for each type of device, with the code underneath bridging the gap between what the user sees and what the instrument itself requires.
+Connecting to instruments is easy with `JISA`. All you need to know is:
 
-As an example, despite Keithley 236 and 2450 SMUs being wildly different from each other in how they are remotely controlled, JISA presents them to the user in a standard manner, effectively "translating" standard function calls by the user into the different underlying command structure used by the different devices.
+1. The name of the driver class for your instrument
+2. How your instrument is connected
 
-```java
-SMU smu1 = new K2450(new GPIBAddress(0, 15));
-SMU smu2 = new K236(new GPIBAddress(0, 16));
-
-smu1.setVoltage(5.0);
-smu2.setVoltage(5.0);
-
-smu1.turnOn();
-smu2.turnOn();
-
-double current1 = smu1.getCurrent();
-double current2 = smu2.getCurrent();
-
-// Sweep voltage from 0 V to 10 V in 5 steps and then back again 
-// with a 500 ms delay each time
-IVPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
-IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+For example, if we have a Keithley 2400 connected via GPIB (board 0, address 12), then the driver class is `K2400` and the address is `GPIBAddress(0,12)`. Thus, in Kotlin, we would write:
+```kotlin
+var smu = K2400(GPIBAddress(0,12))
 ```
+Now, the variable `smu` is an object that represents our connection to the Keithley 2400, letting us do things like:
+```kotlin
+smu.setVoltage(5.0)          // Set to source 5 V
+smu.setIntegrationTime(0.2)  // Set integration time to 0.2 s
+smu.setCurrentLimit(30e-3)   // Limit current to 30 mA
+smu.useAutoRanging()         // Use auto-ranging for voltage and current
+smu.turnOn()                 // Enable output
+```
+If we were to use a different SMU, the code remains the same. All that changes is which driver class we use. For example if we use a Keithley 236 instead:
+```kotlin
+var smu = K236(GPIBAddress(0,12))
 
-In the example above, we have told both the K2450 and K236 to source 5 V and measure the resulting current before performing linear sweeps in voltage from 0 V to 10 V in 5 steps. This is done using identical method calls on both despite the fact that the K236 and K2450 will implement these actions using fundamentally different approaches.
+smu.setVoltage(5.0)          // Set to source 5 V
+smu.setIntegrationTime(0.2)  // Set integration time to 0.2 s
+smu.setCurrentLimit(30e-3)   // Limit current to 30 mA
+smu.useAutoRanging()         // Use auto-ranging for voltage and current
+smu.turnOn()                 // Enable output
+```
+This is why the instrument control is called "standardised": the way you use the same "type" of instrument is the same regardless of make and/or model (despite what actually has to happen "under the hood" being completely different).
 
-The same applies for all other types of device implemented so far, including lock-in amplifiers and DC power supplies.
+[See More](./Instrument-Basics)
 
-## Handling Results
-JISA provides a class called ``ResultList`` designed to encapsulate experimental data generated using the instrument control structures. This provides a quick way to record data and then export it as a CSV file, MATLAB script or even an ASCII table.
+## Data Handling
+Storing and using experimental data is a must for any experimental control system. To this end, `JISA` provides the `ResultList` and `ResultTable` classes. For example:
+```kotlin
+var results = ResultList(Col("Voltage", "V"), Col("Current", "A"))
+```
+will define a "table of results" with two columns: "Voltage [V]" and "Current [A]", like so:
 
-```java
-ResultList results = new ResultList("Voltage", "Current");
-results.setUnits("V", "A");
+Voltage [V] | Current [A]
+------------|------------
+............|............
+............|............
+............|............
 
-SMU smu = new K2450(new SerialAddress(5));
+We can then add data to it, one row at a time, like so:
+```kotlin
+results.addData(voltageValue, currentValue)
+```
+For example, if we were to sweep voltage on an SMU:
+```kotlin
+val smu     = K2400(GPIBAddress(0,12))
+val results = ResultList(Col("Voltage", "V"), Col("Current", "A"))
 
-smu.turnOn();
-
-for (double v = 0; v <= 20; v += 2) {
-
-    smu.setVoltage(v);
-    results.addData(smu.getVoltage(), smu.getCurrent());
-
+smu.turnOn()
+for (v in 0..60) {
+    smu.setVoltage(v)
+    results.addData(smu.getVoltage(), smu.getCurrent())
 }
+smu.turnOff()
 
-results.output("/path/to/file.csv");
-results.outputMATLAB("/path/to/file.m", "V", "I");
-results.outputTable();
+results.output("data.csv");
 ```
+Then as we can see, this can be easily output as a CSV file by use of `results.output(...)`.
 
-```
-+=============+=============+
-| Voltage [V] | Current [A] |
-+=============+=============+
-| 0.000000    | 0.000000    |
-+-------------+-------------+
-| 2.000000    | 10.000000   |
-+-------------+-------------+
-| 4.000000    | 20.000000   |
-+-------------+-------------+
-| 6.000000    | 30.000000   |
-+-------------+-------------+
-| 8.000000    | 40.000000   |
-+-------------+-------------+
-| 10.000000   | 50.000000   |
-+-------------+-------------+
-| 12.000000   | 60.000000   |
-+-------------+-------------+
-| 14.000000   | 70.000000   |
-+-------------+-------------+
-| 16.000000   | 80.000000   |
-+-------------+-------------+
-| 18.000000   | 90.000000   |
-+-------------+-------------+
-| 20.000000   | 100.000000  |
-+-------------+-------------+
-```
-
-## GUI Elements
-JISA provides some basic GUI components, allowing you to piece them together to create a user-friendly front-end to control and/or observe your experiment. Most significantly including elements that will display the contents of a ``ResultList`` object in real-time to the user.
-
-```java
-ResultList results = new ResultList("Voltage", "Current");
-results.setUnits("V", "A");
-
-// Creates a plot and tells it to watch our ResultList "results"
-Plot plot = new Plot("I-V plot", results);
-plot.show();
-
-SMU smu = new K2450(new SerialAddress(5));
-
-smu.turnOn();
-
-for (double v = 0; v <= 20; v += 2) {
-
-    smu.setVoltage(v);
-    results.addData(smu.getVoltage(), smu.getCurrent());
-
-}
-```
-![Plot Window](https://i.imgur.com/PPgdyCa.png)
-
-As mentioned, these GUI elements work in real-time, so every time a new data point gets added to ``results``, the plot will update (with a nifty animation too!)
+[See More](./Result-Handling)
