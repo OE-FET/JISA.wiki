@@ -1,5 +1,3 @@
-
-
 <p align="center"><img src="https://i.imgur.com/3v8FhZz.png"/></p>
 
 # Using Kotlin
@@ -37,7 +35,13 @@ IDEA has Kotlin support built-in (since JetBrains are the people who originally 
 
 ![](https://i.imgur.com/oDMekTG.png)
 
-Then go ahead and create your project. As usual, you need to copy the `JISA.jar` file over into your project and add it as a library. You can then create a Kotlin file by right-clickin on the `src` folder then selecting `New` > `Kotlin File/Class`
+Then go ahead and create your project. As usual, you need to copy the `JISA.jar` file over into your project and add it as a library.
+
+![](https://i.imgur.com/8xig1UE.png)
+
+![](https://i.imgur.com/P79tTjd.png)
+
+You can then create a Kotlin file by right-clickin on the `src` folder then selecting `New` > `Kotlin File/Class`
 
 ## Kotlin Basics
 Kotlin is very similar to both Python and Java. Let's run over the basics.
@@ -68,13 +72,13 @@ fun main() {
 ```
 As mentioned, if you want to specify the type you do so like this:
 ```kotlin
-var myVariable : Int       = 12
-var otherVariable : String = "This is a string!"
+var myVariable: Int       = 12
+var otherVariable: String = "This is a string!"
 ```
 If you declare a variable outside a function, then it becomes a global variable
 ```kotlin
-var myVar1 : Int    = 0
-var myVar2 : String = ""
+var myVar1: Int    = 0
+var myVar2: String = ""
 
 fun main() {
     myVar1 = 16
@@ -119,8 +123,16 @@ fun main() {
 }
 ```
 
+If you variable isn't going to be re-assigned at any point, you can use `val` instead of `var` to tell the compiler that it's effectively constant like so:
+```kotlin
+val myValue = 5.0
+```
+
 ### Objects and Imports
-Objects are treated the same a variables. The main difference compared to Java is that you no-longer use the `new` keyword when instantiating an object (just like with Python).
+Objects are treated the same a variables. The main difference compared to Java is that you no-longer use the `new` keyword when instantiating an object (just like with Python):
+```kotlin
+val myObject = ClassName(arg1, arg2, arg3, ...)
+```
 
 When using a class, you need to import it just like in Java and Python, by use of an `import` statement at the top of your file like so:
 ```kotlin
@@ -130,11 +142,11 @@ import JISA.Util
 
 fun main() {
 
-    var smu = K2450(GPIBAddress(0,20))
+    val smu = K2450(GPIBAddress(0,20))
     smu.turnOn()
     smu.setVoltage(5.0)
     Util.sleep(500)
-    var current = smu.getCurrent()
+    val current = smu.getCurrent()
     smu.turnOff()
     println("A current of $current Amps flows under 5 Volts")
 
@@ -150,12 +162,12 @@ import JISA.Devices.*
 
 fun main() {
 
-    var smu = K2450(GPIBAddress(0,20))
+    val smu = K2450(GPIBAddress(0,20))
 
     smu.setVoltage(5.0)
     
-    var voltage = smu.getVoltage()
-    var current = smu.getCurrent()
+    val voltage = smu.getVoltage()
+    val current = smu.getCurrent()
 
 }
 ```
@@ -166,12 +178,12 @@ import JISA.Devices.*
 
 fun main() {
 
-    var smu = K2450(GPIBAddress(0,20))
+    val smu = K2450(GPIBAddress(0,20))
 
     smu.voltage = 5.0
     
-    var voltage = smu.voltage
-    var current = smu.current
+    val voltage = smu.voltage
+    val current = smu.current
 
 }
 ```
@@ -183,9 +195,9 @@ import JISA.GUI.*
 
 fun main() {
 
-    var plot  = Plot("Title", "X", "Y")
-    var table = Table("Title")
-    var grid  = Grid("Title", plot, table)
+    val plot  = Plot("Title", "X", "Y")
+    val table = Table("Title")
+    val grid  = Grid("Title", plot, table)
 
     // run function onClick() when button is clicked
     grid.addToolbarButton("Click Me!", ::onClick)
@@ -199,7 +211,63 @@ fun onClick() {
     GUI.infoAlert("Clicked", "Button Clicked", "You clicked the button. Well done.")
 }
 ```
+## Nifty things that are nifty
 
+### Simplifying Structures
+
+Kotlin has a lot of structures designed to simplify your code. For example, if you have an object:
+```kotlin
+val smu = K2450(GPIBAddress(0,20))
+```
+and you wish to call multiple methods on it in a row, you can use a `run { ... }` block like so:
+```kotlin
+smu.run {
+    setVoltage(5.0)
+    setVoltageRange(15.0)
+    setCurrentLimit(50e-3)
+    turnOn()
+}
+```
+You can do this directly after instantiation by use of `apply { ... } ` like so:
+```kotlin
+val grid = Grid("Name", 2).apply { setGrowth(false, false); }
+```
+
+### Lambda Expressions
+
+Lambdas in Kotlin look similar to those in Java with one key difference, the `{ ... }` goes on the outside. For example, the following in Java:
+```java
+(arg1, arg2) -> { // code here }
+```
+in Kotlin would be:
+```kotlin
+{ arg1, arg2 -> // code here }
+```
+
+If you are specifying a lambda that takes only one argument you can simply refer to it as `it` without having to specify any arguments. For example, specifying a `Predicate` for filtering rows to plot from a `ResultTable`:
+```kotlin
+// Only plot rows where column 2 is greater than 5
+plot.watchList(rTable, 0, 1, {it.get(2) > 5.0})
+```
+which is the same as:
+```kotlin
+// Only plot rows where column 2 is greater than 5
+plot.watchList(rTable, 0, 1, {r -> r.get(2) > 5.0})
+```
+Also, if the last argument of a method call is a lambda, Kotlin lets you specify it outside the method brackets. For example:
+```kotlin
+grid.addToolbarButton("Click Me!", {
+    println("Button clicked!")
+    GUI.infoAlert("Clicked", "Button Clicked", "You clicked it!")
+})
+```
+can be written as:
+```kotlin
+grid.addToolbarButton("Click Me!") {
+    println("Button clicked!")
+    GUI.infoAlert("Clicked", "Button Clicked", "You clicked it!")
+}
+```
 ## Full Example using GUI Elements
 ```kotlin
 import JISA.GUI.*
@@ -211,16 +279,16 @@ import javafx.scene.paint.Color
 import kotlin.system.exitProcess
 
 // Try to connect to SMU
-var smu = connect()
+val smu = connect()
 
 // Create GUI elements
-var results = ResultList("Voltage", "Current")
-var params  = Fields("Parameters")
-var minV    = params.addDoubleField("Start [V]")
-var maxV    = params.addDoubleField("Stop [V]")
-var numV    = params.addIntegerField("No. Steps")
-var plot    = Plot("Plot of Results", "Voltage [V]", "Current [A]")
-var grid    = Grid("Sweep Program", params, plot)
+val results = ResultList("Voltage", "Current")
+val params  = Fields("Parameters")
+val minV    = params.addDoubleField("Start [V]")
+val maxV    = params.addDoubleField("Stop [V]")
+val numV    = params.addIntegerField("No. Steps")
+val plot    = Plot("Plot of Results", "Voltage [V]", "Current [A]")
+val grid    = Grid("Sweep Program", params, plot)
 
 fun connect() : SMU {
 
@@ -252,7 +320,7 @@ fun doMeasurement() {
 
     smu.turnOff()
 
-    var voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get())
+    val voltages = Util.makeLinearArray(minV.get(), maxV.get(), numV.get())
 
     // Make sure we start at the first voltage value
     smu.setVoltage(voltages[0])
