@@ -37,7 +37,7 @@ Now, the variable `smu` is an object that represents our connection to the Keith
 smu.setVoltage(5.0)          // Set to source 5 V
 smu.setIntegrationTime(0.2)  // Set integration time to 0.2 s
 smu.setCurrentLimit(30e-3)   // Limit current to 30 mA
-smu.useAutoRanging()         // Use auto-ranging for voltage and current
+smu.useAutoRanges()          // Use auto-ranging for voltage and current
 smu.turnOn()                 // Enable output
 ```
 If we were to use a different SMU, the code remains the same. All that changes is which driver class we use. For example if we use a Keithley 236 instead:
@@ -47,7 +47,7 @@ var smu = K236(GPIBAddress(0,12))
 smu.setVoltage(5.0)          // Set to source 5 V
 smu.setIntegrationTime(0.2)  // Set integration time to 0.2 s
 smu.setCurrentLimit(30e-3)   // Limit current to 30 mA
-smu.useAutoRanging()         // Use auto-ranging for voltage and current
+smu.useAutoRanges()          // Use auto-ranging for voltage and current
 smu.turnOn()                 // Enable output
 ```
 This is why the instrument control is called "standardised": the way you use the same "type" of instrument is the same regardless of make and/or model (despite what actually has to happen "under the hood" being completely different).
