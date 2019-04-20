@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/4nxCtgl.png"/></p>
+<p align="center"><img src="https://i.imgur.com/u2BR61T.png"/></p>
 
 # JISA Wiki
 Welcome to the wiki for `JISA`!
