@@ -11,12 +11,14 @@ How you do this will depend on your operating system.
 ### 1.1 Windows
 For Windows users the easiest method will probably be to download this handily packaged openJDK installer from here:
 
-https://github.com/ojdkbuild/ojdkbuild/releases/download/10.0.2-1/java-10-openjdk-10.0.2-1.b13.ojdkbuild.windows.x86_64.msi
+https://github.com/ojdkbuild/ojdkbuild/releases/download/1.8.0.201-1/java-1.8.0-openjdk-1.8.0.201-1.b09.ojdkbuild.windows.x86_64.msi
+
+**Make sure that if there's an option to install "JavaFX", that it is enabled.**
 
 ### 1.2 MacOS
 Mac users will probably find that using Oracle's verion is easiest:
 
-http://download.oracle.com/otn-pub/java/jdk/10.0.2+13/19aef61b38124481863b1413dce1855f/jdk-10.0.2_osx-x64_bin.dmg
+https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
 ### 1.3 Linux
 Linux users will either have a JDK installed already (for example, this is the case on Fedora installations), or will simply need to install it via their package manager. If you are using openJDK instead of Oracle's JDK (most likely the case on linux) then make sure to remember to install `openjfx` as well (otherwise the GUI stuff won't work).
@@ -27,13 +29,13 @@ sudo apt install openjdk-8-jdk openjfx
 ```
 Note that there's some weird shenanigans with openjdk versions greater than 8 and JavaFX on linux. JavaFX is meant to be included in java JDKs by default but for some reason it is not on linux and the version of JavaFX in most package managers is for Java 8.
 
-If you'd rather use Java 10, you can install Oracle's JDK which will come with JavaFX by default. 
+If you'd rather use Oracle's implementation (which will come with JavaFX by default) then you can do the following for debian-based distros:
 
 **For Ubuntu/Ubuntu-Based Users**:
 ```
-sudo add-apt-repository ppa:linuxuprising/java
+sudo add-apt-repository ppa:webupd8team/java
 sudo apt update
-sudo apt install oracle-java10-installer
+sudo apt install oracle-java8-installer
 ```
 ## 2. Drivers
 `JISA` can use multiple different harware-level drivers to provide its instrument control features. The idea of VISA is to provide an umbrella API that covers all the commonly used communication protocol libraries (such as GPIB, COM ports, USB-TMC, etc) through one standard interface.
