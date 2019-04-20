@@ -1,3 +1,4 @@
+
 <p align="center"><img src="https://raw.githubusercontent.com/OE-FET/JISA/master/wiki.svg"/></p>
 
 # JISA Wiki
@@ -16,7 +17,7 @@ C++     | Can be compiled to java byte-code by use of gcc-bridge
 
 
 ## GUI Building
-`JISA` provides a suite of GUI elements that you can piece together to create simple GUIs to control your experiment. They are easy to use for simple tasks but also allow you to do more complex things with them, offering a scale of simplicity and complexity to suit both your needs and ability.
+`JISA` provides a suite of pre-made GUI elements that you can piece together to create simple GUIs to control your experiment. They are easy to use for simple tasks but also allow you to do more complex things with them, offering a scale of simplicity and complexity to suit both your needs and ability.
 
 ![https://i.imgur.com/EV394pd.png](https://i.imgur.com/EV394pd.png)
 
