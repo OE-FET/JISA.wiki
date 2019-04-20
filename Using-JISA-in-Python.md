@@ -72,10 +72,9 @@ print("A current of %e A flows under 5.0 V" % current)
 ```
 IDEA will allow you to automatically import these classes by pressing `CTRL` + `ENTER` after writing their names which can help if you struggle to remember which part of the `JISA` package a class is found.
 
-You will likely want to import some other Java classes such as `Color` and `Math` like so:
+You will likely want to import some other Java classes such as `Math` like so:
 ```python
 from java.lang          import Math  # High precision maths functions
-from javafx.scene.paint import Color # Colours for plots
 ```
 Here's some example code to sweep an SMU in voltage and record current:
 ```python
@@ -128,20 +127,17 @@ quit()
 For example, we can make a plot-based temperature logger:
 ```python
 # Import JISA classes
-from JISA.GUI           import GUI, Plot
+from JISA.GUI           import GUI, Plot, Colour
 from JISA.Devices       import LS336
 from JISA.Addresses     import SerialAddress
 from JISA               import Util
-
-# Needed to define plot colours
-from javafx.scene.paint import Color
 
 # Connect to temperature controller
 tc   = LS336(SerialAddress(4))
 
 # Create the plot and series
 plot = Plot("Temperature Log", "Time [s]", "Temperature [K]")
-data = plot.createSeries("Log", Color.ORANGE)
+data = plot.createSeries("Log", Colour.ORANGE)
 
 # Program will terminate when plot is closed
 plot.setExitOnClose(True)
@@ -198,10 +194,9 @@ from JISA            import Util
 from JISA.Addresses  import TCPIPAddress
 from JISA.Devices    import K2600B
 from JISA.Experiment import ResultList
-from JISA.GUI        import GUI, Plot, Table, Fields, Grid
+from JISA.GUI        import GUI, Plot, Table, Fields, Grid, Colour
 
 # Useful java classes for JISA
-from javafx.scene.paint import Color; # Used for plot colours
 from java.lang          import Exception;
 
 smu     = None
@@ -245,7 +240,7 @@ def main():
 
     # Create plot and make it plot current vs voltage in red
     plot = Plot("Plot of Results", "Voltage [V]", "Current [V]")
-    plot.watchList(results, 0, 1, "Sweep", Color.RED)
+    plot.watchList(results, 0, 1, "Sweep", Colour.RED)
 
     # Create parameter inputs
     params = Fields("Parameters")
@@ -386,6 +381,7 @@ for element in elements:
 will result in the same. As you can see the syntax is very similar, with the `:` in Java being substituted for `in` (and of course the variable typing in Java not being present in Python).
 
 However, if you are after a more traditional for-loop you may run into issues. If you are simply iterating over integers then you can use the `range(...)` method to generate an array of integers to iterate over. However, for the more complex `for` structures as demonstrated with the `String`, you will probably have to make use of a `while` loop instead.
+
 ### Lambda Expressions
 For structures that require you to specify code to run (for example, adding a toolbar button to a `Grid`), you use a lambda expression in Java. In Python you do the same, except that Python's implementation of Lambdas is not a flexible. Specifically, they can only contain one line and use a slightly different syntax.
 
