@@ -21,6 +21,10 @@ Creating a `Grid` element, just like all others, is done by instantiating a `Gri
 ```java
 Grid grid = new Grid("Title");
 ```
+**Kotlin**
+```kotlin
+var grid = Grid("Title")
+```
 **Python**
 ```python
 grid = Grid("Title")
@@ -48,6 +52,17 @@ grid.addAll(plot, table);
 
 grid.show();
 ```
+**Kotlin**
+```kotlin
+var grid  = Grid("Title")
+var plot  = Plot("Plot Title", "X", "Y")
+var table = Table("Table Title")
+
+grid.add(plot)
+grid.add(table)
+// == or ==
+grid.addAll(plot, table)
+```
 **Python**
 ```python
 grid  = Grid("Title")
@@ -69,6 +84,13 @@ Plot  plot  = new Plot("Plot", "X", "Y");
 Table table = new Table("Table");
 Grid  grid  = new Grid("Title", plot, table);
 grid.show();
+```
+**Kotlin**
+```kotlin
+var plot  = Plot("Plot", "X", "Y")
+var table = Table("Table")
+var grid  = Grid("Title", plot, table)
+grid.show()
 ```
 **Python**
 ```python
@@ -108,6 +130,21 @@ grid.setNumColumns(2);
 ```
 
 ![](https://i.imgur.com/m9zdd01.png)
+
+You can also specify the number of columns as part of the constructor:
+
+**Java**
+```java
+Grid grid = new Grid("Title", 2, plot, table);
+```
+**Kotlin**
+```kotlin
+var grid = Grid("Title", 2, plot, table)
+```
+**Python**
+```python
+grid = Grid("Title", 2, [plot, table])
+```
 
 ## Element Sizing
 <p align="right"><a href="#grids">Top ↑</a></p>
@@ -152,17 +189,28 @@ If you want to create a layout where one row has more columns than another, then
 Fields params1 = new Fields("Element 1");
 Fields params2 = new Fields("Element 2");
 Fields params3 = new Fields("Element 3");
-Grid   row1    = new Grid("", params1, params2, params3);
+Grid   row1    = new Grid("", 3, params1, params2, params3);
 
 Plot   plot1   = new Plot("Element 4", "X", "Y");
 Plot   plot2   = new Plot("Element 5", "X", "Y");
-Grid   row2    = new Grid("", plot1, plot2);
+Grid   row2    = new Grid("", 2, plot1, plot2);
 
-row1.setNumColumns(3);
-row2.setNumColumns(2);
+Grid   grid    = new Grid("Main Window", 1, row1, row2);
 
-Grid grid = new Grid("Main Window", row1, row2);
-grid.setNumColumns(1);
+grid.show();
+```
+**Kotlin**
+```kotlin
+val params1 = Fields("Element 1");
+val params2 = Fields("Element 2");
+val params3 = Fields("Element 3");
+val row1    = Grid("", 3, params1, params2, params3);
+
+val plot1   = Plot("Element 4", "X", "Y");
+val plot2   = Plot("Element 5", "X", "Y");
+val row2    = Grid("", 2, plot1, plot2);
+
+val grid    = Grid("Main Window", 1, row1, row2);
 
 grid.show();
 ```
@@ -171,17 +219,13 @@ grid.show();
 params1 = Fields("Element 1")
 params2 = Fields("Element 2")
 params3 = Fields("Element 3")
-row1    = Grid("", [params1, params2, params3])
+row1    = Grid("", 3, [params1, params2, params3])
 
 plot1   = Plot("Element 4", "X", "Y")
 plot2   = Plot("Element 5", "X", "Y")
-row2    = Grid("", [plot1, plot2])
+row2    = Grid("", 2, [plot1, plot2])
 
-row1.setNumColumns(3)
-row2.setNumColumns(2)
-
-grid = Grid("Main Window", [row1, row2])
-grid.setNumColumns(1)
+grid    = Grid("Main Window", 1, [row1, row2])
 
 grid.show()
 ```
@@ -217,11 +261,30 @@ public class Main {
 
 }
 ```
+**Kotlin, using lambda expression**
+```kotlin
+grid.addToolbarButton("Click Me") {
+    println("Clicked!")
+    GUI.infoAlert("Clicked", "Button Clicked", "The button was clicked!")
+}
+```
+**Kotlin using method reference**
+```kotlin
+fun main() {
+    ...
+    grid.addToolbarButton("Click Me", ::clicked)
+}
+
+fun clicked() {
+    println("Clicked!")
+    GUI.infoAlert("Clicked", "Button Clicked", "The button was clicked!")
+}
+```
 **Python, using method reference**
 ```python
 def clicked():
     print("Clicked!")
-    GUI.infoAlert("Clicked", "Button Clicked", "The buttons was clicked!")
+    GUI.infoAlert("Clicked", "Button Clicked", "The button was clicked!")
 
 def main():
     ...
