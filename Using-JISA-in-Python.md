@@ -70,7 +70,7 @@ current = smu.getCurrent()
 smu.turnOff()
 print("A current of %e A flows under 5.0 V" % current)
 ```
-IDEA will allow you to automatically import these classes by pressing `CTRL` + `ENTER` after writing their names which can help if you struggle to remember which part of the `JISA` package a class is found.
+IDEA will allow you to automatically import these classes by pressing `ALT` + `ENTER` after writing their names which can help if you struggle to remember which part of the `JISA` package a class is found.
 
 You will likely want to import some other Java classes such as `Math` like so:
 ```python
