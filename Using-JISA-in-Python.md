@@ -1,4 +1,5 @@
 
+
 <p align="center"><img src="https://i.imgur.com/mqiHFC7.png"/></p>
 
 # Writing Programs in Python
@@ -383,7 +384,7 @@ will result in the same. As you can see the syntax is very similar, with the `:`
 However, if you are after a more traditional for-loop you may run into issues. If you are simply iterating over integers then you can use the `range(...)` method to generate an array of integers to iterate over. However, for the more complex `for` structures as demonstrated with the `String`, you will probably have to make use of a `while` loop instead.
 
 ### Lambda Expressions
-For structures that require you to specify code to run (for example, adding a toolbar button to a `Grid`), you use a lambda expression in Java. In Python you do the same, except that Python's implementation of Lambdas is not a flexible. Specifically, they can only contain one line and use a slightly different syntax.
+For structures that require you to specify code to run (for example, adding a toolbar button to a `Grid`), you use a lambda expression in Java. In Python you do the same, except that Python's implementation of Lambdas is not as flexible. Specifically, they can only contain one line of code and use a slightly different syntax.
 
 In Python you write a lambda like so:
 ```python
@@ -391,28 +392,46 @@ lambda arg1, arg2 : doSomethingWith(arg1, arg2);
 ```
 which would be the same as, in Java:
 ```java
-(arg1, arg2) -> { doSomethingWith(arg1, arg2); }
+(arg1, arg2) -> doSomethingWith(arg1, arg2);
 ```
-However, as mentioned we cannot add any more lines the Python lambda, thus instead we must define a method with our desired functionality like so:
-```python
-def onClick():
-    print("Button Clicked!");
-    GUI.infoAlert("", "Clicked", "You Clicked It!");
-
-grid = Grid("Title");
-grid.addToolbarButton("Button", lambda: onClick());
-```
-In Java, if you have a method that matches the argument of the lambda, you can simply reference the method:
+However, in Java, you can define lambdas with multiple lines, allow you to write full-on anonymous methods like so:
 ```java
-grid.addToolbarButton("Button", this::methodName);
+(arg1, arg2) -> {
+    int value1 = arg1 * arg2;
+    int value2 = arg1 / arg2;
+    return doSomethingWith(value1, value2);
+};
 ```
-The same applied in Python:
+This isn't possible in Python, instead you would need to define the code in another method and reference it like so:
 ```python
-def onClick():
-    print("Button Clicked!");
-    GUI.infoAlert("", "Clicked", "You Clicked It!");
+def myFunction(arg1, arg2):
+    value1 = arg1 * arg2
+    value2 = arg1 / arg2
+    return doSomethingWith(value1, value2)
 
-grid = Grid("Title");
-grid.addToolbarButton("Button", onClick);
+l = lambda arg1, arg2: myFunction(arg1, arg2)
+
+# Or since arguments of lambda match that of the function:
+l = myFunction
+```
+For example, if you were to add a toolbar button to a `Grid` you could write:
+```python
+def whenClicked():
+    print("Button was clicked")
+    GUI.infoAlert("Clicked", "Cliked", "Button Clicked!")
+
+grid.addToolbarButton("Button", whenClicked)
+```
+instead of:
+```python
+grid.addToolbarButton("Button", lambda: whenClicked()))
+```
+This is the same as using the reference to a method in Java that matches the lambda arguments like so:
+```java
+grid.addToolbarButton("Button", this::whenClicked);
+```
+or in a simple Kotlin program:
+```kotlin
+grid.addToolbarButton("Button", ::whenClicked)
 ```
 This might be the simplest way of implementing these sorts of arguments.
