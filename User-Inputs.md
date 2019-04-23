@@ -16,8 +16,18 @@ Obviously a large part of any GUI is the ability to accept user-input. In the co
 <p align="right"><a href="#user-inputs">Top ↑</a></p>
 
 The most basic way of prompting the user for input is by use of the "input window" dialogue box. This can be called at any time (so long as the GUI thread is running) by use of:
+
+**Java**
 ```java
-String[] responses = GUI.inputWindow(title, header, message, name1, name2,...);
+String[] responses = GUI.inputWindow(title, header, message, name1, name2, ...);
+```
+**Kotlin**
+```kotlin
+val responses = GUI.inputWindow(title, header, message, name1, name2, ...)
+```
+**Python**
+```python
+responses = GUI.inputWindow(title, header, message, [name1, name2, ...])
 ```
 This will show a pop-up dialogue window with the specified title, header and message with a text-box for each field, specified by providing names for each box.
 
@@ -49,15 +59,29 @@ System.out.printf("Your height is %s\n", responses[2]);
 Whilst using the `GUI.inputWindow(...)` method is good if, for example, you are creating a simple "script-like" programme. However, when building a more cohesive GUI, having user-inputs that are persistent and/or configurable is a much better idea.
 
 To do this, `JISA` provides the `Fields` class. This creates a window/element to which we can add fields such as text inputs, integer inputs, floating-point inputs, check-boxes, selection-boxes, file save inputs, file open inputs and buttons.
+
+**Java**
 ```java
 Fields fields = new Fields("Title");
 fields.show();
+```
+**Kotlin**
+```kotlin
+val fields = Fields("Title")
+fields.show()
+```
+**Python**
+```python
+fields = Fields("Title")
+fields.show()
 ```
 The above will create an empty window/element ready for inputs and buttons to be added.
 
 ![](https://i.imgur.com/9u3Ha81.png)
 
 Now, we can add some types of fields:
+
+**Java**
 ```java
 // Text input
 Field<String>  textField = fields.addTextField("Text Field");
@@ -80,6 +104,52 @@ Field<String>  openFile  = fields.addFileOpen("Open File");
 // Input to select where to save a file to
 Field<String>  saveFile  = fields.addFileSave("Save File");
 ```
+**Kotlin**
+```kotlin
+// Text input
+val textField = fields.addTextField("Text Field")
+
+// Whole-number input
+val intField  = fields.addIntegerField("Integer Field")
+
+// Double-precision floating-point (ie with a decimal point) input
+val dblField  = fields.addDoubleField("Double Field")
+
+// Check box: ticked = true, unticked = false
+val checkBox  = fields.addCheckBox("Check Box")
+
+// Choice/drop-down box with two options
+val choiceBox = fields.addChoice("Choice", "Option 1", "Option 2")
+
+// Input to select an already existing file to open
+val openFile  = fields.addFileOpen("Open File")
+
+// Input to select where to save a file to
+val saveFile  = fields.addFileSave("Save File")
+```
+**Python**
+```python
+# Text input
+textField = fields.addTextField("Text Field")
+
+# Whole-number input
+intField  = fields.addIntegerField("Integer Field")
+
+# Double-precision floating-point (ie with a decimal point) input
+dblField  = fields.addDoubleField("Double Field")
+
+# Check box: ticked = true, unticked = false
+checkBox  = fields.addCheckBox("Check Box")
+
+# Choice/drop-down box with two options
+choiceBox = fields.addChoice("Choice", "Option 1", "Option 2")
+
+# Input to select an already existing file to open
+openFile  = fields.addFileOpen("Open File")
+
+# Input to select where to save a file to
+saveFile  = fields.addFileSave("Save File")
+```
 If we look at our window now:
 
 ![](https://i.imgur.com/Fz1q6NS.png)
@@ -87,7 +157,7 @@ If we look at our window now:
 ## Field Handles
 <p align="right"><a href="#user-inputs">Top ↑</a></p>
 
-As you may have noticed, each time we created a field it returned a `Field` object. This is a "generic" object type, as denoted by the `<...>`, ie `Field<String>` or `Field<Double>`. This essentially means that they "contain" different variables types. For example, `Field<String>` means it "contains" a `String` whereas `Field<Double>` "contains" a `double`.
+As you may have noticed, each time we created a field it returned a `Field` object. This is a "generic" object type, as denoted by the `<...>`, ie `Field<String>` or `Field<Double>`. This essentially means that they "contain" different variables types. For example, `Field<String>` means it "contains" a `String` whereas `Field<Double>` "contains" a `double`. Obviously, for Kotlin and Python this isn't a concern since you don't have to explicitly declare the type of your variables.
 
 These `Field` objects act as our "handle" on each input-field, allowing us to retrieve, set and watch for changes in the contents of each field.
 
@@ -119,11 +189,26 @@ Resulting in:
 ![](https://i.imgur.com/jJJTJPo.png)
 
 As mentioned, we can make `JISA` "watch" a field and do something every time it is changed by use of the `setOnChange(...)` method like so:
+
+**Java**
 ```java
 textField.setOnChange(() -> {
-    System.out.print("Field changed to: ");
-    System.out.println(textField.get());
+    System.out.printf("Field changed to: %s\n", textField.get());
 });
+```
+**Kotlin**
+```kotlin
+textField.setOnChange {
+    println("Field changed to: %s".format(textField.get()))
+}
+```
+**Python**
+```python
+def onTextChange():
+    print("Field changed to: %s" % textField.get())
+
+
+textField.setOnChange(onTextChange)
 ```
 Now, every time the value in the text field is changed, the new value will be output to the terminal. So if we start with a blank field and type in the word "Bob" the following will be output:
 ```
@@ -135,8 +220,18 @@ Field changed to: Bob
 <p align="right"><a href="#user-inputs">Top ↑</a></p>
 
 Choice boxes are a slight exception in some ways. Firstly, the do not return the value of what is selected, but an integer representing which option is selected. For example, if we created the following choice box:
+
+**Java**
 ```java
 Field<Integer> choice = fields.addChoice("Choice", "Alice", "Bob", "Charlie");
+```
+**Kotlin**
+```kotlin
+val choice = fields.addChoice("Choice", "Alice", "Bob", "Charlie")
+```
+**Python**
+```python
+choice = fields.addChoice("Choice", ["Alice", "Bob", "Charlie"])
 ```
 Then calling:
 ```java
@@ -162,9 +257,16 @@ choice.set(1) // Bob
 choice.set(2) // Charlie
 ```
 We can also change which options are displayed in the choice box at any time by using `editValues(...)` like so:
+
+**Java and Kotlin**
 ```java
 choice.editValues("Adam", "Beatrice", "Carmilla", "Dan");
 ```
+**Python**
+```python
+choice.editValues(["Adam", "Beatrice", "Carmilla", "Dan"])
+```
+
 which will result in the options becoming:
 
 ![](https://i.imgur.com/FbDAtPV.png)
@@ -196,16 +298,32 @@ results in:
 <p align="right"><a href="#user-inputs">Top ↑</a></p>
 
 It is possible to add buttons to the bottom of a `Field` element by use of the `addButton(...)` method. If for our example `Fields` we now run:
+
+**Java**
 ```java
 fields.addButton("Apply", () -> {
     GUI.infoAlert("Input", "What you wrote", textField.get());
 });
 ```
+**Kotlin**
+```kotlin
+fields.addButton("Apply") {
+    GUI.infoAlert("Input", "What you wrote", textField.get())
+}
+```
+**Python**
+```python
+def onApply():
+    GUI.infoAlert("Input", "What you wrote", textField.get())
+
+
+fields.addButton("Apply", onApply)
+```
 Then we will get the following:
 
 ![](https://i.imgur.com/MLLFhDN.png)
 
-Clicking on this new "Apply" button will now cause a dialogue to appear saying whatever we wrong in the "Text Field" like so:
+Clicking on this new "Apply" button will now cause a dialogue to appear saying whatever we wrote in the "Text Field" like so:
 
 ![](https://i.imgur.com/Zucf8yB.png)
 
