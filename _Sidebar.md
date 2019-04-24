@@ -1,6 +1,6 @@
 ## General
 1. [Getting Started](./Getting-Started)
-2. [Program Structure](./Program-Structure)
+2. [Java Program Structure](./Program-Structure)
 3. [Using JISA in Python](./Using-JISA-in-Python)
 4. [Using JISA in Kotlin](./Using-JISA-in-Kotlin)
 4. [Interfaces and Threads](./Interfaces,-Threading-and-Synchronisation)
