@@ -25,7 +25,7 @@ Linux users will either have a JDK installed already (for example, this is the c
 
 On Linux, the easiest way of ensuring this is to use an openJDK build that was built with JavaFX, such as those provided by [Azul](https://www.azul.com/downloads/zulu/zulufx/).
 
-For Ubuntu/Debian based distros, you can simply download and install one of the `.deb` files from here:
+For Ubuntu/Debian based distros, you can simply download and install one of the `.deb` files I packaged from the Azul builds here:
 
 https://drive.google.com/open?id=1ofEcsu1i4DBoVNBSoLPfa2ktaKu0Xnfp
 
