@@ -5,7 +5,7 @@
 # Writing Programs in Python
 One of the advantages of writing a library that runs on the Java Virtual Machine (JVM) is that the JVM can actually run programs written in many different languages, not just Java, either by compiling other languages into java byte-code or by running an interpreter written in Java. An example of the latter is "Jython", a Python interpreter written in Java.
 
-`JISA` includes the Jython interpreter, allowing you to create `JISA` based applications, written in Python. The easiest means of doing this is still within IDEA, where you will write your program in Python but have a small piece of Java code that executes it.
+You can add Python support to IDEA, thus allowing it to understand both Java and Python, giving you a fully integrated environment in which to create `JISA` based Python scripts. You can also include the Jython library into your project and create a short Java program that then runs your code, allowing you to build executable `.jar` files as if you had written the program in Java.
 
 ## Making IDEA work with Python
 
