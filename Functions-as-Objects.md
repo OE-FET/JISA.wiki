@@ -2,7 +2,9 @@
 
 Java, Kotlin and Python all allow you to create functions that are stored as objects or variables. This allows you to pass it around, store it and execute it later. In general, this concept is known as anonymous functions (since you create a function without giving it a name).
 
-Just like regular variables and objects, these special function objects have types (known as "functional interfaces" or just "interfaces"). The type basically specifies what arguments the function should take and what sort of value it should return. Therefore, if a method were to require an argument of one of these special types, it would require you to provide it with a function that meets those criteria.
+Just like regular variables and objects, these can be passed as arguments to other functions, giving us a means of, for example, defining what happens when a button is clicked in a GUI.
+
+These special function objects have types (known as "functional interfaces" or just "interfaces"). The type basically specifies what arguments the function should take and what sort of value it should return. Therefore, if a method were to require an argument of one of these special types, it would require you to provide it with a function that meets those criteria.
 
 ## Contents
 
