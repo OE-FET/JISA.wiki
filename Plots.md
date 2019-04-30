@@ -26,9 +26,9 @@ This offers a straight-forward means of creating, managing and displaying plots.
 	* [Axis Scaling (Linear or Log)](#axis-scaling)
 	* [Point Ordering](#point-ordering)
 8. [Allowing User-Interaction](#allowing-user-interaction)
-9. []
-9. [Plot Methods Reference](#plot-reference)
-10. [Series Methods Reference](#series-reference)
+9. [Saving Plots](#saving-plots)
+10. [Plot Methods Reference](#plot-reference)
+11. [Series Methods Reference](#series-reference)
 
 ## Creating a Plot
 <p align="right"><a href="#contents">Top ↑</a></p>
@@ -612,6 +612,32 @@ myPlot.setAutoMode(); // Full
 myPlot.setDragMode(); // Drag
 myPlot.setZoomMode(); // Zoom
 ```
+
+## Saving Plots
+
+Plots can be saved as either png bitmap images, or svg vector graphics.
+
+```java
+// As PNG
+myPlot.savePNG(fileName, width, height);
+
+myPlot.saveSVG(fileName, width, height);
+```
+
+For example, if we had the following plot:
+
+![](https://i.imgur.com/qhyyJUL.png)
+
+and on it we called
+
+```java
+myPlot.saveSVG("plot.svg", 600.0, 500.0);
+```
+
+then this will save the plot as an SVG file called `plot.svg` with a width of 600x500 that looks like:
+
+![](https://gist.githubusercontent.com/WuhrlWuhrd/6855c6841b010b9f75ba9e4e17747592/raw/3966dbe80167303e77fbee13f5c9438d485f69fc/hall.svg)
+
 ## Plot Reference
 <p align="right"><a href="#contents">Top ↑</a></p>
 
