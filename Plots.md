@@ -26,6 +26,7 @@ This offers a straight-forward means of creating, managing and displaying plots.
 	* [Axis Scaling (Linear or Log)](#axis-scaling)
 	* [Point Ordering](#point-ordering)
 8. [Allowing User-Interaction](#allowing-user-interaction)
+9. []
 9. [Plot Methods Reference](#plot-reference)
 10. [Series Methods Reference](#series-reference)
 
@@ -355,8 +356,8 @@ and we wanted to plot the absolute value of current on y and voltage on x, then 
 **Java**
 ```java
 Series series = plot.watchList(
-    rTable, 
-    (r) -> r.get(0), 
+    rTable,
+    (r) -> r.get(0),
     (r) -> Math.abs(r.get(1))
 );
 ```
@@ -624,7 +625,7 @@ myPlot.setZoomMode(); // Zoom
 <td valign="middle">
 <pre lang="java">
 Series series = plot.createSeries(
-    String name, 
+    String name,
     Color colour
 );
 </pre>
@@ -638,11 +639,11 @@ Creates a new data series with the given name and colour, returning a <code>Seri
 <td valign="middle">
 <pre lang="java">
 Series series = plot.watchList(
-    ResultTable list, 
-    int xData, 
+    ResultTable list,
+    int xData,
     int yData,
     [Predicate&lt;Result&gt; filter,]
-    String name, 
+    String name,
     Color colour
 );
 </pre>
@@ -655,8 +656,8 @@ Creates a new data series with the given name and colour that automatically trac
 <td valign="middle">
 <pre lang="java">
 SeriesGroup group = plot.watchList(
-    ResultTable list, 
-    int xData, 
+    ResultTable list,
+    int xData,
     int yData,
     int sData,
     [Predicate&lt;Result&gt; filter]
