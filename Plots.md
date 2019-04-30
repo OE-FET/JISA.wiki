@@ -634,7 +634,7 @@ and on it we called
 myPlot.saveSVG("plot.svg", 600.0, 500.0);
 ```
 
-then this will save the plot as an SVG file called `plot.svg` with a width of 600x500 that looks like:
+then this will save the plot as an SVG file called `plot.svg` with a size of 600x500 that looks like:
 
 ![](https://gist.githubusercontent.com/WuhrlWuhrd/6855c6841b010b9f75ba9e4e17747592/raw/3966dbe80167303e77fbee13f5c9438d485f69fc/hall.svg)
 
