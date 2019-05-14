@@ -145,7 +145,7 @@ You can create data series that automatically track the contents of a `ResultTab
 ### Quick Plot
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-In the simplest case of wanting to plot the first two columns (ie column 0 on the x-axis, column 1 on the y-axis), then we can quickly achieve this by writing:
+In the simplest case of wanting to plot a `ResultTable` with 2 columns (ie column 0 on x and column 1 on y), then we can quickly achieve this by writing:
 ```java
 Plot plot = new Plot("Plot Title", rTable);
 ```
@@ -222,7 +222,36 @@ dataSeries = plot.watchList(rTable, 3, 2)
 ### Multiple Series
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-To plot multiple series on the same `Plot`, just use the `watchList` methods.
+To plot one column on the x-axis and all others on y use the `watchAll(...)` method like so:
+
+**Java**
+```java
+// For plotting all against the first column
+Series group = plot.watchAll(rTable);
+
+// To specify which column is on x instead write
+Series group = plot.watchAll(rTable, 3);
+```
+
+**Kotlin**
+```kotlin
+// For plotting all against the first column
+var group = plot.watchAll(rTable)
+
+// To specify which column is on x instead write
+var group = plot.watchAll(rTable, 3)
+```
+
+**Python**
+```python
+// For plotting all against the first column
+group = plot.watchAll(rTable)
+
+// To specify which column is on x instead write
+group = plot.watchAll(rTable, 3)
+```
+
+To plot only specific columns, create multiple series individually using `watchList(...)`:
 
 **Java**
 ```java
