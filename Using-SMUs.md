@@ -236,7 +236,7 @@ An SMU provides you with two sets of terminals: "force" and "sense". This allows
 
 ```java
 smu.useFourProbe(true);  // Use four-wire measurements
-smu.setFourProbe(false); // Use two-wire measurements
+smu.useFourProbe(false); // Use two-wire measurements
 ```
 
 To check which it is using:
