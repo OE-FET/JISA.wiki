@@ -15,9 +15,9 @@ This page serves to give a guide on what these are and how best to use them.
 9. [Averaging/Filtering](#averagingfiltering)
 10. [Use as Voltmeter or Ammeter](#use-as-voltmeter-or-ammeter)
 11. [Example](#example)
-  * [Java](#java)
-  * [Kotlin](#kotlin)
-  * [Python](#python)
+* [Java](#java)
+* [Kotlin](#kotlin)
+* [Python](#python)
 
 ## Connecting
 
