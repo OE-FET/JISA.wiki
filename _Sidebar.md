@@ -7,7 +7,7 @@
 ## Instruments
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
-3. [T-Controllers](./Using-Temperature-Controllers)
+3. [Thermometers and TCs](./Using-Temperature-Controllers)
 4. [Lock-Ins](./Using-Lock-In-Amplifiers)
 5. Power Supplies
 6. Pre-Amplifiers
