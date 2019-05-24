@@ -420,7 +420,7 @@ fun main() {
   channelB.turnOn()
 
   // Generate list of voltages to loop through
-  val voltages = Util.makeLinearArray(0.0, 60.0, 61.0)
+  val voltages = Util.makeLinearArray(0.0, 60.0, 61)
 
   for (voltage in voltages) {
 
@@ -471,7 +471,7 @@ def main():
   channelB.turnOn()
 
   # Generate list of voltages to loop through
-  voltages = Util.makeLinearArray(0.0, 60.0, 61.0)
+  voltages = Util.makeLinearArray(0.0, 60.0, 61)
 
   for voltage in voltages:
 
