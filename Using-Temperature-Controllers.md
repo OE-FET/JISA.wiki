@@ -15,9 +15,9 @@ The first three sections apply to both `TMeter` and `TC` objects, whereas later 
 7. [Auto PID Zoning](#auto-pid-zoning)
 8. [Multiple Outputs](#multiple-outputs)
 9. [Example](#example)
-  * [Java](#java)
-  * [Kotlin](#kotlin)
-  * [Python](#python)
+    * [Java](#java)
+    * [Kotlin](#kotlin)
+    * [Python](#python)
 
 ## Temperature Readings
 
