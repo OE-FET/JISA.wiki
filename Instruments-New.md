@@ -29,9 +29,19 @@ smu = K236(GPIBAddress(24))
 tc  = LS336(SerialAddress(5))
 ```
 
+We can then control these instruments using these objects:
+
+```java
+smu.setVoltage(5.0);
+smu.turnOn();
+
+tc.setTargetTemperature(300.0);
+tc.useAutoHeater();
+```
+
 ### Contents
 
-1. [Examples](#examples)
+1. [Connection Examples](#connection-examples)
 2. [Instrument Classes](#instrument-classes)
 3. [Instrument Addresses](#instrument-addresses)
 4. [Basic Instrument Functionality](#basic-instrument-functionality)
@@ -39,7 +49,7 @@ tc  = LS336(SerialAddress(5))
 6. [Instrument Interfaces](#instrument-interfaces)
 7. [Channels as Virtual Instruments](#channels-as-virtual-instruments)
 
-## Examples
+## Connection Examples
 
 Here's some examples of connecting to instruments, for a quick overview of what it should look like:
 
