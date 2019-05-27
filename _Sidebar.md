@@ -1,9 +1,10 @@
 ## General
 1. [Getting Started](./Getting-Started)
-2. [Java Program Structure](./Program-Structure)
-3. [Using JISA in Python](./Using-JISA-in-Python)
-4. [Using JISA in Kotlin](./Using-JISA-in-Kotlin)
-5. [Functions as Objects](./Functions-as-Objects)
+2. [Object Orientation](./OO)
+3. [Java Program Structure](./Program-Structure)
+4. [Using JISA in Python](./Using-JISA-in-Python)
+5. [Using JISA in Kotlin](./Using-JISA-in-Kotlin)
+6. [Functions as Objects](./Functions-as-Objects)
 ## Instruments
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
