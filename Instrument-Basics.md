@@ -1,438 +1,349 @@
-# Instrument Basics
-This page exists to show you how to connect to an instrument and give you an idea of how you might then use that connection to control the instrument.
+# Instruments
 
-Connecting to an instrument in `JISA` is as simple as instantiating the relevant object. For example, the using the `K2450` class for a Keithley 2450 SMU connected to GPIB 15:
+`JISA` is an object-oriented (OO) library, especially when it comes to instruments. For this reason, if you are unfamiliar with OO (ie objects and classes), then please read the OO tutorial page [here](./OO).
+
+The basic idea of connecting to an instrument using `JISA` is that you create (or "instantiate") an object to represent it. The class of object you need to create depends on the make/model of the instrument. For example, a Keithley 236 is connected to by creating a `K236` object whereas a LakeShore 336 needs a `LS336` object. These are all referred to as `Instrument` objects.
+
+When creating one of these objects you also need to provide it with an `Address` object to specify how the device is connected to the computer. The type of object here depends on the connection, for example if it's over GPIB then you need a `GPIBAddress` object whereas if it was over serial you'd need a `SerialAddress` object. You then give this as an argument when creating your `Instrument` object.
+
+For example, connecting to a Keithley 236 over GPIB (address 24) and to a LakeShore 336 over serial (port 5):
 
 **Java**
+
 ```java
-K2450 smu = new K2450(new GPIBAddress(0,15));
+K236  smu = new K236(new GPIBAddress(24));
+LS336 tc  = new LS336(new SerialAddress(5));
 ```
+
+**Kotlin**
+
+```kotlin
+val smu = K236(GPIBAddress(24))
+val tc  = LS336(SerialAddress(5))
+```
+
 **Python**
+
 ```python
-smu = K2450(GPIBAddress(0,15));
+smu = K236(GPIBAddress(24))
+tc  = LS336(SerialAddress(5))
 ```
-You can then use this `smu` object to control the instrument like so:
+
+We can then control these instruments using these objects:
+
 ```java
 smu.setVoltage(5.0);
-smu.useAutoRanges();
-smu.setIntegrationTime(0.2);
 smu.turnOn();
+
+tc.setTargetTemperature(300.0);
+tc.useAutoHeater();
 ```
+
 ### Contents
-1. [Drivers](#drivers)
-2. [Connecting to Instruments](#connecting-to-instruments)
-3. [Basic Control Example](#basic-control-example)
-4. [Searching for Instruments](#searching-for-instruments)
-5. [The `VISA` and `VISADevice` classes](#visa-and-visadevice-classes)
-6. [Abstract Classes](#abstract-classes)
-7. [Why Java?](#yes-but-will-why-didnt-you-write-it-in-python)
 
-## Drivers
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+1. [Connection Examples](#connection-examples)
+2. [Instrument Classes](#instrument-classes)
+3. [Instrument Addresses](#instrument-addresses)
+4. [Basic Instrument Functionality](#basic-instrument-functionality)
+5. [Exceptions when Connecting](#exceptions-when-connecting)
+6. [Instrument Interfaces](#instrument-interfaces)
+7. [Channels as Virtual Instruments](#channels-as-virtual-instruments)
 
-As mentioned in the [Getting Started](./Getting-Started) guide, there are several different drivers `JISA` will try to use. These are:
-* VISA
-* Linux-GPIB
-* NI-GPIB
-* Serial (COM)
+## Connection Examples
 
-If `JISA` cannot load at least one of these, your program will terminate with an error when the instrument control part of `JISA` is first initialised. When this happens you will see terminal output like the following:
-```
-Attempting to load drivers.
-Trying VISA driver...                	Success.
-Trying Linux GPIB (libgpib) driver...	Nope.
-Trying NI-GPIB (ni4882) driver...    	Success.
-Trying Serial driver...              	Success.
-Successfully loaded 3 drivers.
-```
-This will tell you which drivers are working and which are not. Typically the final one "Serial" should always work at least. In the above example, which was from a Windows set-up, all but Linux-GPIB were successfully loaded.
-
-When connecting to an instrument, `JISA` will attempt to connect using each of these drivers in the order they are listed here. So in the case of the system that gave the above output it will try VISA first, failing that it will try NI-GPIB and failing that it will try direct COM port access.
-
-## Connecting to Instruments
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
-
-The most basic thing to do, and probably first thing you will do, is to establish communications with an instrument. Before doing this, you need to know how your instrument is connected to your computer and any relevant address that might go with that.
-
-For instance your device might be connected via:
-* GPIB
-* USB
-* Ethernet TCP-IP
-* Serial Port / RS232
-
-To specify the protocol and address, `JISA` provides a selection of `Address` objects. If you know the VISA resource-name (ie the VISA address) of the instrument then you can enter it directly by use of `StrAddress`. For example:
-```java
-new StrAddress("GPIB0::15::INSTR");
-```
-However, `JISA` also implements more specialised `Address` classes to allow you to more easily specify instrument addresses, including:
-```java
-// GPIB
-new GPIBAddress(int boardNumber, int addressNumber);
-
-// Serial
-new SerialAddress(int portNumber);
-
-// TCPIP (VXI-11)
-new TCPIPAddress(String hostAddress);
-
-// USB
-new USBAddress(int vendorID, int productID, String serialNumber);
-```
-
-So we could write our `"GPIB0::15:INSTR"` address instead using:
-```java
-new GPIBAddress(0, 15);
-```
-or if it were connected via TCP-IP instead with IP address `192.168.0.5` then I would write:
-```java
-new TCPIPAddress("192.168.0.5");
-```
-
-Connecting to an instrument is then done by instantiating the relevant class. For example, if I wanted to connect to a Keithley 2450, then I will want to use the `K2450` class/driver. When doing this, you need to provide the address. So for our example where it was connected via GPIB, we would write:
-```java
-K2450 smu = new K2450(new GPIBAddress(0, 15));
-```
-Provided nothing goes wrong here, your connection is now established and the object `smu` is ready to be used to control your SMU.
-
-Some more examples:
-```java
-// ITC-503 t-controller on GPIB address 20
-ITC503 itc503 = new ITC503(new GPIBAddress(0, 20));
-
-// SR830 lock-in on serial port 5
-SR830 sr830 = new SR830(new SerialAddress(5));
-
-// Keithley 2600B series at IP address 192.168.0.2
-K2600B k2600b = new K2600B(new TCPIPAddress("192.168.0.2"));
-
-// Keithley 2450 with serial number 57463 connected via USB
-K2450 k2450 = new K2450(new USBAddress(0x05E6, 0x2450, "57463"));
-```
-The same examples, but in Python (where there is no strong variable typing and the `new` keyword isn't used to instantiate objects):
-```python
-# ITC-503 t-controller on GPIB address 20
-itc503 = ITC503(GPIBAddress(0, 20));
-
-# SR830 lock-in on serial port 5
-sr830 = SR830(SerialAddress(5));
-
-# Keithley 2600B series at IP address 192.168.0.2
-k2600b = K2600B(TCPIPAddress("192.168.0.2"));
-
-# Keithley 2450 with serial number 57463 connected via USB
-k2450 = K2450(USBAddress(0x05E6, 0x2450, "57463"));
-```
-These objects now "represent" your instrument in the program. Calling their methods will cause commands to be sent to the instrument and/or data to be read from it. For example we can tell the ITC-503 to change its set-point to 100 K, then tell it to use automatica heater control, then take a temperature reading and output it to the terminal like so:
+Here's some examples of connecting to instruments, for a quick overview of what it should look like:
 
 **Java**
+
 ```java
-itc503.setTargetTemperature(100.0);
-itc503.useAutoHeater();
+// Keithley 2450 over TCP-IP at 192.168.0.5:
+SMU k2450 = new K2450(new TCPIPAddress("192.168.0.5"));
 
-double temp = itc503.getTemperature();
-System.out.printf("Temperature is %e K\n", temp);
+// ITC503 over GPIB at address 24
+MSTC itc503 = new ITC503(new GPIBAddress(24));
+
+// Keithley 2200 over serial, port 4
+DCPower k2200 = new K2200(new SerialAddress(4));
 ```
+
+**Kotlin**
+
+```kotlin
+// Keithley 2450 over TCP-IP at 192.168.0.5:
+val k2450 = K2450(TCPIPAddress("192.168.0.5"))
+
+// ITC503 over GPIB at address 24
+val itc503 = ITC503(GPIBAddress(24))
+
+// Keithley 2200 over serial, port 4
+val k2200 = K2200(SerialAddress(4))
+```
+
 **Python**
-```python
-itc503.setTargetTemperature(100.0);
-itc503.useAutoHeater();
 
-temp = itc503.getTemperature();
-print("Temperature is %e K" % temp);
+```python
+# Keithley 2450 over TCP-IP at 192.168.0.5:
+k2450 = K2450(TCPIPAddress("192.168.0.5"))
+
+# ITC503 over GPIB at address 24
+itc503 = ITC503(GPIBAddress(24))
+
+# Keithley 2200 over serial, port 4
+k2200 = K2200(SerialAddress(4))
 ```
 
-## Basic Control Example
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+## Instrument Classes
 
-The following is an example of something you might do using your newly instantiated K2450 object:
+For reference, all supported instruments and their corresponding classes are listed below:
+
+| [](<>)                 | Model        | Type                        | Class     |
+| ---------------------- | ------------ | --------------------------- | --------- |
+| **Keithley**           | 236          | SMU (Single-Channel)        | `K236`    |
+| [](<>)                 | 2400 Series  | SMU (Single-Channel)        | `K2400`   |
+| [](<>)                 | 2450         | SMU (Single-Channel)        | `K2450`   |
+| [](<>)                 | 2600B Series | SMU (Multi-Channel)         | `K2600B`  |
+| [](<>)                 | 6430         | SMU (Single-Channel)        | `K6430`   |
+| [](<>)                 | 2200         | DC Power Supply             | `K2200`   |
+| [](<>)                 | 2182         | Voltmeter                   | `K2182`   |
+| **Oxford Instruments** | ITC-503      | Temperature Controller      | `ITC503`  |
+| [](<>)                 | IPS-120      | Magnet Controller           | `IPS120`  |
+| [](<>)                 | ILM-200      | He Level Meter              | `ILM200`  |
+| **Lake Shore**         | 336          | Temperature Controller      | `LS336`   |
+| **Stanford Research**  | SR830        | Lock-In Amplifier           | `SR830`   |
+| [](<>)                 | SR560        | Voltage Pre-Amp             | `SR560`   |
+| **Eurotherm**          | 2408         | Temperature Controller      | `ET2408`  |
+| **Pico Technology**    | USB-TC08     | Thermometer (Multi-Channel) | `USBTC08` |
+
+## Instrument Addresses
+
+To connect to an instrument, `JISA` needs to know where it is and how to talk to it. For example, it might be connected on address 20 over GPIB or it might be at `192.168.0.3` over TCP-IP.
+
+To represent this, `JISA` uses `Address` objects. For each type of connection there is a relevant class. Below is listed all the available `Address` types in `JISA`. Parameters surrounded by `[ ... ]` are optional.
+
+| Connection Type     | Address Class                             | Comments                  |
+| ------------------- | ----------------------------------------- | ------------------------- |
+| **GPIB**            | `GPIBAddress(board, address)`             |                           |
+| [](<>)              | `GPIBAddress(address)`                    | Assume first GPIB board   |
+| _Example_           | `GPIBAddress(0, 24)`                      | Board 0, Address 24       |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **Serial**          | `SerialAddress(portNumber)`               |                           |
+| _Example_           | `SerialAddress(3)`                        | COM port 3                |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **USB-TMC**         | `USBAddress(board, vID, pID, sNo)`        |                           |
+| [](<>)              | `USBAddress(vID, pID, sNo)`               | Assume first USB board    |
+| _Example_           | `USBAddress(0x05E6, 0x2450, "5EA2")`      |                           |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **TCP-IP (VXI-11)** | `TCPIPAddress(board, host)`               |                           |
+| [](<>)              | `TCPIPAddress(host)`                      | Assume first NIC          |
+| _Example_           | `TCPIPAddress("192.168.0.2")`             | First NIC, IP Address     |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **TCP-IP (Raw)**    | `TCPIPSocketAddress(board, host, port)`   |                           |
+| [](<>)              | `TCPIPSocketAddress(host, port)`          | Assume first NIC          |
+| _Example_           | `TCPIPSocketAddress("192.168.0.2", 7777)` | 192.168.0.2 port 7777     |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **Modbus RTU**      | `ModbusAddress(port, unit)`               |                           |
+| _Example_           | `ModbusAddress(3, 12)`                    | COM Port 3, Unit 12       |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **VISA ID**         | `StrAddress(visaResourceID)`              | Convert from VISA address |
+| _Example_           | `StrAddress("GPIB0::12::INSTR")`          | GPIB board 0, address 12  |
+
+## Basic Instrument Functionality
+
+While different instruments will obviously have different functions, they do all share a few. These are:
+
+```java
+instrument.getIDN();                 // Returns an identifying string
+instrument.getAddress();             // Returns the address object used to connect
+instrument.setTimeout(milliseconds); // Sets the timeout in milliseconds
+instrument.close();                  // Closes the connection to the instrument
+```
+
+The `close()` method on each instrument will be automatically called when the object is no-longer being used (or if the program terminates normally) so you won't normally need to use it.
+
+## Exceptions when Connecting
+
+Connecting to an instrument can throw an exception. This will happen if something goes wrong with the connection. The most common example is if there is nothing to connect to, but other examples include using the wrong class to connect to an instrument or the connection breaking down before connection is fully established.
+
+It is therefore advisable that you connect to your instrument within a `try...catch` (or `try...except`) block in your code. You could then use the `GUI` package to display an error message in the `catch` block and then exit the program. For example:
 
 **Java**
+
 ```java
-// Connect to the SMU, storing it in "smu"
-K2450 smu = new K2450(new GPIBAddress(0, 15));
+K2450 keithley;
 
-// Make array of numbers ranging from 0 to 60, in 61 steps
-double[] voltages = Util.makeLinearArray(0, 60, 61);
+try {
 
-// Set to source 0 volts and turn on output
-smu.setVoltage(0.0);
-smu.turnOn();
+  // Attempt to connect
+  keithley = new K2450(new GPIBAddress(0, 20))
 
-// Loop over voltage values
-for (double v : voltages) {
+} catch (Exception e) {
 
-    // Tell SMU to source this voltage
-    smu.setVoltage(v);
-    
-    // Wait 0.5 seconds (500 ms)
-    Util.sleep(500);
-    
-    // Take a voltage then a current reading
-    double voltage = smu.getVoltage();
-    double current = smu.getCurrent();
-    
-    double power      = voltage * current;
-    double resistance = voltage / current;
+  // If it fails, show an error message and exit
+  GUI.errorAlert("Connection Error", e.getMessage());
+  System.exit(1);
 
-    //...do something with values...
 }
-
-// Turn off output now that we're done
-smu.turnOff();
 ```
+
+**Kotlin**
+
+```kotlin
+var keithley: K2450
+
+try {
+
+  keithley = K2450(GPIBAddress(0, 20))
+
+} catch (e: Exception) {
+
+  GUI.errorAlert("Connection Error", e.message);
+  exitProcess(1);
+
+}
+```
+
 **Python**
+
 ```python
-# Connect to the SMU, storing it in "smu"
-smu = K2450(GPIBAddress(0, 15));
+try:
+  keithley = K2450(GPIBAddress(0, 20))
 
-# Make array of numbers ranging from 0 to 60, in 61 steps
-voltages = Util.makeLinearArray(0, 60, 61);
-
-# Set to source 0 volts and turn on output
-smu.setVoltage(0.0);
-smu.turnOn();
-
-# Loop over voltage values
-for v in voltages:
-
-    # Tell SMU to source this voltage
-    smu.setVoltage(v);
-    
-    # Wait 0.5 seconds (500 ms)
-    Util.sleep(500);
-    
-    # Take a voltage then a current reading
-    voltage = smu.getVoltage();
-    current = smu.getCurrent();
-    
-    power      = voltage * current;
-    resistance = voltage / current;
-
-    #...do something with values...
-
-# Turn off output now that we're done
-smu.turnOff();
+except Exception as e:
+  GUI.errorAlert("Connection Error", e.getMessage())
+  quit()
 ```
 
-## Searching for Instruments
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+## Instrument Interfaces
 
-If you are unsure on the address of your device you can ask `JISA` to supply you with an array of the addresses of all connected instruments that it can detect. This is done by use of `VISA.getInstruments()` like so:
+Whilst each make/model of instrument is represented in `JISA` with its own class, these classes are further organised around a set of interfaces corresponding to the type of instrument it controls. In general, an interface is like a class but all of its functions have no code in them. You can then create a class that "implements" your interface and as a result will be required to have all the functions that the interface has.
 
-**Java**
+In the context of `JISA`, this is used to define what standard functions `Instrument` objects should have based on what type of instrument they control. For example, the `K2450` and `K236` classes both implement the `SMU` interface (since they're both SMUs). This means that when we create `K2450` and `K236` objects:
+
 ```java
-Address[] addresses = VISA.getInstruments();
-```
-**Python**
-```python
-addresses = VISA.getInstruments();
+K2450 smu1 = new K2450(new GPIBAddress(17));
+K236  smu2 = new K236(new GPIBAddress(20));
 ```
 
-You can then loop through this array and output the raw VISA address as a string using `.toString()` like this:
+We no-longer have to think about them as `K2450` or `K236` objects, but simply as `SMU` objects:
 
-**Java**
 ```java
-for (Address address : addresses) {
-    System.out.println(address.toString());
+SMU smu1 = new K2450(new GPIBAddress(17));
+SMU smu2 = new K236(new GPIBAddress(20));
+```
+
+The obvious advantage of this is that you can write code to perform a measurement without needing to know what make/model of instrument you're using, just the type, for instance with two SMUs:
+
+```java
+void doMeasurement(SMU smu1, SMU smu2) {
+
+  smu1.setCurrent(0.0);
+  smu2.setCurrent(0.0);
+
+  smu1.turnOn();
+  smu2.turnOn();
+
+  for (double I : Util.makeLinearArray(0.0, 50e-3, 11)) {
+
+    smu1.setCurrent(I);
+
+    double V          = smu2.getVoltage();
+    double resistance = V / I;
+
+    System.out.println(resistance);
+
+  }
+
 }
 ```
-**Python**
-```python
-for address in addresses:
-    print(address.toString());
-```
 
-This will output something like:
-```
-ASRL0::INSTR
-GPIB0::15::INSTR
-GPIB0::30::INSTR
-ASRL5::INSTR
-```
-
-You can then either work out from the raw VISA address which Address object and parameters you should use, or just copy and paste it into a `StrAddress` object:
-```java
-K2450 smu = new K2450(new StrAddress("GPIB0::15::INSTR"));
-// === OR ===
-K2450 smu = new K2450(new GPIBAddress(0, 15));
-```
-```python
-smu = K2450(StrAddress("GPIB0::15::INSTR"));
-// === OR ===
-smu = K2450(GPIBAddress(0, 15));
-```
-
-Alternatively, if you wish to use a GUI, you can call the `GUI.browseVISA()` method (more info in [Dialogues](./Dialogues#visa-instrument-browser)) to open a VISA Instrument selection dialogue. This will return the `Address` object representing the selected instrument, or `null` (`None` in Python) if cancelled.
-
-**Java**
-```java
-Address address = GUI.browseVISA();
-
-// Need to check that it isn't "null"
-System.out.printf(
-    "You chose: %s\n", 
-    address == null ? "Nothing" : address.toString()
-);
-```
-**Python**
-```python
-address = GUI.browseVISA();
-
-# Need to check that it isn't "None"
-print(
-    "You chose: %s" 
-    % "Nothing" if address is None else address.toString()
-);
-```
-
-![](https://i.imgur.com/sDp1e77.png)
-
-## VISA and VISADevice Classes
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
-
-The `VISA` class is completely static and provides a unified means of attempting to establish communications with an instrument at a given address. Basically, it acts as our gateway to the low-level hardware libraries for communicating over the various protocals (ie GPIB, USB, Serial etc). For more details on this, please refer to the structural overview page.
-
-All instrument classes derive from the `VISADevice` base class. This provides the basic functionality used to write to and read from the instrument. For instance, we could connect to our Keithley 2450 using `VISADevice` and then use it to send the SCPI commands that it uses directly like so:
+So now we can run this measurement with any two SMUs, since we know that whatever the make/model they will have the standard functions that we used in `doMeasurement(...)`. For example using a Keithley 2450 and a Keithley 236:
 
 ```java
-VISADevice instrument = new VISADevice(new GPIBAddress(0, 15));
+SMU smu1 = new K2450(new GPIBAddress(17));
+SMU smu2 = new K236(new GPIBAddress(20));
 
-instrument.write("MEASURE:VOLT?");
-double voltage = instrument.readDouble();
-// === OR ===
-double voltage = instrument.queryDouble("MEASURE:VOLT?");
+doMeasurement(smu1, smu2);
 ```
-The `K2450` class then builds on this foundation by packing all these SCPI commands into aptly named methods like so:
-```java
-public class K2450 extends VISADevice {
-    ...
-    public double getVoltage() {
-        return queryDouble("MEASURE:VOLT?");
-    }
-    ...
-}
-```
-thus sparing the user from having to know that `MEASURE:VOLT?` is the command to query the voltage value for a Keithley 2450.
 
-## Abstract classes
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
-
-This simple model of direct inheritance is not actually quite how things are done. In our previous example, we wrote that the class `K2450` extends the `VISADevice` class directly. In fact, it does not. There is another class in-between: `SMU`. The reasons for this should become clear after explaining what `SMU` is.
-
-The class `SMU` is what is known as an "abstract" class. This means that it contains one or more methods that are themselves "abstract". If a method is abstract, it means that its name, return type and arguments are defined but it has no implementation (ie it has no code in it!). The result of this is that we cannot instantiate an SMU object since parts of it are missing!
-
-However, this has the effect that if we were to create a class that extends `SMU`, we will be forced to implement those abstract methods. For example, the first few abstract methods in `SMU` are:
-```java
-public abstract class SMU extends VISADevice {
-    ...
-    public abstract double getVoltage();
-    public abstract double getCurrent();
-    public abstract void setVoltage(double voltage);
-    public abstract void setCurrent(double current);
-    ...
-}
-```
-The results is that now when we create the `K2450` class:
-```java
-public class K2450 extends SMU { ... }
-```
-we will be required to implement the functions `getVoltage()`, `getCurrent()`, `setVoltage(...)`, `setCurrent(...)` or else we will get an error and our code will not compile or run.
-
-This means that we can actually treat a `K2450` object as simply an `SMU` object:
-```java
-SMU smu = new K2450(new GPIBAddress(0,15));
-```
-The result is that we can freely swap out `K2450` for any other `SMU` class, for example `K236`, and the rest of the code will not see any difference. That is to say, as far as java is concerned they are both just `SMU` objects and both provide the same standard set of methods (ie `getVoltage()`, `getCurrent()` etc) as defined by the `SMU` abstract class. It cannot see that they are a `K2450` and `K236` respectively.
-
-However, not all methods in `SMU` are abstract. Since it is implied and required that extending classes will implement all the abstract methods, non-abstract (referred to as "concrete") methods can be made that make calls to these not-yet existent methods to perform more complex functions, such as sweeps:
+or if we wanted to run it using the two channels on a Keithley 2600B instead (more on this in the next section):
 
 ```java
-public IVPoint[] doSweep(Source source, double[] values, long delay, boolean symmetric) {
-    ...
-}
-
-public IVPoint[] doLinearSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
-    ...
-}
-
-public IVPoint[] doLogarithmicSweep(Source source, double min, double max, int numSteps, long delay, boolean symmetric) {
-    ...
-}
-```
-Therefore, by extending the `SMU` class we get some additional, standard functionality for "free".
-
-This all has four huge advantages:
-1. All `SMU` classes will have the same set of methods for users to use, meaning they only need to learn how to control one SMU to know how to control all SMUs
-
-2. Java can consider all the different `SMU` classes simply as `SMU` and can ignore the specifics of make/model etc, allowing for any SMU to be swapped out for a new one without having to change the rest of your code
-
-3. Future work to extend this library will be forced to comply with the standards set out by the `SMU` class, ensuring all future classes written by other authors are not half-arsed implementations that end up breaking people's code.
-
-4. Extending and properly implementing classes will get some standard functionality (like sweeps) for "free".
-
-The same concept used here for SMU instruments also applies to almost every other type of instrument controllable with `JISA`, including:
-* Source-Measure Units
-* Temperature Controllers
-* Lock-In Amplifiers
-* DC Power Supplies
-* Voltage Pre-Amplifiers
-
-This interchangability extends even the the idea of SMUs with multiple channels. Such instruments extend the `MCSMU` class which in-turn extends `SMU`, offering all the same functions but requiring you to specify which channel you are referring to.
-
-To allow for the straight-forward exchange of multiple SMUs with a Multi-Channel SMU you can extract each channel from an `MCSMU` object as its own virtual `SMU` object like so:
-```java
-MCSMU multiChannel = new K2600B(new GPIBAddress(0, 14));
-SMU   channel0     = multiChannel.getChannel(0);
-SMU   channel1     = multiChannel.getChannel(1);
-```
-thus allowing you to control each channel as if it was a separate SMU. The obvious advantage of this is that if we had two SMUs and at some point they get replaced with a two-channel SMU, the code will only require minimal change:
-```java
-SMU smu1 = new K2450(new GPIBAddress(0,15));
-SMU smu2 = new K236(new GPIBAddress(0,16));
-
-IVPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
-```
-would only need to change to:
-```java
-MCSMU smu  = new K2600B(new GPIBAddress(0,14));
+MCMSU smu  = new K2600B(new TCPIPAddress("192.168.0.5"));
 SMU   smu1 = smu.getChannel(0);
 SMU   smu2 = smu.getChannel(1);
 
-IVPoint[] p1 = smu1.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, false);
-IVPoint[] p2 = smu2.doLinearSweep(SMU.Source.VOLTAGE, 0, 10, 5, 500, true);
+doMeasurement(smu1, smu2);
 ```
 
-## *"Yes but Will, why didn't you write it in Python?"*
-<p align="right"><a href="#instrument-basics">Top ↑</a></p>
+Both will result in the same measurement being performed but on different SMUs.
 
-Simply put, everything I talked about in the last section, Python cannot do. It doesn't allow for proper abstractification and generally lacks the rigidity that is needed for creating a well maintainable library.
+Below are listed all the instrument type interfaces:
 
-Python has a "live and let live" attitude to coding. It works very well for projects with a single developer, allowing you to quickly hack together a program to do what you want. However, it falls down when it comes to projects that are collaborative or in situations where you expect your code to be extended by someone else in the future. In this respect it is much like MATLAB. Personally, I have found that whenever I have come across something written in Python or MATLAB, it is usually easier for me to start from scratch than try to understand what's been written and extend it.
+| Interface  | Description                    |
+| ---------- | ------------------------------ |
+| `TMeter`   | Thermometer                    |
+| `MSTMeter` | Multi-Sensor Thermometer       |
+| `VMeter`   | Voltmeter                      |
+| `IMeter`   | Ammeter                        |
+| `VSource`  | Voltage Source                 |
+| `ISource`  | Current Source                 |
+| `IVMeter`  | Multimeter                     |
+| `IVSource` | Voltage/Current Source         |
+| `SMU`      | Source-Measure Unit            |
+| `MCSMU`    | Multi-Channel SMU              |
+| `TC`       | Temperature Controller         |
+| `MSTC`     | Multi-Sensor TC                |
+| `MSMOTC`   | Multi-Sensor + Multi-Output TC |
+| `LockIn`   | Lock-In Amplifier              |
+| `DPLockIn` | Dual-Phase Lock-In Amplifier   |
+| `DCPower`  | DC Power Supply                |
+| `VPreAmp`  | Voltage Pre-Amplifier          |
 
-To highlight this, the closest to an abstract method you can get in Python is to make the base method simply throw an exception so if extending classes do not override the method then calling it will cause your program to crash. Therefore, an unimplemented method could go unused and thus un-noticed for years before someone uses it and everything blows up, with the user mostly clueless about why it just won't work. This is in stark contrast to Java where the code will not even compile unless all required methods are implemented, thus forcing you to implement everything you are supposed to.
+Some of these extend from each other. For instance `IVMeter` is `IMeter` and `VMeter` combined, and `SMU` is `IVMeter` and `IVSource` combined.
 
-The reason for this is that Python has a very weak implementation of object orientation. Part of the OO philosophy is designed to provide an in-code means of aiding collaborative work. To Python, this would be considered "hand-holding" and is thus not implemented in favour of a simplified syntax.
+![](https://i.imgur.com/Ii3oW4W.png)
 
-(Not to mention that this simplified syntax somehow ends up being simply awful and its execution is one of the slowest and most inefficient on the planet.)
+For this result, an `SMU` object will be considered to be a valid `VMeter`, `IMeter`, `VSource`, `ISource`, `IVMeter` or `IVSource` as well as just an `SMU`. So if you wrote some code that required a voltmeter (`VMeter`), you can stick in an SMU (`SMU`) to act as one instead.
 
-Java has a much more strongly team-focussed outlook, providing the basic structures needed to define your own order and make sure future work doesn't stray from the path you set at the beginning. Implementing many OO structures like interfaces, abstract classes and methods, generic classes and its self-documenting comment system "JavaDoc". Java developers also bend over backwards to maintain backwards compatibility (heh) with new versions of Java, unlike with Python where the "live and let live" policy allows them to freely break code with each new release (see version 2.7 -> 3.0 fiasco).
+Likewise, temperature controllers are considered to be thermometers with extra functionality. Therefore, a `TC`/`MSTC`/`MSMOTC` can be considered to be a valid `TMeter` object (since the functionality of a `TMeter` is a sub-set of that of a `TC`).
 
-Java is also compiled. It first gets compiled to a generic machine code which then gets compiled to native machine code at run-time, thus maintaining platform independence whilst also boasting speeds equivalent to something written in C/C++. 
+## Channels as Virtual Instruments
 
-Syntax-wise, it takes the best parts of the C++ syntax whilst removing all the complications that normally come with such a low-level language, providing an experience that is really only slightly more complex than Python. It's in-built documenting system, called "JavaDoc", allows for documentation to be automatically generated as the code is written by use of special comments, further increasing the readability of code.
+To further this theme of interchangeability, multi-channel interfaces (like `MCSMU`, `MSTMeter`, `MSTC` etc) can be considered to be collections of their single-sensor counterparts. For example, an `MCSMU` with 2 channels can be considered to be a collection of 2 single-channel `SMU` objects. This is how you generally should treat multiple channels in `JISA`. For instance, if we take the Keithley 2600B SMU (which has 2 channels), we can extract each as its own `SMU` object like so:
 
-It is also worth nothing that writing a library in Java offers the ability to import and use it in many different languages, including:
-* Java (duh)
-* Python (using Jython interpreter)
-* Even gosh-darn MATLAB (since MATLAB is written in Java)
+```java
+MCSMU mcsmu    = new K2600B(new TCPIPAddress("192.168.0.2"));
+SMU   channelA = mcsmu.getChannel(0);
+SMU   channelB = mcsmu.getChannel(1);
+```
 
-Therefore, writing the library in Java provides much more flexibility in how it can be used, allowing it to be used in multiple different languages despite only be written in one of them.
+This can also be done with multi-output temperature controllers, splitting each PID output controller into individual `TC` objects and for `MSTC` and `MSMOTC` objects you can extract each temperature sensor as a `TMeter` object.
 
-Last point asside, the choice largely boiled down:
+```java
+MSMOTC  tc     = new LS336(new SerialAddress(6));
+TC      base   = tc.getOutput(0);
+TC      stage  = tc.getOutput(1);
 
-* Python has a slightly more gradual learning-curve in the short term, but will likely cause crappy, unreadable, broken code in the long-run as other people try to extend the library.
+TMeter  sample = tc.getSensor(2);
+TMeter  arm    = tc.getSensor(3);
+```
 
-* Java has a slightly steeper learning-curve in the short term, but will ensure the library has a long life and make sure extensions to it are consistent with the already existing code, even after those who originally worked on it are no-longer around to help.
+These individual virtual instruments will now control their respective channel as if you were giving the relevant channel-specific commands to the multi-channel instrument object itself.
 
-So to conclude, I LIKE JAVA OKAY.
+For example:
+
+```java
+channelA.setVoltage(15.5);
+channelB.setCurrent(50e-3);
+
+// == is the same as ==
+
+mcsmu.setVoltage(0, 15.5);
+mcmsu.setCurrent(1, 50e-3);
+```
+
+This lets you generalise your program so that it can be used with whatever combination of SMU channels the user wants. (ie two separate SMUs can be swapped out for a single 2-channel SMU and your code won't need to change).
+
+**It is recommended that you always interact with multi-channel instruments this way.** Not only does it make your code more readable, but it also makes it easier to swap out instruments further down the road.
+
+More specific information about this can be found on the relevant instrument type page.
