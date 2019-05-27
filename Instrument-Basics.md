@@ -118,7 +118,7 @@ For reference, all supported instruments and their corresponding classes are lis
 
 To connect to an instrument, `JISA` needs to know where it is and how to talk to it. For example, it might be connected on address 20 over GPIB or it might be at `192.168.0.3` over TCP-IP.
 
-To represent this, `JISA` uses `Address` objects. For each type of connection there is a relevant class. Below is listed all the available `Address` types in `JISA`. Parameters surrounded by `[ ... ]` are optional.
+To represent this, `JISA` uses `Address` objects. For each type of connection there is a relevant class. Below is listed all the available `Address` types in `JISA`.
 
 | Connection Type     | Address Class                             | Comments                  |
 | ------------------- | ----------------------------------------- | ------------------------- |
