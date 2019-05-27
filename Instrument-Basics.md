@@ -307,6 +307,8 @@ For this result, an `SMU` object will be considered to be a valid `VMeter`, `IMe
 
 Likewise, temperature controllers are considered to be thermometers with extra functionality. Therefore, a `TC`/`MSTC`/`MSMOTC` can be considered to be a valid `TMeter` object (since the functionality of a `TMeter` is a sub-set of that of a `TC`).
 
+![](https://i.imgur.com/PF8d76A.png)
+
 ## Channels as Virtual Instruments
 
 To further this theme of interchangeability, multi-channel interfaces (like `MCSMU`, `MSTMeter`, `MSTC` etc) can be considered to be collections of their single-sensor counterparts. For example, an `MCSMU` with 2 channels can be considered to be a collection of 2 single-channel `SMU` objects. This is how you generally should treat multiple channels in `JISA`. For instance, if we take the Keithley 2600B SMU (which has 2 channels), we can extract each as its own `SMU` object like so:
