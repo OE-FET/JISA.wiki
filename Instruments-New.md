@@ -30,9 +30,14 @@ tc  = LS336(SerialAddress(5))
 ```
 
 ### Contents
-1. Examples
-2. Instrument Classes
-3. Address Classes
+
+1. [Examples](#examples)
+2. [Instrument Classes](#instrument-classes)
+3. [Instrument Addresses](#instrument-addresses)
+4. [Basic Instrument Functionality](#basic-instrument-functionality)
+5. [Exceptions when Connecting](#exceptions-when-connecting)
+6. [Instrument Interfaces](#instrument-interfaces)
+7. [Channels as Virtual Instruments](#channels-as-virtual-instruments)
 
 ## Examples
 
@@ -105,33 +110,32 @@ To connect to an instrument, `JISA` needs to know where it is and how to talk to
 
 To represent this, `JISA` uses `Address` objects. For each type of connection there is a relevant class. Below is listed all the available `Address` types in `JISA`. Parameters surrounded by `[ ... ]` are optional.
 
-| Connection Type     | Address Class                             | Comments                 |
-| ------------------- | ----------------------------------------- | ------------------------ |
-| **GPIB**            | `GPIBAddress(board, address)`             |                          |
-| [](<>)              | `GPIBAddress(address)`                    | Assume first GPIB board  |
-| _Example_           | `GPIBAddress(0, 24)`                      | Board 0, Address 24      |
-| [](<>)              | [](<>)                                    | [](<>)                   |
-| **Serial**          | `SerialAddress(portNumber)`               |                          |
-| _Example_           | `SerialAddress(3)`                        | COM port 3               |
-| [](<>)              | [](<>)                                    | [](<>)                   |
-| **USB-TMC**         | `USBAddress(board, vID, pID, sNo)`        |                          |
-| [](<>)              | `USBAddress(vID, pID, sNo)`               | Assume first USB board   |
-| _Example_           | `USBAddress(0x05E6, 0x2450, "5EA2")`      |                          |
-| [](<>)              | [](<>)                                    | [](<>)                   |
-| **TCP-IP (VXI-11)** | `TCPIPAddress(board, host)`               |                          |
-| [](<>)              | `TCPIPAddress(host)`                      | Assume first NIC         |
-| _Example_           | `TCPIPAddress("192.168.0.2")`             | First NIC, IP Address    |
-| [](<>)              | [](<>)                                    | [](<>)                   |
-| **TCP-IP (Raw)**    | `TCPIPSocketAddress(board, host, port)`   |                          |
-| [](<>)              | `TCPIPSocketAddress(host, port)`          | Assume first NIC         |
-| _Example_           | `TCPIPSocketAddress("192.168.0.2", 7777)` | 192.168.0.2 port 7777    |
-| [](<>)              | [](<>)                                    | [](<>)                   |
-| **Modbus RTU**      | `ModbusAddress(port, unit)`               |                          |
-| _Example_           | `ModbusAddress(3, 12)`                    | COM Port 3, Unit 12      |
-| [](<>)              | [](<>)                                    | [](<>)                   |
-| **VISA ID**         | `StrAddress(visaResourceID)`              | Convert from VISA address                         |
-| _Example_           | `StrAddress("GPIB0::12::INSTR")`          | GPIB board 0, address 12 |
-
+| Connection Type     | Address Class                             | Comments                  |
+| ------------------- | ----------------------------------------- | ------------------------- |
+| **GPIB**            | `GPIBAddress(board, address)`             |                           |
+| [](<>)              | `GPIBAddress(address)`                    | Assume first GPIB board   |
+| _Example_           | `GPIBAddress(0, 24)`                      | Board 0, Address 24       |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **Serial**          | `SerialAddress(portNumber)`               |                           |
+| _Example_           | `SerialAddress(3)`                        | COM port 3                |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **USB-TMC**         | `USBAddress(board, vID, pID, sNo)`        |                           |
+| [](<>)              | `USBAddress(vID, pID, sNo)`               | Assume first USB board    |
+| _Example_           | `USBAddress(0x05E6, 0x2450, "5EA2")`      |                           |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **TCP-IP (VXI-11)** | `TCPIPAddress(board, host)`               |                           |
+| [](<>)              | `TCPIPAddress(host)`                      | Assume first NIC          |
+| _Example_           | `TCPIPAddress("192.168.0.2")`             | First NIC, IP Address     |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **TCP-IP (Raw)**    | `TCPIPSocketAddress(board, host, port)`   |                           |
+| [](<>)              | `TCPIPSocketAddress(host, port)`          | Assume first NIC          |
+| _Example_           | `TCPIPSocketAddress("192.168.0.2", 7777)` | 192.168.0.2 port 7777     |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **Modbus RTU**      | `ModbusAddress(port, unit)`               |                           |
+| _Example_           | `ModbusAddress(3, 12)`                    | COM Port 3, Unit 12       |
+| [](<>)              | [](<>)                                    | [](<>)                    |
+| **VISA ID**         | `StrAddress(visaResourceID)`              | Convert from VISA address |
+| _Example_           | `StrAddress("GPIB0::12::INSTR")`          | GPIB board 0, address 12  |
 
 ## Basic Instrument Functionality
 
@@ -199,17 +203,82 @@ except Exception as e:
   quit()
 ```
 
+## Instrument Interfaces
 
-## Abstract Types
+Whilst each make/model of instrument is represented in `JISA` with its own class, these classes are further organised around a set of interfaces corresponding to the type of instrument it controls. In general, an interface is like a class but all of its functions have no code in them. You can then create a class that "implements" your interface and as a result will be required to have all the functions that the interface has.
 
-Each "type" of instrument is defined in `JISA` through a series of abstract definitions. Essentially what this means, is that each of the listed driver classes in the previous section are categorised based on what type of instrument they control.
+In the context of `JISA`, this is used to define what standard functions `Instrument` objects should have based on what type of instrument they control. For example, the `K2450` and `K236` classes both implement the `SMU` interface (since they're both SMUs). This means that when we create `K2450` and `K236` objects:
 
-These definitions require any class that claims to be of that type to implement a standard set of methods, thus ensuring that all instruments of the same type are usable, through `JISA`, in the same way. This allows for one make/model of a device to be swapped out for another of the same type without having to change the reset of your program.
+```java
+K2450 smu1 = new K2450(new GPIBAddress(17));
+K236  smu2 = new K236(new GPIBAddress(20));
+```
 
-These types are:
+We no-longer have to think about them as `K2450` or `K236` objects, but simply as `SMU` objects:
 
-| Class      | Description                    |
+```java
+SMU smu1 = new K2450(new GPIBAddress(17));
+SMU smu2 = new K236(new GPIBAddress(20));
+```
+
+The obvious advantage of this is that you can write code to perform a measurement without needing to know what make/model of instrument you're using, just the type, for instance with two SMUs:
+
+```java
+void doMeasurement(SMU smu1, SMU smu2) {
+
+  smu1.setCurrent(0.0);
+  smu2.setCurrent(0.0);
+
+  smu1.turnOn();
+  smu2.turnOn();
+
+  for (double I : Util.makeLinearArray(0.0, 50e-3, 11)) {
+
+    smu1.setCurrent(I);
+
+    double V          = smu2.getVoltage();
+    double resistance = V / I;
+
+    System.out.println(resistance);
+
+  }
+
+}
+```
+
+So now we can run this measurement with any two SMUs, since we know that whatever the make/model they will have the standard functions that we used in `doMeasurement(...)`. For example using a Keithley 2450 and a Keithley 236:
+
+```java
+SMU smu1 = new K2450(new GPIBAddress(17));
+SMU smu2 = new K236(new GPIBAddress(20));
+
+doMeasurement(smu1, smu2);
+```
+
+or if we wanted to run it using the two channels on a Keithley 2600B instead (more on this in the next section):
+
+```java
+MCMSU smu  = new K2600B(new TCPIPAddress("192.168.0.5"));
+SMU   smu1 = smu.getChannel(0);
+SMU   smu2 = smu.getChannel(1);
+
+doMeasurement(smu1, smu2);
+```
+
+Both will result in the same measurement being performed but on different SMUs.
+
+Below are listed all the instrument type interfaces:
+
+| Interface  | Description                    |
 | ---------- | ------------------------------ |
+| `TMeter`   | Thermometer                    |
+| `MSTMeter` | Multi-Sensor Thermometer       |
+| `VMeter`   | Voltmeter                      |
+| `IMeter`   | Ammeter                        |
+| `VSource`  | Voltage Source                 |
+| `ISource`  | Current Source                 |
+| `IVMeter`  | Multimeter                     |
+| `IVSource` | Voltage/Current Source         |
 | `SMU`      | Source-Measure Unit            |
 | `MCSMU`    | Multi-Channel SMU              |
 | `TC`       | Temperature Controller         |
@@ -219,28 +288,18 @@ These types are:
 | `DPLockIn` | Dual-Phase Lock-In Amplifier   |
 | `DCPower`  | DC Power Supply                |
 | `VPreAmp`  | Voltage Pre-Amplifier          |
-| `VMeter`   | Voltmeter                      |
-| `IMeter`   | Ammeter                        |
-| `VSource`  | Voltage Source                 |
-| `ISource`  | Current Source                 |
-| `IVMeter`  | Multimeter                     |
-| `IVSource` | Voltage/Current Source         |
 
-Therefore, you can simply type your instrument object by its abstract type instead of the full driver class name. For example, if we have a Keithley 2450 (`K2450`):
+Some of these extend from each other. For instance `IVMeter` is `IMeter` and `VMeter` combined, and `SMU` is `IVMeter` and `IVSource` combined.
 
-```java
-SMU smu = new K2450(new GPIBAddress(20));
-```
+![](https://i.imgur.com/Ii3oW4W.png)
 
-We have simply specified its type as `SMU`, this the program will consider it only as an `SMU` without anything specific to its make and model. Thus, this `smu` variable can be re-assigned to another `SMU` without issue:
+For this result, an `SMU` object will be considered to be a valid `VMeter`, `IMeter`, `VSource`, `ISource`, `IVMeter` or `IVSource` as well as just an `SMU`. So if you wrote some code that required a voltmeter (`VMeter`), you can stick in an SMU (`SMU`) to act as one instead.
 
-```java
-smu = new K236(new GPIBAddress(17));
-```
+Likewise, temperature controllers are considered to be thermometers with extra functionality. Therefore, a `TC`/`MSTC`/`MSMOTC` can be considered to be a valid `TMeter` object (since the functionality of a `TMeter` is a sub-set of that of a `TC`).
 
 ## Channels as Virtual Instruments
 
-To further this theme of interchangeability, `JISA` allows you to represent channels of multi-channel type instruments as individual virtual single-channel instruments. For example, an `MCSMU` with 2 channels can be represented as 2 individual `SMU` objects like so:
+To further this theme of interchangeability, multi-channel interfaces (like `MCSMU`, `MSTMeter`, `MSTC` etc) can be considered to be collections of their single-sensor counterparts. For example, an `MCSMU` with 2 channels can be considered to be a collection of 2 single-channel `SMU` objects. This is how you generally should treat multiple channels in `JISA`. For instance, if we take the Keithley 2600B SMU (which has 2 channels), we can extract each as its own `SMU` object like so:
 
 ```java
 MCSMU mcsmu    = new K2600B(new TCPIPAddress("192.168.0.2"));
@@ -275,44 +334,6 @@ mcmsu.setCurrent(1, 50e-3);
 
 This lets you generalise your program so that it can be used with whatever combination of SMU channels the user wants. (ie two separate SMUs can be swapped out for a single 2-channel SMU and your code won't need to change).
 
-**It is recommended that you always interact with multi-channel instruments this way.** Not only does it make your code more readable, but I also makes it easier to swap out instruments further down the road.
+**It is recommended that you always interact with multi-channel instruments this way.** Not only does it make your code more readable, but it also makes it easier to swap out instruments further down the road.
 
-## Instrument Interfaces - Down the Rabbit Hole
-
-**Warning: Here be dragons.** The information in this section is in no-way necessary for making programs in `JISA`. It is useful for creating extremely generalised code if should wish to though. It is mostly here for reference.
-
-**_Seriously, if you don't understand any of this, that is normal, just turn away._**
-
-Instrument type classification goes even further in `JISA` than the simple overview provided in the "Abstract Types" section.
-
-Most instruments can be broken down into smaller components. For example, if you think about it, an SMU is the combination of a voltmeter, ammeter, voltage source and current source (or the combination of a multimeter and an IV-source). Therefore, if we wanted, we could use an `SMU` as any one of these.
-
-To properly represent this, `JISA` employs a series of base types (called "interfaces" in Java). You will likely recognise most of them from the "Abstract Types" section.
-
-| Class     | Description     |
-| --------- | --------------- |
-| `VMeter`  | Voltmeter       |
-| `IMeter`  | Ammeter         |
-| `VSource` | Voltage Source  |
-| `ISource` | Current Source  |
-| `TMeter`  | Thermometer     |
-| `FMeter`  | Frequency Meter |
-
-There are then classes that are made by combining these base types:
-
-| Combined   |     | Base 1    |     | Base 2    |
-| ---------- | --- | --------- | --- | --------- |
-| `IVMeter`  | =   | `VMeter`  | +   | `IMeter`  |
-| `IVSource` | =   | `VSource` | +   | `ISource` |
-
-For example, taking the `SMU` type, we can draw a diagram:
-
-![](https://i.imgur.com/Ii3oW4W.png)
-
-The result of this, is that in a program we can now "reduce" an `SMU` into any of these base or combined types. For example, if we want to use an SMU simply as a voltmeter then we could use `asVoltmeter()` like so:
-
-```java
-VMeter vMeter = smu.asVoltmeter();
-```
-
-This will configure the SMU to source 0 current and measure voltage, returning itself as a `VMeter` object, thus allowing you to treat the SMU as if it were simply a voltmeter.
+More specific information about this can be found on the relevant instrument type page.
