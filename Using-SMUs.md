@@ -1,3 +1,5 @@
+![](https://i.imgur.com/fKRrqHx.png)
+
 # Using SMUs
 The standard functionality of SMUs in `JISA` is defined by the `SMU` interface. That is, every make/model of SMU in `JISA` (like `K2450`, `K2600B` etc) is considered to be an `SMU` with a standard set of functions that you can use on it.
 
