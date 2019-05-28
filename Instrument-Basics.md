@@ -133,9 +133,9 @@ To represent this, `JISA` uses `Address` objects. For each type of connection th
 | [](<>)           | `USBAddress(vID, pID, sNo)`             | Assume first USB board    |
 | _Example_        | `USBAddress(0x05E6, 0x2450, "5EA2")`    |                           |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **TCP-IP (LXI)** | `TCPIPAddress(board, host)`             |                           |
+| **TCP-IP (LXI)** | `TCPIPAddress(nic, host)`               |                           |
 | [](<>)           | `TCPIPAddress(host)`                    | Assume first NIC          |
-| _Example_        | `TCPIPAddress("192.168.0.2")`           | First NIC, IP Address     |
+| _Example_        | `TCPIPAddress(0, "192.168.0.2")`        | First NIC, IP Address     |
 | [](<>)           | [](<>)                                  | [](<>)                    |
 | **TCP-IP (Raw)** | `TCPIPSocketAddress(nic, ip, port)`     |                           |
 | [](<>)           | `TCPIPSocketAddress(ip, port)`          | Assume first NIC          |
