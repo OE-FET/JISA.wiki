@@ -1,4 +1,4 @@
-![](https://i.imgur.com/lVp9xPP.png)
+![](https://i.imgur.com/mWKlGe6.png)
 
 # Instruments
 
