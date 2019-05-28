@@ -1,3 +1,5 @@
+![](https://i.imgur.com/lVp9xPP.png)
+
 # Instruments
 
 `JISA` is an object-oriented (OO) library, especially when it comes to instruments. For this reason, if you are unfamiliar with OO (ie objects and classes), then please read the OO tutorial page [here](./OO).
