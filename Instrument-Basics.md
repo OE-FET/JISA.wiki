@@ -137,8 +137,8 @@ To represent this, `JISA` uses `Address` objects. For each type of connection th
 | [](<>)           | `TCPIPAddress(host)`                    | Assume first NIC          |
 | _Example_        | `TCPIPAddress(0, "192.168.0.2")`        | First NIC, IP Address     |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **TCP-IP (Raw)** | `TCPIPSocketAddress(nic, ip, port)`     |                           |
-| [](<>)           | `TCPIPSocketAddress(ip, port)`          | Assume first NIC          |
+| **TCP-IP (Raw)** | `TCPIPSocketAddress(nic, host, port)`   |                           |
+| [](<>)           | `TCPIPSocketAddress(host, port)`        | Assume first NIC          |
 | _Example_        | `TCPIPSocketAddress("192.168.0.2", 77)` | 192.168.0.2 port 77       |
 | [](<>)           | [](<>)                                  | [](<>)                    |
 | **Modbus RTU**   | `ModbusAddress(port, unit)`             |                           |
