@@ -120,7 +120,7 @@ To connect to an instrument, `JISA` needs to know where it is and how to talk to
 
 To represent this, `JISA` uses `Address` objects. For each type of connection there is a relevant class. Below is listed all the available `Address` types in `JISA`.
 
-| Connection Type  | Address Class                           | Comments                  |
+| Type             | Address Class                           | Comments                  |
 | ---------------- | --------------------------------------- | ------------------------- |
 | **GPIB**         | `GPIBAddress(board, address)`           |                           |
 | [](<>)           | `GPIBAddress(address)`                  | Assume first GPIB board   |
