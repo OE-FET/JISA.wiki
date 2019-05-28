@@ -120,32 +120,32 @@ To connect to an instrument, `JISA` needs to know where it is and how to talk to
 
 To represent this, `JISA` uses `Address` objects. For each type of connection there is a relevant class. Below is listed all the available `Address` types in `JISA`.
 
-| Connection Type     | Address Class                           | Comments                  |
-| ------------------- | --------------------------------------- | ------------------------- |
-| **GPIB**            | `GPIBAddress(board, address)`           |                           |
-| [](<>)              | `GPIBAddress(address)`                  | Assume first GPIB board   |
-| _Example_           | `GPIBAddress(0, 24)`                    | Board 0, Address 24       |
-| [](<>)              | [](<>)                                  | [](<>)                    |
-| **Serial**          | `SerialAddress(portNumber)`             |                           |
-| _Example_           | `SerialAddress(3)`                      | COM port 3                |
-| [](<>)              | [](<>)                                  | [](<>)                    |
-| **USB-TMC**         | `USBAddress(board, vID, pID, sNo)`      |                           |
-| [](<>)              | `USBAddress(vID, pID, sNo)`             | Assume first USB board    |
-| _Example_           | `USBAddress(0x05E6, 0x2450, "5EA2")`    |                           |
-| [](<>)              | [](<>)                                  | [](<>)                    |
-| **TCP-IP (VXI-11)** | `TCPIPAddress(board, host)`             |                           |
-| [](<>)              | `TCPIPAddress(host)`                    | Assume first NIC          |
-| _Example_           | `TCPIPAddress("192.168.0.2")`           | First NIC, IP Address     |
-| [](<>)              | [](<>)                                  | [](<>)                    |
-| **TCP-IP (Raw)**    | `TCPIPSocketAddress(board, host, port)` |                           |
-| [](<>)              | `TCPIPSocketAddress(host, port)`        | Assume first NIC          |
-| _Example_           | `TCPIPSocketAddress("192.168.0.2", 77)` | 192.168.0.2 port 77       |
-| [](<>)              | [](<>)                                  | [](<>)                    |
-| **Modbus RTU**      | `ModbusAddress(port, unit)`             |                           |
-| _Example_           | `ModbusAddress(3, 12)`                  | COM Port 3, Unit 12       |
-| [](<>)              | [](<>)                                  | [](<>)                    |
-| **VISA ID**         | `StrAddress(visaResourceID)`            | Convert from VISA address |
-| _Example_           | `StrAddress("GPIB0::12::INSTR")`        | GPIB board 0, address 12  |
+| Connection Type  | Address Class                           | Comments                  |
+| ---------------- | --------------------------------------- | ------------------------- |
+| **GPIB**         | `GPIBAddress(board, address)`           |                           |
+| [](<>)           | `GPIBAddress(address)`                  | Assume first GPIB board   |
+| _Example_        | `GPIBAddress(0, 24)`                    | Board 0, Address 24       |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **Serial**       | `SerialAddress(portNumber)`             |                           |
+| _Example_        | `SerialAddress(3)`                      | COM port 3                |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **USB-TMC**      | `USBAddress(board, vID, pID, sNo)`      |                           |
+| [](<>)           | `USBAddress(vID, pID, sNo)`             | Assume first USB board    |
+| _Example_        | `USBAddress(0x05E6, 0x2450, "5EA2")`    |                           |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **TCP-IP (LXI)** | `TCPIPAddress(board, host)`             |                           |
+| [](<>)           | `TCPIPAddress(host)`                    | Assume first NIC          |
+| _Example_        | `TCPIPAddress("192.168.0.2")`           | First NIC, IP Address     |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **TCP-IP (Raw)** | `TCPIPSocketAddress(nic, ip, port)`     |                           |
+| [](<>)           | `TCPIPSocketAddress(ip, port)`          | Assume first NIC          |
+| _Example_        | `TCPIPSocketAddress("192.168.0.2", 77)` | 192.168.0.2 port 77       |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **Modbus RTU**   | `ModbusAddress(port, unit)`             |                           |
+| _Example_        | `ModbusAddress(3, 12)`                  | COM Port 3, Unit 12       |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **VISA ID**      | `StrAddress(visaResourceID)`            | Convert from VISA address |
+| _Example_        | `StrAddress("GPIB0::12::INSTR")`        | GPIB board 0, address 12  |
 
 ## Basic Instrument Functionality
 
