@@ -1,5 +1,5 @@
 
-![](https://i.imgur.com/zC0xieY.png)
+![](https://i.imgur.com/klKubQX.png)
 
 # Grids
 One of the simplest containers for GUI elements is the `Grid` element. This takes multiple other elements and arranges them in a grid. This is an incredibly versatile yet basic functionality that allows for more complex GUIs to be built up from the individual element "building block".
@@ -103,14 +103,14 @@ Each element will be added starting from left to right, starting a new row based
 
 Whichever way it is done, the above code would produce the following:
 
-![](https://i.imgur.com/SrTG5Kv.png))
+![](https://i.imgur.com/DdCgGAk.png)
 
 ## Number of Columns
 <p align="right"><a href="#grids">Top ↑</a></p>
 
 By default, a `Grid` arranges elements in 3 columns, like so:
 
-![](https://i.imgur.com/Kixg2ia.png)
+![](https://i.imgur.com/dh2vuiL.png)
 
 This number can be changed by use of:
 ```java
@@ -122,14 +122,14 @@ grid.setNumColumns(4);
 ```
 leaving us with:
 
-![](https://i.imgur.com/2eWjY4Z.png)
+![](https://i.imgur.com/0HqVeSM.png)
 
 or:
 ```java
 grid.setNumColumns(2);
 ```
 
-![](https://i.imgur.com/m9zdd01.png)
+![](https://i.imgur.com/VZTsV7X.png)
 
 You can also specify the number of columns as part of the constructor:
 
@@ -158,26 +158,26 @@ For example, to make the elements grow to fill space only in the vertical direct
 grid.setGrowth(false, true);
 ```
 
-![](https://i.imgur.com/Ekq920T.png)
+![](https://i.imgur.com/hVfAuEo.png)
 
 alternatively, growth only horizontally:
 ```java
 grid.setGrowth(true, false);
 ```
 
-![](https://i.imgur.com/DHZgT68.png)
+![](https://i.imgur.com/WWDpNBj.png)
 
 no growth:
 ```java
 grid.setGrowth(false, false);
 ```
-![](https://i.imgur.com/V1fHXQz.png)
+![](https://i.imgur.com/nn1rzm7.png)
 
 or, full growth:
 ```java
 grid.setGrowth(true, true);
 ```
-![](https://i.imgur.com/10lBWtx.png)
+![](https://i.imgur.com/CTCKUGw.png)
 
 ## Variable Column Count
 <p align="right"><a href="#grids">Top ↑</a></p>
@@ -231,7 +231,7 @@ grid.show()
 ```
 This will result in:
 
-![](https://i.imgur.com/jk4CKDn.png)
+![](https://i.imgur.com/xvWA6Sy.png)
 
 ## Toolbar Buttons
 <p align="right"><a href="#grids">Top ↑</a></p>
@@ -294,7 +294,7 @@ main()
 ```
 This results in:
 
-![](https://i.imgur.com/zC0xieY.png)
+![](https://i.imgur.com/9KFiFjm.png)
 
 and when the button is clicked:
 
