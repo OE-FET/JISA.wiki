@@ -1,3 +1,5 @@
+![](https://i.imgur.com/OOYfBzf.png)
+
 # Making Large Control Programs
 
 If you are intending on making a full-on control program for a set-up, it is often helpful to stick to some guide-lines in terms of what it should contains and how it's laid-out.
@@ -22,6 +24,7 @@ In this example, the class `MyGrid` will be a `Grid` titled "My Grid" with 2 col
 val myGrid = MyGrid()
 myGrid.show()
 ```
+
 we would get a blank window titled "My Grid", just as if we have created a grid with that name and shown it:
 
 ```kotlin
@@ -46,25 +49,189 @@ class MyGrid : Grid("My Grid", 2) {
 
 Now, `MyGrid` objects will be a `Grid` containing a `Table` and `Plot`. Basically we have created a new GUI element by combining the standard ones.
 
-## Main Window
+Showing it as before would give us:
 
-When creating a control program, you will typically want everything to be contained within a single window. You will then most likely want everything to be sectioned into tabs like with a `Tabs` element. Therefore, it is usually a good idea to start by creating a `MainWindow` class that extends `Tabs` and then creating new classes that extend `Grid` for each page you wish to add to the `Tabs`.
+![](https://i.imgur.com/s4YPe5i.png)
+
+## Instrument Connections
+
+The first tab to create is normally one to allow connections to your instruments to be configured and made. As usual, let's start by extending `Grid`:
 
 ```kotlin
-class MainWindow : Tabs("My Experiment") {
+class Connections : Grid("Connections", 2) {
 
-  val connections = Connections(this)
-  val configs     = Configs(this)
-  val experiment  = Experiment(this)
-  val results     = Results(this)
+}
+```
 
+Now, we want to add `InstrumentConfig` elements to this `Grid` to represent each instrument connection that we want to form. For instance, if we want two `SMU`s, a `TC`, and a `LockIn`:
+
+```kotlin
+class Connections : Grid("Connections", 2) {
+
+  // Create each element that we want to add to the grid
+  val smu1   = InstrumentConfig.SMU("SMU 1")
+  val smu2   = InstrumentConfig.SMU("SMU 2")
+  val tc     = InstrumentConfig.TC("Temperature Controller")
+  val lockIn = InstrumentConfig.LockIn("Lock-In Amplifier")
+
+  // Add them all to this grid when created
   init {
-
-    addAll(connections, configs, experiment, results)
-    setMaximised(true)
-    setExitOnClose(true)
-
+    addAll(smu1, smu2, tc, lockIn)
   }
 
 }
 ```
+
+If we were to create a `Connections` element now and `show()` it:
+
+```kotlin
+val connections = Connections()
+connections.show()
+```
+
+we would get:
+
+![](https://i.imgur.com/kwuB8cs.png)
+
+## Instrument Configuration
+
+The next element you will likely want to create is one to configure which instrument and which channel on which instrument is used for what purpose. From our previous example, we have two `SMU` connections. Let's say that this is because we want an SMU channel to be connected to source-drain and one to be connected to source-gate. This means that we might need up to two SMUs connected if they both only have one channel.
+
+However, the user could also connect up one two-channeled SMU and use that. To enable this we create `SMUConfig` elements, which will allow the user to select which SMU to use, which channel (if applicable) and set the voltage/current compliance limits on that channel.
+
+When created, we will require this element to take the `Connections` tab as an argument because it will need to access the connections we stored in it.
+
+```kotlin
+class Configs(connections: Connections) : Grid("Configuration", 2) {
+
+  // SMU config that can use either of the SMU connections we defined in `Connections`
+  val sdSMU = SMUConfig("Source-Drain", connections.smu1, connections.smu2)
+  val sgSMU = SMUConfig("Source-Gate", connections.smu1, connections.smu2)
+
+  // TC config that can use either of the TC connections we defined in `Connections`
+  val tc    = TCConfig("Temperature Control", connections.tc)
+
+  // Add all elements to this grid when it is created
+  init {
+    addAll(sdSMU, sgSMU, tc)
+  }
+
+}
+```
+
+Creating and showing:
+
+```kotlin
+val connections = Connections()
+val configs     = Configs(connections)
+
+configs.show()
+```
+
+![](https://i.imgur.com/jIeWb4t.png)
+
+## Logger and Dashboard
+
+You will normally want to monitor the various parameters in your experiment when running. Therefore you will want to have a logger running in the background, periodically logging important quantities and live-plotting them in a convenient dashboard type tab.
+
+To do this, we will need to not just extend `Grid` by adding elements but also by adding an extra two methods to start and stop the logger: `startLog()` and `stopLog()`.
+
+```kotlin
+class Dashboard : Grid("Dashboard", 3) {
+
+  val sdVPlot = Plot("Source-Drain Voltage")
+  val sdIPlot = Plot("Source-Drain Current")
+  val sgVPlot = Plot("Source-Gate Voltage")
+  val sgIPlot = Plot("Source-Gate Current")
+  val tPlot = Plot("Temperature")
+  val fPlot = Plot("Frequency")
+
+  val plots = arrayOf(sdVPlot, sdIPlot, sgVPlot, sgIPlot, tPlot, fPlot)
+
+  var rTask = RTask(2000) { t -> }
+  var log: ResultTable = ResultList("")
+
+  init {
+
+    addAll(sdVPlot, sdIPlot, sgVPlot, sgIPlot, tPlot, fPlot)
+
+    for (plot in plots) {
+        plot.showLegend(false)
+    }
+
+  }
+
+  // We will call this function when we want to start a log
+  fun startLog(file: String, sdSMU: SMU, sgSMU: SMU, tc: TC, lock: LockIn) {
+
+    // Create a new log file
+    log = ResultStream(
+      file,
+      Col("Time", "s"),
+      Col("SDV", "V"),
+      Col("SDI", "A"),
+      Col("SGV", "V"),
+      Col("SGI", "A"),
+      Col("T", "K"),
+      Col("f", "Hz")
+    )
+
+    // Clear all the plots of any old data
+    for (plot in plots) {
+      plot.clear()
+    }
+
+    // Tell the plots to watch the log file
+    sdVPlot.watchList(log, 0, 1)
+      .showMarkers(false)
+      .setColour(Colour.ORANGE)
+
+    sdIPlot.watchList(log, 0, 2)
+      .showMarkers(false)
+      .setColour(Colour.TEAL)
+
+    sgVPlot.watchList(log, 0, 3)
+      .showMarkers(false)
+      .setColour(Colour.PURPLE)
+
+    sgIPlot.watchList(log, 0, 4)
+      .showMarkers(false)
+      .setColour(Colour.RED)
+
+    tPlot.watchList(log, 0, 5)
+      .showMarkers(false)
+      .setColour(Colour.BLUE)
+
+    fPlot.watchList(log, 0, 6)
+      .showMarkers(false)
+      .setColour(Colour.CORNFLOWERBLUE)
+
+    // Create a new repeat-task to take log measurements every 2 seconds
+    rTask = RTask(2000) { t ->
+
+      log.addData(
+          t.getSecFromStart(),
+          sdSMU.getVoltage(),
+          sdSMU.getCurrent(),
+          sgSMU.getVoltage(),
+          sgSMU.getCurrent(),
+          tc.getTemperature(),
+          lock.getFrequency()
+      )
+
+    }
+
+    // Start the logger!
+    rTask.start()
+
+  }
+
+  fun stopLog() {
+    rTask.stop()
+    log.finalise()
+  }
+
+}
+```
+
+![](https://i.imgur.com/ucSZOVp.png)
