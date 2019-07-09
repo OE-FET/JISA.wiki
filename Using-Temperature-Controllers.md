@@ -33,6 +33,8 @@ double temperature = tmeter.getTemperature();
 
 ```kotlin
 val temperature = tmeter.getTemperature()
+// == or, using Kotlin magic ==
+val temperature = tmeter.temperature
 ```
 
 **Python**
