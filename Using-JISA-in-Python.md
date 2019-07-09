@@ -241,7 +241,7 @@ def main():
 
     # Create plot and make it plot current vs voltage in red
     plot = Plot("Plot of Results", "Voltage [V]", "Current [V]")
-    plot.watchList(results, 0, 1, "Sweep", Colour.RED)
+    plot.createSeries().watch(results).setName("Sweep").setColour(Colour.RED)
 
     # Create parameter inputs
     params = Fields("Parameters")
