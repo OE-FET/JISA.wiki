@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/R6gxY7d.png"/></p>
+<p align="center"><img src="https://i.imgur.com/TMV0Qh7.png"/></p>
 
 # Plots
 
