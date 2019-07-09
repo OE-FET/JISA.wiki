@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/D4f3KIN.png"/></p>
+<p align="center"><img src="https://i.imgur.com/R6gxY7d.png"/></p>
 
 # Plots
 
@@ -434,7 +434,7 @@ series = (plot.createSeries()
 
 This results in:
 
-![](https://i.imgur.com/D4f3KIN.png)
+![](https://i.imgur.com/R6gxY7d.png)
 
 It is important to note that the `SeriesGroup` object returned by this method contains each data series automatically created to contain the split data. It has all the same methods as a regular `Series` but will instead perform the relevant action on all series that it holds (as well as applying those settings to any series that are created within it in the future).
 
