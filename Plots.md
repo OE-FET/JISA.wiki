@@ -9,7 +9,7 @@ This offers a straight-forward means of creating, managing and displaying plots.
 ### Contents
 
 1.  [Creating a Plot](#creating-a-plot)
-2.  [Adding Data Manually](#adding-data-manually)
+2.  [Creating a Series](#creating-a-series)
 3.  [Live-Plotting Results](#live-plotting-results)
     -   [Individual Columns](#auto-plot-individual-columns)
     -   [All Columns](#auto-plot-all-columns)
