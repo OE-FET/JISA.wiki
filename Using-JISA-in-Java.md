@@ -70,8 +70,34 @@ public class Main {
 
 Run it by clicking the green play button on the top toolbar. You should see the output at the bottom reading something like:
 
-```
-/usr/lib/jvm/java-8-oracle/bin/java...
+    /usr/lib/jvm/java-8-oracle/bin/java...
 
-Hello World!
+    Hello World!
+
+## Variables
+
+Java is what's known as a "statically typed" language. This means that before using a variable in Java, it needs to be "declared". This is where you state its type and name. For example, if we wanted to store an integer, in a variable called `myInteger`, then we would have to declare our variable as an `int` like so:
+
+```java
+int myInteger;
+
+// Now we can use myInteger, for instance:
+myInteger = 5 + 3;
 ```
+
+In the example above we decalred `myInteger` and assigned it its first value on separate lines. However, we can actually do this all on one line like so:
+
+```java
+int myInteger = 5 + 3;
+```
+
+The basic variable types are as follows:
+
+| Name      | Description                                                          |
+| --------- | -------------------------------------------------------------------- |
+| `int`     | Integer (whole numbers)                                              |
+| `long`    | Integer but can hold more digits (at the expense of more memory)     |
+| `float`   | Floating-point number (basically a non-integer number)               |
+| `double`  | Double-precision floating-point (same as float but higher precision) |
+| `boolean` | A simple `true` or `false` value                                     |
+| `char`    | A single character (eg `a` or `K`)                                   |
