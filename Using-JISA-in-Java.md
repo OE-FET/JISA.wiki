@@ -7,7 +7,7 @@ This page will cover the basics of creating simple `JISA` programs in Java as we
 ### Contents
 1. [Creating a Project](#creating-a-project)
 2. [Including JISA](#including-jisa)
-3. [Main Class, Main Method](#main-class,-main-method)
+3. [Main Class, Main Method](#main-class-main-method)
 4. [Variables](#variables)
 5. [Looping](#looping)
 6. [Objects and Imports](#objects-and-imports)
