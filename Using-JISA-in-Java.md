@@ -1,6 +1,8 @@
 # Using JISA in Java
 
-This page serves to show you how to create a project in IntelliJ IDEA to write a `JISA` based program in Java.
+Using `JISA` in Java makes sense, since `JISA` is written in Java. If you're after a more traditional programming language similar to C/C++ then this is probably the one for you.
+
+This page will cover the basics of creating simple `JISA` programs in Java as well as the basics of Java that you may be unfimiliar with if you are coming from a language like Python or Kotlin.
 
 ### Contents
 
@@ -76,7 +78,7 @@ Run it by clicking the green play button on the top toolbar. You should see the 
 
 ## Variables
 
-Java is what's known as a "statically typed" language. This means that before using a variable in Java, it needs to be "declared". This is where you state its type and name. For example, if we wanted to store an integer, in a variable called `myInteger`, then we would have to declare our variable as an `int` like so:
+Java is what's known as a "statically typed" language. As a result, before using a variable in Java, it needs to be "declared". This is where you state its type and name. For example, if we wanted to store an integer, in a variable called `myInteger`, then we would have to declare our variable as an `int` like so:
 
 ```java
 int myInteger;
@@ -85,19 +87,418 @@ int myInteger;
 myInteger = 5 + 3;
 ```
 
-In the example above we decalred `myInteger` and assigned it its first value on separate lines. However, we can actually do this all on one line like so:
+In the example above we decalred `myInteger` and assigned it its first value on separate lines. Essentially we have told the compiler that we want an integer-sized space in memory to be reserved and that it shall be referred to in-code as `myInteger`. We then tell it to put the result of `5 + 3` (ie `8`) into this space.
+
+However, we can actually do this all on one line like so:
 
 ```java
 int myInteger = 5 + 3;
 ```
 
-The basic variable types are as follows:
+Our integer type, `int`, is one of 8 basic variable types in Java. These basic types are called "primitive" types and are built-in to the language.
+
+The primitive variable types are as follows:
 
 | Name      | Description                                                          |
 | --------- | -------------------------------------------------------------------- |
 | `int`     | Integer (whole numbers)                                              |
 | `long`    | Integer but can hold more digits (at the expense of more memory)     |
+| `short`   | Integer with fewer digits (uses less memory)                         |
+| `byte`    | Represents 8 bit signed integer (ie very short integer)              |
 | `float`   | Floating-point number (basically a non-integer number)               |
 | `double`  | Double-precision floating-point (same as float but higher precision) |
 | `boolean` | A simple `true` or `false` value                                     |
 | `char`    | A single character (eg `a` or `K`)                                   |
+
+```java
+int     integer      = 312;
+long    longInteger  = 3029387637483746384;
+short   shortInteger = 5;
+float   floatVar     = 3.5;
+double  doubleVar    = 1.23453484e-12;
+boolean boolVar      = false;
+char    charVar      = 'W';
+```
+
+In this context of `JISA` you will likely only ever come across `int`, `double` and `boolean` out of these.
+
+You can then use all the usual comparison operators on these primitive variables:
+
+```java
+int a = 15;
+int b = 17;
+
+if (b == a) { ... }  // Equal to each other
+if (b != a) { ... }  // Not equal
+if (b > a) { ... }   // Greater than
+if (b < a) { ... }   // Less than
+if (b >= a) { ... }  // Greater than or equal
+if (b <= a) { ... }  // Less than or equal
+
+```
+
+Anything more complex than these primitive types are represented as objects. The most notable example of this is `String` which is used to represent text (ie a "string" of characters). Object cannot be compared using the in-built comparison operators shown above. As a result, if you did the following:
+
+```java
+String line1 = "This is some text!";
+String line2 = "This is some text!";
+
+if (line1 == line2) {
+
+}
+```
+
+Then `line1 == line2` would never return `true` despite their contents being identical. This is because when you use these comparitors on objects, you are not comparing their contents but their memory addresses, so it will only return true if they are literally the same object.
+
+Therefore, you need to use the `equals(...)` method on one of the `String` objects like so:
+
+```java
+String line1 = "This is some text!";
+String line2 = "This is some text!";
+
+if (line1.equals(line2)) {
+
+}
+```
+
+If you want to create an array of something, then you simply append `[]` to the end of the type like so:
+
+```java
+int[] myIntegers;
+```
+
+You can create an empty array using the `new` keyword like so:
+
+```java
+// Array of 8 integers:
+int[] myIntegers = new int[8];
+```
+
+Each individual element can then be accessed using square brackets (indices start from 0):
+
+```java
+// Set fourth element to equal 5
+myIntegers[3] = 5;
+```
+
+## Looping
+
+Java offers a few different loop structures. The first is the "traditional" `for` loop:
+
+```java
+for (int i = 0; i < 3; i++) {
+  System.out.println(i);
+}
+```
+
+The above example will cause the varible `i` to start at 0, keep going until it is no-longer less than 3, and increase by 1 each time. On each iteration it will print the value of `i` out to the terminal. The result being the following output to the terminal:
+
+```
+0
+1
+2
+```
+
+Using this is the "traditional" way of looping over an array. For example:
+
+```java
+int[] myValues = {5, 8, 3};
+
+for (int i = 0; i < myValues.length; i++) {
+  System.out.println(myValues[i]);
+}
+```
+
+would give:
+
+```
+5
+8
+3
+```
+
+However, Java offers a for-each type loop like so:
+
+```java
+int[] myValues = {5, 8, 3};
+
+for (int value : myValues) {
+  System.out.println(value);
+}
+```
+
+which does the same. You can read it as saying "for each integer (which we shall call `value`) in `myValues`, do the following...".
+
+Java also supports `while` and `do...while` loops like so:
+
+```java
+int a = 0;
+
+// Condition checked before each loop
+while (a != 15) {
+  a += 3;
+}
+
+// Condition checked after each loop
+// (ie it will always run at least once)
+do {
+  a += -3;
+} while (a > 0);
+```
+
+
+## Objects and Import
+
+Much like almost any language (except MATLAB because it's bad), if you want to use a class of object you need to import it first. For example, if I wanted to use `K2600B` and `GPIBAddress` objects, I will need to add the following import statements to the top of the file:
+
+```java
+import jisa.devices.K2600B;
+import jisa.addresses.GPIBAddress;
+```
+
+If you are using IDEA to write your program, then it will normally handle these automatically for you as you write your code.
+
+In Java, when instantiating an object, you need to use the `new` keyword. For example, let's say we wanted to create a `Plot` object. First we need to declare the variable that we are storing it in:
+
+```java
+Plot myPlot;
+```
+
+Then we create the object to put in it:
+
+```java
+myPlot = new Plot("Plot Title", "X", "Y");
+```
+
+Or (much better) all on one line:
+
+```java
+Plot myPlot = new Plot("Plot Title", "X", "Y");
+```
+
+This is why you often see the class name twice when creating an object (once to declare the type of the variable and another time for actually creating the object to put into the variable).
+
+## Input and Output Streams
+
+Reading from and writing to the terminal in Java is slightly more round-about than you may be used to from languages such as Kotlin and Python. This is because Java takes after C++ in presenting the user with the raw standard input and output streams rather than wrapping them with nice functions like `print()` or `input()`.
+
+In Java, the input and output streams are represented as statically (globally) accessible objects: `System.in` and `System.out`. Thus to send text to the terminal, you need to print to the `System.out` stream like so:
+
+```java
+System.out.print("Some stuff without a newline");
+System.out.println(" But with a newline now");
+System.out.printf("Something fancy! %d\n", 2);
+```
+
+That's simple enough. However, input is slightly more tricky. Dealing with the raw input stream `System.in` is non-trivial. However, thankfully, Java gives us a structure called a `Scanner` that simplifies things massively. What a `Scanner` does, is it takes an input stream of some kind and lets you "scan" the contents for what you're looking for.
+
+First we need to create a new `Scanner` that wraps around `System.in` like so:
+
+```java
+Scanner in = new Scanner(System.in);
+```
+
+Then we can ask it for things from the input stream. For example, we can ask it for the next whole line of text that was entered into the terminal by the user:
+
+```java
+String line = in.nextLine();
+```
+
+Alternatively, we can ask it specifically for a certain type of data. For instance, we could ask it for the next integer value it can find in the input stream:
+
+```java
+int integer = in.nextInt();
+```
+
+If you plan on using terminal input/output in your program it might be worth storing `System.out` and your scanner as static variables in the `Main` class like so:
+
+```java
+public class Main {
+
+  public static PrintStream out = System.out;
+  public static Scanner     in  = new Scanner(System.in);
+
+  public static void main(String[] args) throws Exception {
+
+      out.println("Hello! What's you name?");
+
+      String name = in.nextLine();
+
+      out.printf("Hello %s! Nice to meet you!\n", name);
+
+  }
+
+}
+```
+
+## Using GUI Elements
+
+This is a common thread when using any language, but when you first use any GUI-related stuff in from `JISA` you will set the GUI thread off running in the background. This is the thread that takes care of drawing the GUI and updating it to the screen etc. For this reason, after using a GUI element, you must make sure that your program terminates properly.
+
+For example, if we made the following:
+
+```java
+import jisa.gui.GUI;
+
+public class Main {
+
+  public static void main(String[] args) {
+
+    GUI.infoAlert("Hello!");
+
+  }
+
+}
+```
+
+Then we would get a pop-up dialogue box saying "Hello!", but after clicking "OK" and thus closing it, the program wouldn't terminate because the GUI thread is still running. Therefore, we need to manually make it close using `System.exit(0)`:
+
+```java
+import jisa.gui.GUI;
+
+public class Main {
+
+  public static void main(String[] args) {
+
+    GUI.infoAlert("Hello!");
+    System.exit(0);
+
+  }
+
+}
+```
+
+The reason why it does this is easy to understand if we consider a slightly different example:
+
+```java
+import jisa.gui.Plot;
+
+public class Main {
+
+  public static void main(String[] args) {
+
+    Plot plot = new Plot("Plot Title", "X", "Y");
+    plot.show();
+
+  }
+
+}
+```
+
+In the above case, we create a `Plot` and show it in its own window. However, after that has been executed our `main()` method will have come to an end. If the program were to terminate because of this, then the plot would show up then immediately close again afterwards since the program would have terminated.
+
+Therefore, instead we can specify the plot window to cause the program to terminate when it is close like so:
+
+```java
+import jisa.gui.Plot;
+
+public class Main {
+
+  public static void main(String[] args) {
+
+    Plot plot = new Plot("Plot Title", "X", "Y");
+
+    // Tells the plot to terminate the program when closed
+    plot.setExitOnClose(true);
+
+    plot.show();
+
+  }
+
+}
+```
+
+This should be set on whichever window you consider to be your main window in your program to ensure that the program ends when it is closed. Alternatively, you can specify your own custom action to perform when closing a window instead:
+
+```java
+import jisa.gui.Plot;
+import jisa.gui.GUI;
+
+public class Main {
+
+  public static void main(String[] args) {
+
+    Plot plot = new Plot("Plot Title", "X", "Y");
+
+    plot.setOnClose(() -> {
+
+      GUI.infoAlert("Goodbye!");
+      System.exit(0);
+
+    });
+
+    plot.show();
+
+  }
+
+}
+```
+
+In the above example, trying to close the window will cause a dialogue box to pop-up saying "Goodbye!" before the program exits, like so:
+
+![](https://i.imgur.com/gESl1cp.png)
+
+## Example Program
+
+```java
+import jisa.devices.*;
+import jisa.addresses.*;
+import jisa.gui.*;
+import jisa.experiment.*;
+import jisa.Util;
+
+public class Main {
+
+  public static SMU         smu;
+  public static ResultTable results = new ResultList("Voltage", "Current");
+
+  public static void main(String[] args) throws Exception {
+
+    try {
+      smu = new K2450(new GPIBAddress(0, 24));
+    } catch (Exception e) {
+      GUI.errorAlert("Connection Error", e.getMessage());
+      System.exit(0);
+    }
+
+    Table table = new Table("Table of Results", results);
+    Plot  plot  = new Plot("Plot of Results", results);
+    Grid  grid  = new Grid("Conductivity", table, plot);
+
+    grid.addToolbarButton("Start", Main::measure);
+    grid.setExitOnClose(true);
+    grid.show();
+
+  }
+
+  public static void measure() throws Exception {
+
+    results.clear();
+
+    double[] voltages = Util.makeLinearArray(0, 60, 61);
+
+    smu.turnOn();
+
+    for (double voltage : voltages) {
+
+      smu.setVoltage(voltage);
+      Util.sleep(500);
+
+      results.addData(smu.getVoltage(), smu.getCurrent());
+
+    }
+
+    smu.turnOff();
+
+  }
+
+}
+```
+
+The result is the following:
+
+![](https://i.imgur.com/iuAuzSl.png)
+
+And after pressing "Start":
+
+![](https://i.imgur.com/mH66gLs.png)
