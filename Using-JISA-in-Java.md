@@ -5,6 +5,15 @@ Using `JISA` in Java makes sense, since `JISA` is written in Java. If you're aft
 This page will cover the basics of creating simple `JISA` programs in Java as well as the basics of Java that you may be unfimiliar with if you are coming from a language like Python or Kotlin.
 
 ### Contents
+1. [Creating a Project](#creating-a-project)
+2. [Including JISA](#including-jisa)
+3. [Main Class, Main Method](#main-class,-main-method)
+4. [Variables](#variables)
+5. [Looping](#looping)
+6. [Objects and Imports](#objects-and-imports)
+7. [Input and Output Streams](#input-and-output-streams)
+8. [Using GUI Elements](#using-gui-elements)
+9. [Example Program](#example-program)
 
 ## Creating a Project
 
@@ -454,6 +463,7 @@ public class Main {
 
   public static void main(String[] args) throws Exception {
 
+    // Try to connect to SMU
     try {
       smu = new K2450(new GPIBAddress(0, 24));
     } catch (Exception e) {
@@ -461,11 +471,15 @@ public class Main {
       System.exit(0);
     }
 
+    // Create GUI elements
     Table table = new Table("Table of Results", results);
     Plot  plot  = new Plot("Plot of Results", results);
     Grid  grid  = new Grid("Conductivity", table, plot);
 
+    // Add start button to toolbar, make it run measure() when clicked
     grid.addToolbarButton("Start", Main::measure);
+
+    // Want program to terminate when this window is closed
     grid.setExitOnClose(true);
     grid.show();
 
@@ -473,14 +487,17 @@ public class Main {
 
   public static void measure() throws Exception {
 
+    // Clear out any previous results
     results.clear();
 
+    // Generate array of voltage values to set
     double[] voltages = Util.makeLinearArray(0, 60, 61);
 
     smu.turnOn();
 
     for (double voltage : voltages) {
 
+      // Set each voltage, wait 0.5 s then take readings
       smu.setVoltage(voltage);
       Util.sleep(500);
 
