@@ -1,7 +1,7 @@
 ## General
 1. [Getting Started](./Getting-Started)
 2. [Object Orientation](./OO)
-3. [Java Program Structure](./Program-Structure)
+3. [Using JISA in Java](./Using-JISA-in-Java)
 4. [Using JISA in Python](./Using-JISA-in-Python)
 5. [Using JISA in Kotlin](./Using-JISA-in-Kotlin)
 6. [Functions as Objects](./Functions-as-Objects)
