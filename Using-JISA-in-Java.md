@@ -1,3 +1,5 @@
+![](https://www.reperiohumancapital.com/sites/default/files/styles/700x300/public/banner_java_816x300.jpg?itok=QqNHtKs9)
+
 # Using JISA in Java
 
 Using `JISA` in Java makes sense, since `JISA` is written in Java. If you're after a more traditional programming language similar to C/C++ then this is probably the one for you.
