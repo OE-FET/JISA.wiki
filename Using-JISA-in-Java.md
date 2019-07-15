@@ -5,15 +5,16 @@ Using `JISA` in Java makes sense, since `JISA` is written in Java. If you're aft
 This page will cover the basics of creating simple `JISA` programs in Java as well as the basics of Java that you may be unfimiliar with if you are coming from a language like Python or Kotlin.
 
 ### Contents
-1. [Creating a Project](#creating-a-project)
-2. [Including JISA](#including-jisa)
-3. [Main Class, Main Method](#main-class-main-method)
-4. [Variables](#variables)
-5. [Looping](#looping)
-6. [Objects and Imports](#objects-and-imports)
-7. [Input and Output Streams](#input-and-output-streams)
-8. [Using GUI Elements](#using-gui-elements)
-9. [Example Program](#example-program)
+
+1.  [Creating a Project](#creating-a-project)
+2.  [Including JISA](#including-jisa)
+3.  [Main Class, Main Method](#main-class-main-method)
+4.  [Variables](#variables)
+5.  [Looping](#looping)
+6.  [Objects and Imports](#objects-and-imports)
+7.  [Input and Output Streams](#input-and-output-streams)
+8.  [Using GUI Elements](#using-gui-elements)
+9.  [Example Program](#example-program)
 
 ## Creating a Project
 
@@ -50,6 +51,8 @@ Now you can add it as a library by right clicking on it and selectin `Add as Lib
 ## Main Class, Main Method
 
 After creating a new Java project you will notice that you get a class called `Main` with a `public static` method inside it called `main(...)`. This is what's known as the "entry point" of your program, that is to say it is the code that will run first when you run the program.
+
+The `public` part means it's accessible to code written outside `Main`, `static` means it belongs to the class `Main` itself rather than each individual instance of `Main` and `void` means it returns no value.
 
 The first thing to do is to let Java know that your program might throw an exception. To do this, add `throws Exception` to the end of the `main()` method declaration like so:
 
@@ -143,7 +146,6 @@ if (b > a) { ... }   // Greater than
 if (b < a) { ... }   // Less than
 if (b >= a) { ... }  // Greater than or equal
 if (b <= a) { ... }  // Less than or equal
-
 ```
 
 Anything more complex than these primitive types are represented as objects. The most notable example of this is `String` which is used to represent text (ie a "string" of characters). Object cannot be compared using the in-built comparison operators shown above. As a result, if you did the following:
@@ -190,6 +192,166 @@ Each individual element can then be accessed using square brackets (indices star
 myIntegers[3] = 5;
 ```
 
+## Public static what now?
+
+You might notice some extra words next to some variables such as `public`, `static`, `final` etc. Let's go over what they mean:
+
+| Modifier  | Meaning                                                                             |
+| --------- | ----------------------------------------------------------------------------------- |
+| `public`  | Can be accessed by code outside this class.                                         |
+| `private` | Can only be accessed by code inside this class.                                     |
+| `static`  | Belongs directly to this class, not to individual instances of it                   |
+| `final`   | Cannot be re-assigned, the value stored in this variable cannot be changed once set |
+
+### Static
+
+To better understand what `static` means let's take an example. Here I define a class called "MyClass":
+
+```java
+public class MyClass {
+
+  public int number = 15;
+
+}
+```
+
+By writing `public int number` within the class, I have defined that objects of class `MyClass` shall each have their own variable called `number` that shall initially have the value of `15`:
+
+```java
+// object1 and object2 both have number = 15
+MyClass object1 = new MyClass();
+MyClass object2 = new MyClass();
+
+object1.number = 12;
+object2.number = 333;
+
+// object1 now has number = 12 and object2 has number = 333
+```
+
+That is, each instance of `MyClass` will have its own copy of `number`. However, if we declare it as static:
+
+```java
+public class MyClass {
+
+  public static int number = 15;
+
+}
+```
+
+Then each instance of `MyClass` will no-longer have a variable called `number`. Instead there is a single `number` variable "inside" the class itself:
+
+```java
+MyClass object = new MyClass();
+// object.number no-longer exists
+
+// Instead it belongs to the class itself:
+MyClass.number = 125;
+
+// Doing this will cause an error because object.number does not exist:
+object.number = 12;
+```
+
+### Public and Private
+
+This is known as the access level. If a variable (or function) is defined as being `public`, then it means it can be accessed from code written outside this class. For instance, the following would be okay:
+
+```java
+class Main {
+
+  public static int integer = 3;
+
+}
+
+class OtherClass {
+
+  public static void something() {
+
+    Main.integer = 5;
+
+  }
+
+}
+```
+
+However, this would not work:
+
+```java
+class Main {
+
+  private static int integer = 3;
+
+}
+
+class OtherClass {
+
+  public static void something() {
+
+    Main.integer = 5;
+
+  }
+
+}
+```
+
+Because in `OtherClass` we try and access `integer` in `Main` which is declared as `private` thus meaning we can only access it from inside `Main` itself.
+
+### Final
+
+The `final` keyword simply indicates that once a value has been assigned to this variable, it cannot be re-assigned (ie it cannot be changed). It essentially means "constant".
+
+```java
+final int number = 12;
+
+number = 15; // This will cause an error
+```
+
+## Functions/Methods
+
+Like with variables, functions (or "methods") in Java need to have the type of variable they return declared and often have extra modifier keywords attached. For example, the `main()` method declaration:
+
+```java
+public static void main(String[] args) { ... }
+```
+
+We have the modifiers first `public static` which mean the same as they do for variables. Next comes the returns type. Since `main()` does not return anything, we specify the return type as `void`. Then we have the name of the method: `main` and inside the brackets we have any arguments that the method takes. In this case, the main method takes an array of `String`s representing any arguments supplied from the command-line when the program was launched.
+
+For example, if we have a class `Numberoonie`, and we want all `Numberoonie` objects the have the method `getNumber()` which returns an integer:
+
+```java
+public class Numberoonie {
+
+  public int getNumber() {
+    return 5;
+  }
+
+}
+```
+
+This means that we can do:
+
+```java
+Numberoonie object = new Numberoonie();
+
+// number will now == 5
+int number = object.getNumber();
+```
+
+Just like with vcariables, if we declared `getNumber()` to be `static` then we no-longer reference it from individual instances:
+
+```java
+public class Numberoonie {
+
+  public static int getNumber() {
+    return 5;
+  }
+
+}
+```
+
+```java
+int number = Numberoonie.getNumber();
+```
+
 ## Looping
 
 Java offers a few different loop structures. The first is the "traditional" `for` loop:
@@ -202,11 +364,9 @@ for (int i = 0; i < 3; i++) {
 
 The above example will cause the varible `i` to start at 0, keep going until it is no-longer less than 3, and increase by 1 each time. On each iteration it will print the value of `i` out to the terminal. The result being the following output to the terminal:
 
-```
-0
-1
-2
-```
+    0
+    1
+    2
 
 Using this is the "traditional" way of looping over an array. For example:
 
@@ -220,11 +380,9 @@ for (int i = 0; i < myValues.length; i++) {
 
 would give:
 
-```
-5
-8
-3
-```
+    5
+    8
+    3
 
 However, Java offers a for-each type loop like so:
 
@@ -254,7 +412,6 @@ do {
   a += -3;
 } while (a > 0);
 ```
-
 
 ## Objects and Import
 
