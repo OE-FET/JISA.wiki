@@ -10,11 +10,16 @@ This page will cover the basics of creating simple `JISA` programs in Java as we
 2.  [Including JISA](#including-jisa)
 3.  [Main Class, Main Method](#main-class-main-method)
 4.  [Variables](#variables)
-5.  [Looping](#looping)
-6.  [Objects and Imports](#objects-and-imports)
-7.  [Input and Output Streams](#input-and-output-streams)
-8.  [Using GUI Elements](#using-gui-elements)
-9.  [Example Program](#example-program)
+5.  [Public Static What Now?](#public-static-what-now)
+    -   [Static](#static)
+    -   [Public and Private](#public-and-private)
+    -   [Final](#final)
+6.  [Functions/Methods](#functionsmethods)
+7.  [Looping](#looping)
+8.  [Objects and Imports](#objects-and-imports)
+9.  [Input and Output Streams](#input-and-output-streams)
+10. [Using GUI Elements](#using-gui-elements)
+11. [Example Program](#example-program)
 
 ## Creating a Project
 
