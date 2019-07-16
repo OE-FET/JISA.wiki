@@ -12,36 +12,166 @@ This page will hopefully serve to help you decide out of the three main "target"
 
 Out of the three target languages, `Kotlin` and `Python` appear quite similar, with some minor (but key) differences. On the other hand, `Java` stands out as the more traditional C/C++ style language.
 
-Here's a quite preview of what a simple "Hello World!" application looks like in each:
+Here's a quick preview of what the same, simple voltage sweep, `JISA` program looks like in each. This program connects to a Keithley 2450 connected via GPIB at address 25 and performs a voltage sweep from 0 V to 60 V in 61 steps, recording voltage and current at each step after a 500 ms delay.
+
+The result will look like this:
+
+![](https://i.imgur.com/OcyIsFS.png)
+
+and after running the sweep by pressing the "Run Sweep" button:
+
+![](https://i.imgur.com/i1ZoCLT.png)
 
 **Java**
 
 ```java
+import jisa.addresses.GPIBAddress;
+import jisa.devices.K2450;
+import jisa.devices.SMU;
+import jisa.experiment.Col;
+import jisa.experiment.ResultList;
+import jisa.gui.*;
+
 public class Main {
 
-  public static void main(String[] args) {
+    private static ResultList results = new ResultList(
+            new Col("Voltage", "V"),
+            new Col("Current", "A")
+    );
 
-    System.out.println("Hello World!");
+    public static void main(String[] args) {
 
-    int myVariable = 15;
+        Table table      = new Table("Table of Results", results);
+        Plot  plot       = new Plot("Plot of Results", results, 0, 1);
+        Grid  mainWindow = new Grid("Voltage Sweep", table, plot);
 
-    System.out.printf("My number is %d\n", myVariable);
+        mainWindow.addToolbarButton("Run Sweep", Main::run);
+        mainWindow.setExitOnClose(true);
+        mainWindow.show();
 
-  }
+    }
+
+    private static void run() throws Exception {
+
+        SMU smu;
+
+        try {
+
+            smu = new K2450(new GPIBAddress(25));
+
+        } catch (Exception e) {
+
+            GUI.errorAlert("Could not connect to SMU: " + e.getMessage());
+            return;
+
+        }
+
+        try {
+
+            results.clear();
+
+            double[] voltages = Util.makeLinearArray(0, 60, 61);
+
+            smu.turnOn();
+
+            for (double v : voltages) {
+
+                smu.setVoltage(v);
+                Util.sleep(500);
+
+                double voltage = smu.getVoltage();
+                double current = smu.getCurrent();
+
+                results.addData(voltage, current);
+
+            }
+
+        } catch (Exception e) {
+
+            GUI.errorAlert(e.getMessage());
+
+        } finally {
+
+            smu.turnOff();
+            smu.close();
+
+        }
+
+    }
 
 }
+
 ```
 
 **Kotlin**
 
 ```kotlin
+import jisa.Util
+import jisa.addresses.GPIBAddress
+import jisa.devices.K2450
+import jisa.devices.SMU
+import jisa.experiment.Col
+import jisa.experiment.ResultList
+import jisa.gui.*
+
+val results = ResultList(
+    Col("Voltage", "V"),
+    Col("Current", "A")
+)
+
 fun main() {
 
-  println("Hello World!")
+    val table      = Table("Table of Results", results)
+    val plot       = Plot("Plot of Results", results, 0, 1)
+    val mainWindow = Grid("Voltage Sweep", table, plot)
 
-  var myVariable = 15
+    mainWindow.addToolbarButton("Run Sweep", ::run)
+    mainWindow.setExitOnClose(true)
+    mainWindow.show()
 
-  println("My number is $myVariable")
+}
+
+fun run() {
+
+    val smu: SMU
+
+    try {
+        smu = K2450(GPIBAddress(25))
+    } catch (e: Exception) {
+        GUI.errorAlert("Could not connect to SMU: " + e.message)
+        return
+    }
+
+    try {
+
+        results.clear()
+
+        val voltages = Util.makeLinearArray(0, 60, 61)
+
+        smu.turnOn()
+
+        for (v in voltages) {
+
+            smu.voltage = v
+            Util.sleep(500)
+
+            val voltage = smu.voltage
+            val current = smu.current
+
+            results.addData(voltage, current)
+
+        }
+
+    } catch (e: Exception) {
+
+        GUI.errorAlert(e.message)
+
+    } finally {
+
+        smu.turnOff()
+        smu.close()
+
+    }
 
 }
 ```
@@ -49,32 +179,93 @@ fun main() {
 **Python**
 
 ```python
-print("Hello World!")
+from jisa import Util
+from jisa.addresses import GPIBAddress
+from jisa.devices import K2450
+from jisa.experiment import ResultList, Col
+from jisa.gui import GUI, Table, Plot, Grid
+from java.lang import Exception
 
-myVariable = 15
+results = ResultList([
+    Col("Voltage", "V"),
+    Col("Current", "A")
+])
 
-print("My number is %d" % myVariable)
+
+def main():
+
+    table      = Table("Table of Results", results)
+    plot       = Plot("Plot of Results", results, 0, 1)
+    mainWindow = Grid("Voltage Sweep", [table, plot])
+
+    mainWindow.addToolbarButton("Run Sweep", run)
+    mainWindow.setExitOnClose(True)
+    mainWindow.show()
+
+
+def run():
+
+    try:
+
+        smu = K2450(GPIBAddress(25))
+
+    except Exception as e:
+
+        GUI.errorAlert("Could not connect to SMU " + e.getMessage())
+        return
+
+    try:
+
+        results.clear()
+
+        voltages = Util.makeLinearArray(0, 60, 61)
+
+        smu.turnOn()
+
+        for v in voltages:
+            smu.setVoltage(v)
+            Util.sleep(500)
+
+            voltage = smu.getVoltage()
+            current = smu.getCurrent()
+
+            results.addData(voltage, current)
+
+        smu.turnOff()
+        smu.close()
+
+    except Exception as e:
+
+        GUI.errorAlert(e.getMessage())
+
+    finally:
+
+        smu.turnOff()
+        smu.close()
+
+
+main()
 ```
 
 As a general overview:
 
--   If you are used to traditional languages like C/C++, then you will want to use Java
+-   If you are used to traditional languages like C/C++, then you will want to use Java (it's also a very employable skill...).
 -   If you are looking to extend the `JISA` library itself you MUST use Java (for my sanity if nothing else).
--   If you are used to more modern-style languages (like Python), you want Kotlin.
+-   If you are used to more modern-style languages (like Python), you probably want Kotlin.
 -   You probably only want Python if you're already very used to it since it's more of a pain to set-up for using `JISA` than Kotlin (and comes with a raft of draw-backs compared to Kotlin despite being very similar).
--   Stay away from Python if you're writing a large program. It works well for quick "hack-it-together" type scripts or as an interactive environment, but not for large projects. For big projects use Java or Kotlin.
--   If I catch you writing a `JISA` program in MATLAB... let's just say make sure that doesn't happen.
+-   Stay away from Python if you're writing a large program. It works well for quick "hack-it-together" type scripts or as an interactive environment, but not for large projects and certainly not if you intend to take large amounts of data with it. For big projects use Java or Kotlin.
+-   If I catch you writing a `JISA` program in MATLAB I will get you arrested for high treason.
 
 ## Java
 
-| Attribute                     | Pros                                                                                             | Cons                                     |
-| ----------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| **Verbose**                   | Makes it easier to follow the logic of a program                                                 | Makes your code longer to write          |
-| **Statically Typed**          | Makes it easy to spot where a variable is first declared and what type it is, also faster to run | Extra words to write and think about     |
-| **Traditional Syntax**        | Tried and tested, very standard and similar to other languages, robust                           | Can look scary since it looks like C++   |
-| **Input/Output Streams**      | Gives more precise control over terminal input and output                                        | Slightly more complex to use             |
-| **Strong Object Orientation** | Forces you into good practices, leads to well organised code                                     | Can seem a bit much for simpler programs |
-| **Compiled**                  | Runs fast                                                                                        | Code needs to be compiled when changed   |
+| Attribute                     | Pros                                                                                             | Cons                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| **Verbose**                   | Makes it easier to follow the logic of a program                                                 | Makes your code longer to write                                 |
+| **Statically Typed**          | Makes it easy to spot where a variable is first declared and what type it is, also faster to run | Extra words to write and think about, generics can be confusing |
+| **Traditional Syntax**        | Tried and tested, very standard and similar to other languages, robust                           | Can look scary since it looks like C++                          |
+| **Input/Output Streams**      | Gives more precise control over terminal input and output                                        | Slightly more complex to use                                    |
+| **Strong Object Orientation** | Forces you into good practices, leads to well organised code                                     | Can seem a bit much for simpler programs                        |
+| **Compiled**                  | Runs fast and can be compiled into a single executable `.jar` file                               | Code needs to be compiled when changed                          |
 
 ## Kotlin
 
@@ -85,15 +276,15 @@ As a general overview:
 | **Simplified Traditional Syntax** | Very standard and similar to other tried and tested languages but more human readable than most                        | None really, unless you are conditioned to expect Python syntax |
 | **Input/Output Methods**          | Far simpler to use terminal input/output than in Java                                                                  | Less control and precision                                      |
 | **Fair Object Orientation**       | Forces you into good practices, leads to well organised code but doesn't require your main method to be inside a class | None really                                                     |
-| **Compiled or Interpreted**       | Your choice, you can compile to run fast or write Kotlin scripts that run in an interpreter                            | None really, you can choose whetever best suits your needs      |
+| **Compiled or Interpreted**       | Your choice, you can compile to run fast or write Kotlin scripts that run in an interpreter                            | None, you can choose whatever best suits your needs             |
 
 ## Python
 
 | Attribute                   | Pros                                                                   | Cons                                                                                                    |
 | --------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Concise**                 | Makes it quicker to write programs                                     | Can make it harder to follow the logic of your code                                                     |
-| **Dynamically Typed**       | No need to explicitly declare variables                                | Hard to see where variables are first declared, what type they are and gives rist to scoping issues     |
+| **Dynamically Typed**       | No need to explicitly declare variables                                | Hard to see where variables are first declared, what type they are and gives rise to scoping issues     |
 | **Reinvented Syntax**       | Designed to be human readable, commonly used in scientific community   | Completely different from almost all other languages, sacrifices functionality, can become messy easily |
 | **Input/Output Methods**    | Far simpler to use terminal input/output than in Java                  | Less control and precision                                                                              |
 | **Weak Object Orientation** | Lets you do it your way(tm)                                            | Missing some very useful OO features, often leads to huge messes of code without proper discipline      |
-| **Interpreted**             | No compilation needed, allows straight-forward interactive shell usage | Slow and memory-hungry execution, up to roughly 30x slower than the likes of Java and C++               |
+| **Interpreted**             | No compilation needed, allows straight-forward interactive shell usage | Slow and memory-hungry execution, up to roughly 30x slower than the likes of Java/Kotlin                |
