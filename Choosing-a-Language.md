@@ -257,7 +257,7 @@ As a general overview:
 -   If you are looking to extend the `JISA` library itself you MUST use Java (for my sanity if nothing else).
 -   If you are used to more modern-style languages (like Python), you probably want Kotlin.
 -   You probably only want Python if you're already very used to it since it's more of a pain to set-up for using `JISA` than Kotlin (and comes with a raft of draw-backs compared to Kotlin despite being very similar).
--   Stay away from Python if you're writing a large program. It works well for quick "hack-it-together" type scripts or as an interactive environment, but not for large projects and certainly not if you intend to take large amounts of data with it. For big projects use Java or Kotlin.
+-   Performance hits will become quite noticeable in Python if you intend to do anything with large amounts of data.
 -   If I catch you writing a `JISA` program in MATLAB I will get you arrested for high treason.
 
 ## Java
