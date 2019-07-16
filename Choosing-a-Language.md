@@ -231,8 +231,7 @@ def run():
 
             results.addData(voltage, current)
 
-        smu.turnOff()
-        smu.close()
+        
 
     except Exception as e:
 
