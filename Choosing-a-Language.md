@@ -223,6 +223,7 @@ def run():
         smu.turnOn()
 
         for v in voltages:
+
             smu.setVoltage(v)
             Util.sleep(500)
 
