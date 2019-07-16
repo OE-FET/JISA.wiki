@@ -5,7 +5,8 @@
 4. [Using JISA in Java](./Using-JISA-in-Java)
 5. [Using JISA in Python](./Using-JISA-in-Python)
 6. [Using JISA in Kotlin](./Using-JISA-in-Kotlin)
-7. [Functions as Objects](./Functions-as-Objects)
+7. [Exceptions](./Exceptions)
+8. [Functions as Objects](./Functions-as-Objects)
 ## Instruments
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
