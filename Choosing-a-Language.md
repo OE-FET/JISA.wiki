@@ -136,10 +136,14 @@ fun run() {
     val smu: SMU
 
     try {
+
         smu = K2450(GPIBAddress(25))
+
     } catch (e: Exception) {
+
         GUI.errorAlert("Could not connect to SMU: " + e.message)
         return
+
     }
 
     try {
@@ -232,7 +236,7 @@ def run():
 
             results.addData(voltage, current)
 
-        
+
 
     except Exception as e:
 
