@@ -1,4 +1,4 @@
-![](https://i.imgur.com/OKNq5i9.png)
+![](https://i.imgur.com/Ha8SCMp.png)
 
 # Handling Results with `ResultTable`
 For storing and subsequently dealing with experimental data, `JISA` offers the `ResultTable` structure. These act as tables, with a set number of columns which you can add rows of data to. You can then easily output this data to a file (ie in CSV format).
