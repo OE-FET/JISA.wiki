@@ -1,3 +1,4 @@
+<p align="center"><img src="https://i.imgur.com/RP3ZE8u.png"/></p>
 
 # Data Fitting
 Sometimes you will want to process the raw data you record from an experiment as it is being or immediately after it is recorded. `JISA` includes the Apache Commons mathematical tools library which offers a diverse toolkit for data-processing.
