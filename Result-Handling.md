@@ -1,201 +1,217 @@
 ![](https://i.imgur.com/EWMAmho.png)
 
 # Handling Results with `ResultTable`
-For storing and subsequently dealing with experimental data, `JISA` offers the `ResultTable` structure. These act as tables, with a set number of columns which you can add rows of data to. You can then easily output this data to a file (ie in CSV format).
 
-`ResultTable` is actually an abstract class. There are currently two implementations of it:
-* `ResultList` - Holds data in memory
-* `ResultStream` - Writes data directly to a CSV file without holding in memory
+In `JISA`, experimental data can be recorded in structures each known as a `ResultTable`. In essence, a `ResultTable` object represents a table of results. They are created with a fixed number of columns, each with its own title and unit to which data are added, row by row. They can then be used to quickly output your recorded data in CSV format or be given to various GUI elements to graphically live-display your data.
 
-Since they both implement `ResultTable`, the way you interact with them is identical, the only difference is when you create them.
+The name `ResultTable` is an umbrella term that covers all the different types of objects that behave in this way. Current in `JISA` there are two types of `ResultTable` that you can create and use:
+
+-   `ResultList` - Holds data in memory
+-   `ResultStream` - Writes data directly to a CSV file without holding in memory
+
+Since they both `ResultTable` objects, they seem to work in exactly the same way from an "outside" perspective, despite that internally the way they store the data is completely different.
 
 ### Contents
-1. [Creating a `ResultTable`](#creating-a-resulttable)
-2. [Adding Data](#adding-data)
-3. [Accessing Data](#accessing-data)
-4. [Outputting Data](#outputting-data)
-5. [Automatic Columns](#automatic-columns)
+
+1.  [Creating a `ResultTable`](#creating-a-resulttable)
+2.  [Adding Data](#adding-data)
+3.  [Accessing Data](#accessing-data)
+4.  [Outputting Data](#outputting-data)
+5.  [Automatic Columns](#automatic-columns)
 
 ## Creating a `ResultTable`
+
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-You can create a `ResultList` or `ResultStream` like so:
+If we want to store our results in memory, then we only need to create a `ResultList` object. All you need to do is specify the columns you want it to contain using `Col` objects like so:
 
 **Java**
-```java
-ResultTable list   = new ResultList("Col 1", "Col 2", ...);
-ResultTable stream = new ResultStream("fileName.csv", "Col 1", "Col 2", ...);
-```
-**Kotlin**
-```kotlin
-var list   = ResultList("Col 1", "Col 2", ...)
-var stream = ResultStream("fileName.csv", "Col 1", "Col 2", ...)
-```
-**Python**
-```python
-rlist  = ResultList(["Col 1", "Col 2", ...])
-stream = ResultStream("fileName.csv", ["Col 1", "Col 2", ...])
-```
-(the `...` indicates that you can keep going adding more columns).
 
-As you can see, the only real difference is that for a `ResultStream` you need to specify the file to stream the data to. You can then specify units for each column by use of the `setUnits(...)` method. For example, if we have the following:
-```java
-ResultTable results = new ResultList("Voltage", "Current", "Frequency");
-```
-then we might call:
-```java
-results.setUnits("V", "A", "Hz");
-```
-It helps to visualise the structure we have just defined here:
-
-|Col No.|Col Name|Col Units|
-|-------|--------|---------|
-|0|Voltage|V|
-|1|Current|A|
-|2|Frequency|Hz|
-
-Alternatively you can define column names and units all in one go by use of `Col` object like so:
-
-**Java**
 ```java
 ResultTable rList = new ResultList(
-    new Col("Voltage", "V"),
-    new Col("Current", "A"),
-    new Col("Frequency", "Hz")
-);
-
-ResultTable rStream = new ResultStream(
-    "fileName.csv",
-    new Col("Voltage", "V"),
-    new Col("Current", "A"),
-    new Col("Frequency", "Hz")
+  new Col("Voltage", "V"),      // Voltage with units: V
+  new Col("Current", "A"),      // Current with units: A
+  new Col("Frequency", "Hz")    // Frequency with units: Hz
 );
 ```
+
 **Kotlin**
-```kotlin
-var rList = ResultList(
-    Col("Voltage", "V"),
-    Col("Current", "A"),
-    Col("Frequency", "Hz")
-)
 
-var rStream = ResultStream(
-    "fileName.csv",
-    Col("Voltage", "V"),
-    Col("Current", "A"),
-    Col("Frequency", "Hz")
+```kotlin
+val rList = ResultList(
+  Col("Voltage", "V"),      // Voltage with units: V
+  Col("Current", "A"),      // Current with units: A
+  Col("Frequency", "Hz")    // Frequency with units: Hz
 )
 ```
+
 **Python**
+
 ```python
 rList = ResultList([
-    Col("Voltage", "V"),
-    Col("Current", "A"),
-    Col("Frequency", "Hz")
-])
-
-rStream = ResultStream(
-    "fileName.csv", [
-    Col("Voltage", "V"),
-    Col("Current", "A"),
-    Col("Frequency", "Hz")
+  Col("Voltage", "V"),      # Voltage with units: V
+  Col("Current", "A"),      # Current with units: A
+  Col("Frequency", "Hz")    # Frequency with units: Hz
 ])
 ```
 
+In effect, we have just created the following blank table (in memory), ready for adding data to:
+
+| Voltage [V] | Current [A] | Frequency [Hz] |
+| ----------- | ----------- | -------------- |
+| ...         | ...         | ...            |
+
+However, if we are expecting to be dealing with a large amount of data (ie so much that we might run out of memory), or if we want every data-point to be committed to permanent storage as soon as it is taken, then we will want to create a `ResultStream` instead. This is done almost the same way except that you need to specify the name of the file you want to write to:
+
+**Java**
+
+```java
+ResultTable rStream = new ResultStream(
+  "/path/to/file.csv",
+  new Col("Voltage", "V"),      // Voltage with units: V
+  new Col("Current", "A"),      // Current with units: A
+  new Col("Frequency", "Hz")    // Frequency with units: Hz
+);
+```
+
+**Kotlin**
+
+```kotlin
+val rStream = ResultStream(
+  "/path/to/file.csv",
+  Col("Voltage", "V"),      // Voltage with units: V
+  Col("Current", "A"),      // Current with units: A
+  Col("Frequency", "Hz")    // Frequency with units: Hz
+)
+```
+
+**Python**
+
+```python
+rStream = ResultStream(
+  "/path/to/file.csv", [
+  Col("Voltage", "V"),      # Voltage with units: V
+  Col("Current", "A"),      # Current with units: A
+  Col("Frequency", "Hz")    # Frequency with units: Hz
+])
+```
+
+Alternatively, if you don't want to specify any units you can just give the column names instead of `Col` objects like so:
+
+**Java**
+
+```java
+ResultTable rList   = new ResultList("Voltage", "Current", "Frequency");
+ResultTable rStream = new ResultStream("file.csv", "Voltage", "Current", "Freuquency");
+```
+
+**Kotlin**
+
+```kotlin
+val rList   = ResultList("Voltage", "Current", "Frequency")
+val rStream = ResultStream("file.csv", "Voltage", "Current", "Freuquency")
+```
+
+**Python**
+
+```python
+rList   = ResultList(["Voltage", "Current", "Frequency"])
+rStream = ResultStream("file.csv", ["Voltage", "Current", "Freuquency"])
+```
+
+It is important to remember the order that you specified these columns and that if we need to refer to one of them by number, we start counting at zero. In our example we have the following:
+
+| Column No. | Column Name | Column Units |
+| ---------- | ----------- | ------------ |
+| **0**      | Voltage     | V            |
+| **1**      | Current     | A            |
+| **2**      | Frequency   | Hz           |
+
 ## Adding Data
+
 <p align="right"><a href="#contents">Top ↑</a></p>
 
 After creating a `ResultTable`, you can add data to it one row at a time by use of the `addData(...)` method. Taking our example from the previous section:
-```java
-ResultTable results = new ResultList("Voltage", "Current", "Frequency");
-results.setUnits("V", "A", "Hz");
-```
-Each time we got a reading a voltage, current and frequency from whatever experiment we are running, ie:
-```java
-double voltage   = ...; // Get voltage from something
-double current   = ...; // Get current from something
-double frequency = ...; // Get frequency from something
-```
-then we can write:
-```java
-results.addData(voltage, current, frequency);
+
+```kotlin
+val rList = ResultList(
+  Col("Voltage", "V"),      // Voltage with units: V
+  Col("Current", "A"),      // Current with units: A
+  Col("Frequency", "Hz")    // Frequency with units: Hz
+)
 ```
 
-For example, if we were sweeping voltage on an SMU:
+Then we can add data by calling `addData(...)` on `rList` and specifying the columns values in the correct order:
+
+```java
+rList.addData(voltageValue, currentValue, frequencyValue);
+```
+
+For example, if we did the following:
+
+```java
+rList.addData(1.0, 5.2, 11.2);
+rList.addData(4.2, 7.8, 1.1);
+rList.addData(2.5, 3.2, 8.9);
+rList.addData(13.2, 4.4, 5.3);
+```
+
+Then our `ResultTable` now looks like:
+
+| Voltage [V] | Current [A] | Frequency [Hz] |
+| ----------- | ----------- | -------------- |
+| 1.0         | 5.2         | 11.2           |
+| 4.2         | 7.8         | 1.1            |
+| 2.5         | 3.2         | 8.9            |
+| 13.2        | 4.4         | 5.3            |
+
+As an example let's say we're sweeping voltage on an SMU:
 
 **Java**
+
 ```java
-SMU         smu     = new K2450(new GPIBAddress(0, 12));
-ResultTable results = new ResultList("Voltage", "Current");
-results.setUnits("V", "A");
-
-double[] voltages = Util.makeLinearArray(0, 60, 61);
-
-smu.turnOn();
+ResultTable rList = new ResultList(new Col("Voltage", "V"), new Col("Current", "A"));
+...
 for (double v : voltages) {
-
-    smu.setVoltage(v);
-    Util.sleep(500);
-
-    double voltage = smu.getVoltage();
-    double current = smu.getCurrent();
-    
-    results.addData(voltage, current);
-
+  smu.setVoltage(v);
+  rList.addData(smu.getVoltage(), smu.getCurrent());
 }
-smu.turnOff();
+
 ```
+
 **Kotlin**
+
 ```kotlin
-var smu     = K2450(GPIBAddress(0, 12))
-var results = ResultList("Voltage", "Current")
-results.setUnits("V", "A")
-
-var voltages = Util.makeLinearArray(0.0, 60.0, 61)
-
-smu.turnOn()
+val rList = ResultList(Col("Voltage", "V"), Col("Current", "A"))
+...
 for (v in voltages) {
-
-    smu.setVoltage(v)
-    Util.sleep(500)
-
-    var voltage = smu.getVoltage()
-    var current = smu.getCurrent()
-    
-    results.addData(voltage, current)    
-
+  smu.voltage = v
+  rList.addData(smu.voltage, smu.current)
 }
-smu.turnOff()
+
 ```
+
 **Python**
+
 ```python
-smu     = K2450(GPIBAddress(0, 12))
-results = ResultList(["Voltage", "Current])
-results.setUnits(["V", "A"])
-
-voltages = Util.makeLinearArray(0.0, 60.0, 61)
-
-smu.turnOn()
+rList = ResultList([Col("Voltage", "V"), Col("Current", "A")])
+...
 for v in voltages:
-    
-    smu.setVoltage(v)
-    Util.sleep(500)
-    
-    voltage = smu.getVoltage()
-    current = smu.getCurrent()
-    
-    results.addData([voltage, current])
+  smu.setVoltage(v)
+  rList.addData([smu.getVoltage(), smu.getCurrent()])
 
-
-smu.turnOff()
 ```
+
+In the above example, if each voltage value that we set the SMU to source, we record a voltage and current measurement in `rList`.
 
 ## Accessing Data
+
 <p align="right"><a href="#contents">Top ↑</a></p>
 
 All `ResultTable` objects are iterable, which means you can loop over them. On each iteration, they will yield a `Result` object that represents a single row of data. You can get the value of each column from a `Result` by use of `get(...)`:
 
 **Java**
+
 ```java
 ResultTable results = new ResultList("Voltage", "Current", "Temperature");
 
@@ -205,17 +221,21 @@ for (Result row : results) {
     double temperature = row.get(2);
 }
 ```
+
 **Kotlin**
+
 ```kotlin
-var results = ResultList("Voltage", "Current", "Temperature")
+val results = ResultList("Voltage", "Current", "Temperature")
 
 for (row in results) {
-    var voltage     = row.get(0)
-    var current     = row.get(1)
-    var temperature = row.get(2)
+    val voltage     = row.get(0)
+    val current     = row.get(1)
+    val temperature = row.get(2)
 }
 ```
+
 **Python**
+
 ```python
 results = ResultList(["Voltage", "Current", "Temperature"])
 
@@ -223,58 +243,67 @@ for row in results:
     voltage     = row.get(0)
     current     = row.get(1)
     temperature = row.get(2)
-
 ```
 
+Remember that columns numbers start at 0, not 1, so  the first column is `0` and the second is `1` and so forth.
+
 ## Outputting Data
+
 <p align="right"><a href="#contents">Top ↑</a></p>
 
 The main advantage to using a `ResultTable` object to store you data, as opposed to just a plain-old array, is that it provides convenient methods of outputting your data both to the terminal and to file. For instance, you can display the data in an ASCII table by using the `outputTable()` method like so:
+
 ```java
 results.outputTable();
 ```
+
 This will result in something like the following being output to the terminal:
-```
-+==============+==============+
-| Voltage [V]  | Current [A]  |
-+==============+==============+
-| 0.000000     | 0.000000     |
-+--------------+--------------+
-| 1.000000     | 0.002612     |
-+--------------+--------------+
-| 2.000000     | 0.004588     |
-+--------------+--------------+
-| 3.000000     | 0.008074     |
-+--------------+--------------+
-| 4.000000     | 0.011887     |
-+--------------+--------------+
-| 5.000000     | 0.012369     |
-+--------------+--------------+
-| 6.000000     | 0.021133     |
-+--------------+--------------+
-| 7.000000     | 0.013173     |
-+--------------+--------------+
-| 8.000000     | 0.016234     |
-+--------------+--------------+
-| 9.000000     | 0.026487     |
-+--------------+--------------+
-| 10.000000    | 0.024382     |
-+--------------+--------------+
-```
+
+    +==============+==============+
+    | Voltage [V]  | Current [A]  |
+    +==============+==============+
+    | 0.000000     | 0.000000     |
+    +--------------+--------------+
+    | 1.000000     | 0.002612     |
+    +--------------+--------------+
+    | 2.000000     | 0.004588     |
+    +--------------+--------------+
+    | 3.000000     | 0.008074     |
+    +--------------+--------------+
+    | 4.000000     | 0.011887     |
+    +--------------+--------------+
+    | 5.000000     | 0.012369     |
+    +--------------+--------------+
+    | 6.000000     | 0.021133     |
+    +--------------+--------------+
+    | 7.000000     | 0.013173     |
+    +--------------+--------------+
+    | 8.000000     | 0.016234     |
+    +--------------+--------------+
+    | 9.000000     | 0.026487     |
+    +--------------+--------------+
+    | 10.000000    | 0.024382     |
+    +--------------+--------------+
+
 To output as CSV, use `output(...)`:
+
 ```java
 results.output();
 ```
+
 In either case, simply specify a file-name to output to a file instead of the terminal:
+
 ```java
 results.output("data.csv");
 results.outputTable("data-table.txt");
 ```
 
 ## Automatic Columns
+
 <p align="right"><a href="#contents">Top ↑</a></p>
 
 You can specify columns that will automatically compute their value based on other columns. To do this, you need to use the `Col` version of the constructor, ie:
+
 ```java
 ResultTable rTable = new ResultList(
     new Col("Name", "Unit"),
@@ -282,11 +311,15 @@ ResultTable rTable = new ResultList(
     ...
 );
 ```
+
 To specify a column as automatic, add a lambda expression to the end of its `Col` constructor like so:
+
 ```java
 new Col("Name", "Unit", (r) -> r.get(0) * r.get(1))
 ```
+
 For example:
+
 ```java
 ResultTable rTable = new ResultList(
     new Col("Voltage", "V"),
@@ -295,26 +328,31 @@ ResultTable rTable = new ResultList(
     new Col("Resistance", "Ohms", (r) -> r.get(0) / r.get(1))
 );
 ```
+
 When adding data to your `ResultTable`, simply omit the columns that are automatic:
+
 ```java
 rTable.addData(smu.getVoltage(), smu.getCurrent());
 ```
 
 **Kotlin**
+
 ```kotlin
 var rTable = ResultList(
     Col("Voltage", "V"),
     Col("Current", "A"),
-    Col("Power", "W", { r -> r.get(0) * r.get(1) }),
-    Col("Resistance", "Ohms", { r -> r.get(0) / r.get(1) })
+    Col("Power", "W") { r -> r.get(0) * r.get(1) },
+    Col("Resistance", "Ohms") { r -> r.get(0) / r.get(1) }
 )
 ```
+
 **Python**
+
 ```python
-rTable = ResultList(
+rTable = ResultList([
     Col("Voltage", "V"),
     Col("Current", "A"),
     Col("Power", "W", lambda r: r.get(0) * r.get(1)),
     Col("Resistance", "Ohms", lambda r: r.get(0) / r.get(1))
-)
+])
 ```
