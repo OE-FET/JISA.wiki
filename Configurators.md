@@ -129,96 +129,103 @@ and would work fine no-matter which configuration of SMU channels we use!
 ### Kotlin
 
 ```kotlin
+import jisa.Util
+import jisa.control.ConfigStore
+import jisa.experiment.ResultList
+import jisa.gui.*
+
 fun main() {
 
-  val config      = ConfigStore("t-dep-output")
-  val connections = ConnectionGrid("Connections")
+    val config      = ConfigStore("t-dep-output")
+    val connections = ConnectionGrid("Connections")
 
-  connections.addSMU("SMU 1")
-  connections.addSMU("SMU 2")
-  connections.addTC("Temperature Controller")
+    connections.addSMU("SMU 1")
+    connections.addSMU("SMU 2")
+    connections.addTC("Temperature Controller")
 
-  val sdConfig = Configurator.SMU("Source-Drain", "sdsmu", config, connections)
-  val sgConfig = Configurator.SMU("Source-Gate", "sgsmu", config, connections)
-  val tcConfig = Configurator.TC("T-Controller", "tc", config, connections)
-  val configs  = Grid("Configurations", sdConfig, sgConfig, tcConfig)
+    val sdConfig = Configurator.SMU("Source-Drain", "sdsmu", config, connections)
+    val sgConfig = Configurator.SMU("Source-Gate", "sgsmu", config, connections)
+    val tcConfig = Configurator.TC("T-Controller", "tc", config, connections)
+    val configs  = Grid("Configurations", sdConfig, sgConfig, tcConfig)
 
-  val tParams = Fields("Temperatures")
-  val minT    = tParams.addDoubleField("Min T [K]", 100.0)
-  val maxT    = tParams.addDoubleField("Max T [K]", 300.0)
-  val numT    = tParams.addIntegerField("No. Steps", 3)
+    val tParams = Fields("Temperatures")
+    val minT    = tParams.addDoubleField("Min T [K]", 100.0)
+    val maxT    = tParams.addDoubleField("Max T [K]", 300.0)
+    val numT    = tParams.addIntegerField("No. Steps", 3)
 
-  val sParams = Fields("Source-Drain Voltages")
-  val minSDV  = sParams.addDoubleField("Start [V]", 0.0)
-  val maxSDV  = sParams.addDoubleField("Stop [V]", 60.0)
-  val numSDV  = sParams.addIntegerField("No. Steps", 61)
+    val sParams = Fields("Source-Drain Voltages")
+    val minSDV  = sParams.addDoubleField("Start [V]", 0.0)
+    val maxSDV  = sParams.addDoubleField("Stop [V]", 60.0)
+    val numSDV  = sParams.addIntegerField("No. Steps", 61)
 
-  val gParams = Fields("Source-Gate Voltages")
-  val minSGV  = gParams.addDoubleField("Start [V]", 0.0)
-  val maxSGV  = gParams.addDoubleField("Stop [V]", 60.0)
-  val numSGV  = gParams.addIntegerField("No. Steps", 7)
+    val gParams = Fields("Source-Gate Voltages")
+    val minSGV  = gParams.addDoubleField("Start [V]", 0.0)
+    val maxSGV  = gParams.addDoubleField("Stop [V]", 60.0)
+    val numSGV  = gParams.addIntegerField("No. Steps", 7)
 
-  val measurement = Grid("Measurement", tParams, sParams, gParams)
+    val measurement = Grid("Measurement", tParams, sParams, gParams)
 
-  measurement.addToolbarButton("Start") {
+    measurement.addToolbarButton("Start") {
 
-    val results     = ResultList("Temperature", "Voltage", "Current", "Gate")
-    val controller  = tcConfig.get()
-    val sourceDrain = sdConfig.get()
-    val sourceGate  = sgConfig.get()
+        val results     = ResultList("Temperature", "Voltage", "Current", "Gate")
+        val controller  = tcConfig.get()
+        val sourceDrain = sdConfig.get()
+        val sourceGate  = sgConfig.get()
 
-    sourceDrain.setVoltage(0.0)
-    sourceGate.setVoltage(0.0)
+        sourceDrain.setVoltage(0.0)
+        sourceGate.setVoltage(0.0)
 
-    sourceDrain.turnOn()
-    sourceGate.turnOn()
+        sourceDrain.turnOn()
+        sourceGate.turnOn()
 
-    val tValues  = Util.makeLinearArray(minT.get(), maxT.get(), numT.get())
-    val sdValues = Util.makeLinearArray(minSDV.get(), maxSDV.get(), numSDV.get())
-    val sgValues = Util.makeLinearArray(minSGV.get(), maxSGV.get(), numSGV.get())
+        val tValues  = Util.makeLinearArray(minT.get(), maxT.get(), numT.get())
+        val sdValues = Util.makeLinearArray(minSDV.get(), maxSDV.get(), numSDV.get())
+        val sgValues = Util.makeLinearArray(minSGV.get(), maxSGV.get(), numSGV.get())
 
-    for (T in tValues) {
+        for (T in tValues) {
 
-      controller.setTargetTemperature(T)
-      controller.useAutoHeater(true)
-      controller.waitForStableTemperature(T, 1.0, 60000)
+            controller.setTargetTemperature(T)
+            controller.useAutoHeater()
+            controller.waitForStableTemperature(T, 1.0, 60000)
 
-      val plot = Plot("Output Curve $T K", "Source-Drain Voltage [V]", "Drain Current [A]")
+            val plot = Plot("Output Curve $T K", "Source-Drain Voltage [V]", "Drain Current [A]")
 
-      plot.createSeries()
-          .watch(results)
-          .filter({it.get(0) == T})
-          .split(3, "Gate: %s V")
+            plot.createSeries()
+                .watch(results, 1, 2)
+                .filter {it.get(0) == T}
+                .split(3, "Gate: %s V")
+                .showMarkers(false)
 
-      plot.setYAxisType(Plot.AxisType.LOGARITHMIC)
+            plot.setYAxisType(Plot.AxisType.LOGARITHMIC)
 
-      plot.show()
+            plot.show()
 
-      for (sgV in sgValues) {
+            for (sgV in sgValues) {
 
-        sourceGate.setVoltage(sgv)
+                sourceGate.setVoltage(sgV)
 
-        for (sdV in sdValues) {
+                for (sdV in sdValues) {
 
-          sourceDrain.setVoltage(sdV)
-          Util.sleep(500)
-          results.addData(T, sourceDrain.getVoltage(), sourceDrain.getCurrent(), sgV)
+                    sourceDrain.setVoltage(sdV)
+                    Util.sleep(500)
+                    results.addData(T, sourceDrain.getVoltage(), sourceDrain.getCurrent(), sgV)
+
+                }
+
+            }
 
         }
 
-      }
+        sourceDrain.turnOff()
+        sourceGate.turnOff()
 
     }
 
-    sourceDrain.turnOff()
-    sourceGate.turnOff()
+    val mainWindow = Tabs("T-Dep Output", connections, configs, measurement)
 
-  }
-
-  val mainWindow = Tabs("T-Dep Output", connections, configs, measurement)
-
-  mainWindow.setExitOnClose(true)
-  mainWindow.show()
+    mainWindow.setExitOnClose(true)
+    mainWindow.setMaximised(true)
+    mainWindow.show()
 
 }
 ```
