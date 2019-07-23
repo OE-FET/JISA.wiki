@@ -222,3 +222,11 @@ fun main() {
 
 }
 ```
+
+Resulting in:
+
+![](https://i.imgur.com/BNu4smr.png)
+
+And when "Start" is pressed we get a new plot window for each temperature:
+
+![](https://i.imgur.com/COGj07g.png)

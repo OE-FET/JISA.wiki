@@ -1,4 +1,5 @@
 ## General
+
 1. [Getting Started](./Getting-Started)
 2. [Object Orientation](./OO)
 3. [Choosing a Language](./Choosing-a-Language)
@@ -7,7 +8,9 @@
 6. [Using JISA in Kotlin](./Using-JISA-in-Kotlin)
 7. [Exceptions](./Exceptions)
 8. [Functions as Objects](./Functions-as-Objects)
+
 ## Instruments
+
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
 3. [Thermometers and TCs](./Using-Temperature-Controllers)
@@ -15,12 +18,16 @@
 5. Power Supplies
 6. Pre-Amplifiers
 7. Writing New Drivers
+
 ## Data and Measurements
+
 1. [Result Tables](./Result-Handling)
 2. [Data Fitting](./Data-Fitting)
 3. [Logging and Large Data](./Logging)
 4. [Measurements](./Measurements)
+
 ## GUI Creation
+
 1. [GUI Elements](./GUI-Elements)
 2. [Dialogues](./Dialogues)
 3. [Plots](./Plots)
@@ -28,8 +35,13 @@
 5. [User-Input](./User-Inputs)
 6. [Grids](./Grids)
 7. [Tabs](./Tabs)
-8. [Instrument Configurations](./Instrument-Configurations)
+8. [Connections](./Connections)
+9. [Configurators](./Configurators)
+
 ## References
+
 1. [Structural Overview](./Structural-Overview-of-JISA)
+
 ## Examples
+
 1. Nothing yet...
