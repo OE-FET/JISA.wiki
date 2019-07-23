@@ -126,7 +126,7 @@ and would work fine no-matter which configuration of SMU channels we use!
 
 ## Example: Temperature-Depedent Output Curve
 
-### Kotlin
+This example is in Kotlin. Note that the way it is set-out (ie all in one function) is not necessarily the best way of organising your code in such a case. However, it is the most straight-forward way and is designed to show you how `Configurator` objects work rather than being a good example of code.
 
 ```kotlin
 import jisa.Util
@@ -137,7 +137,7 @@ import jisa.gui.*
 fun main() {
 
     val config      = ConfigStore("t-dep-output")
-    val connections = ConnectionGrid("Connections")
+    val connections = ConnectionGrid("Connections", config)
 
     connections.addSMU("SMU 1")
     connections.addSMU("SMU 2")
@@ -192,7 +192,7 @@ fun main() {
 
             plot.createSeries()
                 .watch(results, 1, 2)
-                .filter {it.get(0) == T}
+                .filter {r -> r.get(0) == T}
                 .split(3, "Gate: %s V")
                 .showMarkers(false)
 
