@@ -1,3 +1,5 @@
+![](https://i.imgur.com/IzO5nMk.png)
+
 # Exceptions
 
 In programming we deal with things going wrong by things called "Exceptions". These are essentially special types of objects that your code can "throw" (or "raise" in the case of Python). If your code "throws" an exception then something should "catch" it and deal with it accordingly.
