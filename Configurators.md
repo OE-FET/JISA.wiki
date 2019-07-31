@@ -1,5 +1,5 @@
 
-<p align="center"><img src="https://i.imgur.com/q0I4uNv.png"/></p>
+<p align="center"><img src="https://i.imgur.com/q8YZwSJ.png"/></p>
 
 # Configurators
 
