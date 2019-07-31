@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/UEkG3QM.png"/></p>
+<p align="center"><img src="https://i.imgur.com/QHPbpNB.png"/></p>
 
 # Connectors
 
