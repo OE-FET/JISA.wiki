@@ -35,6 +35,7 @@
 5. [User-Input](./User-Inputs)
 6. [Grids](./Grids)
 7. [Tabs](./Tabs)
+8. [Tab Groups](./Tab-Groups)
 8. [Connectors](./Connectors)
 9. [Configurators](./Configurators)
 
