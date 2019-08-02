@@ -427,9 +427,7 @@ results = ResultList([
   Col("Gate", "V")
 ])
 
-series = (plot.createSeries()
-              .watch(results, 0, 1)  # Plot current vs voltage
-              .split(2))             # Split by gate
+series = plot.createSeries().watch(results, 0, 1).split(2)
 ```
 
 This results in:
@@ -437,6 +435,16 @@ This results in:
 ![](https://i.imgur.com/R6gxY7d.png)
 
 It is important to note that the `SeriesGroup` object returned by this method contains each data series automatically created to contain the split data. It has all the same methods as a regular `Series` but will instead perform the relevant action on all series that it holds (as well as applying those settings to any series that are created within it in the future).
+
+You can also specify a custom format for the auto-generated series names like so:
+
+```java
+plot.createSeries()
+    .watch(results, 0, 1)     // Plot current vs voltage
+    .split(2, "Gate: %s V");  // Split by gate voltage    
+```
+
+This will produce the same result as above, but the legend will say "Gate: 2.0 V", "Gate: 3.0 V" etc instead of just the values.
 
 ### Filtering
 

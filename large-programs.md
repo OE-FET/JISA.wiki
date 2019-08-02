@@ -55,10 +55,10 @@ Showing it as before would give us:
 
 ## Instrument Connections
 
-The first tab to create is normally one to allow connections to your instruments to be configured and made. As usual, let's start by extending `Grid`:
+The first tab to create is normally a `ConnectorGrid` to let the user connect to instruments.
 
 ```kotlin
-class Connections : Grid("Connections", 2) {
+class Connections : ConnectorGrid("Connections") {
 
 }
 ```
@@ -69,15 +69,10 @@ Now, we want to add `InstrumentConfig` elements to this `Grid` to represent each
 class Connections : Grid("Connections", 2) {
 
   // Create each element that we want to add to the grid
-  val smu1   = InstrumentConfig.SMU("SMU 1")
-  val smu2   = InstrumentConfig.SMU("SMU 2")
-  val tc     = InstrumentConfig.TC("Temperature Controller")
-  val lockIn = InstrumentConfig.LockIn("Lock-In Amplifier")
-
-  // Add them all to this grid when created
-  init {
-    addAll(smu1, smu2, tc, lockIn)
-  }
+  val smu1   = addSMU("SMU 1")
+  val smu2   = addSMU("SMU 2")
+  val tc     = addTC("Temperature Controller")
+  val lockIn = addLockIn("Lock-In Amplifier")
 
 }
 ```
@@ -93,27 +88,21 @@ we would get:
 
 ![](https://i.imgur.com/kwuB8cs.png)
 
-## Instrument Configuration
+## Instrument Configurators
 
-The next element you will likely want to create is one to configure which instrument and which channel on which instrument is used for what purpose. From our previous example, we have two `SMU` connections. Let's say that this is because we want an SMU channel to be connected to source-drain and one to be connected to source-gate. This means that we might need up to two SMUs connected if they both only have one channel.
+The next element you will likely want to create is one to configure which instrument and which channel on which instrument is used for what purpose. As described on the `Configurators` page, this is done using the various `Configurator` objects.
 
-However, the user could also connect up one two-channeled SMU and use that. To enable this we create `SMUConfig` elements, which will allow the user to select which SMU to use, which channel (if applicable) and set the voltage/current compliance limits on that channel.
-
-When created, we will require this element to take the `Connections` tab as an argument because it will need to access the connections we stored in it.
+We will want to arrange all our `Configurator` objects in a `Grid`, so let's create a class that extends `Grid` and have it add the `Configurator` objects to itself in its `init {...}` block. Additionally, each `Configurator` will need to be supplied with our `ConnectorGrid`, so we should add that as a constructor argument for our `Config` element like so:
 
 ```kotlin
-class Configs(connections: Connections) : Grid("Configuration", 2) {
+class Configs(connections: ConnectorGrid) : Grid("Configuration", 2) {
 
-  // SMU config that can use either of the SMU connections we defined in `Connections`
-  val sdSMU = SMUConfig("Source-Drain", connections.smu1, connections.smu2)
-  val sgSMU = SMUConfig("Source-Gate", connections.smu1, connections.smu2)
+  val sourceDrain = Configurator.SMU("Source-Drain", connections)
+  val sourceGate  = Configurator.SMU("Source-Gate", connections)
+  val temperature = Configurator.TC("Temperature Control", connections)
 
-  // TC config that can use either of the TC connections we defined in `Connections`
-  val tc    = TCConfig("Temperature Control", connections.tc)
-
-  // Add all elements to this grid when it is created
   init {
-    addAll(sdSMU, sgSMU, tc)
+    addAll(sourceDrain, sourceGate, temperature)
   }
 
 }
