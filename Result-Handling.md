@@ -18,6 +18,7 @@ Since they both `ResultTable` objects, they seem to work in exactly the same way
 3.  [Accessing Data](#accessing-data)
 4.  [Outputting Data](#outputting-data)
 5.  [Automatic Columns](#automatic-columns)
+6.  [Filtering Data](#filtering-data)
 
 ## Creating a `ResultTable`
 
@@ -355,4 +356,82 @@ rTable = ResultList([
     Col("Power", "W", lambda r: r.get(0) * r.get(1)),
     Col("Resistance", "Ohms", lambda r: r.get(0) / r.get(1))
 ])
+```
+
+## Filtering Data
+
+You can create a new `ResultTable` object that will only show a sub-set of the data in the original based on a filter. This is done by using the `filtered(...)` method. For example, to only show rows where the first columns is less than 5.0:
+
+**Java**
+
+```java
+ResultTable filtered = results.filtered(r -> r.get(0) < 5.0);
+```
+
+**Kotlin**
+
+```kotlin
+val filtered = results.filtered { r -> r.get(0) < 5.0 }
+```
+
+**Python**
+
+```python
+filtered = results.filtered(lambda r : r.get(0) < 5.0)
+```
+
+This filtered list will track changes in the original list, so any new elements that match this filter will automatically appear in this filtered list.
+
+## Matrices
+
+You can convert a `ResultTable` into a `Matrix` object easily by use of the `toMatrix()` method. This will then allow you to perform all sorts of mathematical operations on your data.
+
+**Java**
+
+```java
+Matrix data = results.toMatrix();
+```
+
+**Kotlin**
+
+```kotlin
+val data = results.toMatrix()
+```
+
+**Python**
+
+```python
+data = results.toMatrix()
+```
+
+You can also extract specific columns or rows as a `Matrix` using the `getRows(...)` and `getColumns(...)` methods. Just specify the columns/rows you want as arguments. For example, if we only want columns (or rows) 0, 3 and 6:
+
+**Java**
+
+```java
+// All rows but only columns 0, 3 and 6
+Matrix subDataCols = results.getColumns(0, 3, 6);
+
+// All columns but only rows 0, 3 and 6
+Matrix subDataRows = results.getRows(0, 3, 6);
+```
+
+**Kotlin**
+
+```kotlin
+// All rows but only columns 0, 3 and 6
+val subDataCols = results.getColumns(0, 3, 6)
+
+// All columns but only rows 0, 3 and 6
+val subDataRows = results.getRows(0, 3, 6)
+```
+
+**Python**
+
+```python
+# All rows but only columns 0, 3 and 6
+subDataCols = results.getColumns([0, 3, 6])
+
+# All columns but only rows 0, 3 and 6
+subDataRows = results.getRows([0, 3, 6])
 ```

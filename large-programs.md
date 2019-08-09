@@ -225,102 +225,15 @@ class Dashboard : Grid("Dashboard", 3) {
 
 ![](https://i.imgur.com/ucSZOVp.png)
 
-## Measurement Class
+## Measurement Objects
 
-Now is a good time to create your measurement class. For example, let's say we want to perform output curve measurements. To do this, create a class that extends `Measurement`:
-
-```kotlin
-class MyMeasurement : Measurement() {...}
-```
-
-By extending `Measurement`, you will be required to provide the following `override` functions in your class:
+In `JISA` there is a standard "template" for creating measurement code. This is the form of the `Measurement` class, specifically you can extend `Measurement` to define your own measurements. When properly defined, a `Measurement` object can be used like our `Conductivity` example below:
 
 ```kotlin
-class MyMeasurement : Measurement() {
+val smu         = K2450(GPIBAddress(0,25))
+val measurement = Conductivity(smu)
+val results     = measurement.newResults("outputFile.csv")
 
-  override fun run() {
-    // Code to run the measurement goes here
-  }
-
-  override fun onFinish() {
-    // This is called when the measurement finishes, regardless of error
-  }
-
-  override fun onInterrupt() {
-    // This is only called if the measurement is manually interrupted, afterwards onFinish() is called
-  }
-
-  override fun getColumns() : Array<Col> {
-    // This should return the columns for the ResultTable of this measurement
-  }
-
-}
-```
-
-By extending the `Measurement` class we get a lot of functionality for free. We can call `getResults()` to retrieve the currently used `ResultTable` for measurement results as well as use the included `sleep(...)` method for delays that includes a proper treatment of interrupts (allowing you to program a "Stop" or "Cancel" button to end a measurement early).
-
-If we wanted this to run conductivity measurements, I would require it to be given an `SMU` when created and then use that `SMU` in `run()` to perform the measurement:
-
-```kotlin
-class Conductivity(val smu : SMU) : Measurement() {
-
-  override fun run() {
-
-    val results = getResults()
-
-    smu.setVoltage(0.0)
-    smu.turnOn()
-
-    for (v in Util.makeLinearArray(0.0, 10.0, 11)) {
-      smu.setVoltage(v)
-      sleep(500)
-      results.addData(smu.getVoltage(), smu.getCurrent())
-    }
-
-    smu.turnOff()
-
-  }
-
-  override fun onFinish() {
-    smu.turnOff()
-  }
-
-  override fun onInterrupt() {
-    println("Measurement Interrupted")
-  }
-
-  override fun getColumns() : Array<Col> {
-
-    return arrayOf(
-      Col("Voltage", "V"),
-      Col("Current", "A")
-    )
-
-  }
-
-}
-
-```
-
-Then we could use it like so:
-
-```kotlin
-val smu          = K2450(GPIBAddress(24))
-val conductivity = Conductivity(smu)
-val results      = conductivity.getResults()
-val plot         = Plot("Conductivity", results)
-
-conductivity.performMeasurement()
-
-if (conductivity.wasStopped()) {
-  // Measurement was stopped early
-} else {
-  // Measurement completed fully
-}
-```
-
-If you wanted to make a button to stop the measurement then you need only make it call:
-
-```kotlin
-conductivity.stop()
+measurement.setVoltages(0, 60, 61)
+measurement.performMeasurement()
 ```
