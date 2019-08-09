@@ -19,6 +19,7 @@ Since they both `ResultTable` objects, they seem to work in exactly the same way
 4.  [Outputting Data](#outputting-data)
 5.  [Automatic Columns](#automatic-columns)
 6.  [Filtering Data](#filtering-data)
+7.  [Matrices](#matrices)
 
 ## Creating a `ResultTable`
 
