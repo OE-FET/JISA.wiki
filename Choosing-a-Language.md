@@ -278,7 +278,7 @@ As a general overview:
 | **Concise**                       | Makes it quicker to write programs                                                                                     | Can make it harder to follow the logic of your code             |
 | **Static Inferred Typing**        | Fast to run, still easy to spot declarations but removes need to remember type names                                   | Harder to tell which variable is of what type                   |
 | **Simplified Traditional Syntax** | Very standard and similar to other tried and tested languages but more human readable than most                        | None really, unless you are conditioned to expect Python syntax |
-| **Input/Output Methods**          | Far simpler to use terminal input/output than in Java                                                                  | Less control and precision                                      |
+| **Input/Output Methods + Streams**          | Far simpler to use terminal input/output than in Java but you can also use streams like in Java if you wish                                                                  | None, best of both worlds really.                                      |
 | **Fair Object Orientation**       | Forces you into good practices, leads to well organised code but doesn't require your main method to be inside a class | None really                                                     |
 | **Compiled or Interpreted**       | Your choice, you can compile to run fast or write Kotlin scripts that run in an interpreter                            | None, you can choose whatever best suits your needs             |
 
