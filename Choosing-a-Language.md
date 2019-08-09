@@ -292,3 +292,9 @@ As a general overview:
 | **Input/Output Methods**    | Far simpler to use terminal input/output than in Java                  | Less control and precision                                                                              |
 | **Weak Object Orientation** | Lets you do it your way(tm)                                            | Missing some very useful OO features, often leads to huge messes of code without proper discipline      |
 | **Interpreted**             | No compilation needed, allows straight-forward interactive shell usage | Slow and memory-hungry execution, up to roughly 30x slower than the likes of Java/Kotlin                |
+
+## MATLAB
+
+| Attribute | Pros | Cons |
+|-----------|------|------|
+| **Don't** | Don't | Don't |
