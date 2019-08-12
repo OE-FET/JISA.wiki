@@ -20,6 +20,7 @@ Since they both `ResultTable` objects, they seem to work in exactly the same way
 5.  [Automatic Columns](#automatic-columns)
 6.  [Filtering Data](#filtering-data)
 7.  [Matrices](#matrices)
+8.  [Loading from File](#loading-from-file)
 
 ## Creating a `ResultTable`
 
@@ -361,6 +362,8 @@ rTable = ResultList([
 
 ## Filtering Data
 
+<p align="right"><a href="#contents">Top ↑</a></p>
+
 You can create a new `ResultTable` object that will only show a sub-set of the data in the original based on a filter. This is done by using the `filtered(...)` method. For example, to only show rows where the first columns is less than 5.0:
 
 **Java**
@@ -384,6 +387,8 @@ filtered = results.filtered(lambda r : r.get(0) < 5.0)
 This filtered list will track changes in the original list, so any new elements that match this filter will automatically appear in this filtered list.
 
 ## Matrices
+
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 You can convert a `ResultTable` into a `Matrix` object easily by use of the `toMatrix()` method. This will then allow you to perform all sorts of mathematical operations on your data.
 
@@ -436,3 +441,92 @@ subDataCols = results.getColumns([0, 3, 6])
 # All columns but only rows 0, 3 and 6
 subDataRows = results.getRows([0, 3, 6])
 ```
+
+## Loading from File
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+Any `ResultStream` backing-file or `ResultList` output-file can be loaded back as a `ResultTable` object by using either `ResultList.loadFile(...)` or `ResultStream.loadFile(...)`:
+
+**Java**
+
+```java
+ResultStream previousLive = ResultStream.loadFile("results.csv");
+ResultList   previousCopy = ResultList.loadFile("results.csv");
+```
+
+**Kotlin**
+
+```kotlin
+val previousLive = ResultStream.loadFile("results.csv")
+val previousCopy = ResultList.loadFile("results.csv")
+```
+
+**Python**
+
+```python
+previousLive = ResultStream.loadFile("results.csv")
+previousCopy = ResultList.loadFile("results.csv")
+```
+
+Loading it in as a `ResultStream` will use the already existing file as its backing-file, so any changes made to the `ResultStream` (ie using `addData(...)` or `removeRow(...)` etc) will be immediately written to the file. Loading it as a `ResultList`, however, will load a copy into memory and only overwrite the existing file if you decide to call `output(...)` on it specifying the same file.
+
+This feature is intended largely for recalling previous experimental data, should you want to implement some sort of logging feature in your program. For instance, we can load in some old data and show it as a plot:
+
+**Java**
+
+```java
+ResultList oldData = ResultList.loadFile("data.csv");
+Plot       plot    = new Plot("Old Data");
+Series     series  = plot.createSeries().watch(oldData, 0, 1).split(2);
+
+plot.show();
+```
+
+**Kotlin**
+
+```kotlin
+val oldData = ResultList.loadFile("data.csv")
+val plot    = Plot("Old Data")
+val series  = plot.createSeries().watch(oldData, 0, 1).split(2)
+
+plot.show()
+```
+
+**Python**
+
+```python
+oldData = ResultList.loadFile("data.csv")
+plot    = Plot("Old Data")
+series  = plot.createSeries().watch(oldData, 0, 1).split(2)
+
+plot.show()
+```
+
+Assuming `data.csv` looks like this:
+
+```
+SD Voltage [V],SD Current [A],SG Voltage [V]
+0.0, 0.0, 0.0
+1.0, 1.0E-3, 0.0
+2.0, 2.0E-3, 0.0
+3.0, 3.0E-3, 0.0
+4.0, 4.0E-3, 0.0
+5.0, 5.0E-3, 0.0
+0.0, 0.0, 1.0
+1.0, 2.0E-3, 1.0
+2.0, 4.0E-3, 1.0
+3.0, 6.0E-3, 1.0
+4.0, 8.0E-3, 1.0
+5.0, 10.0E-3, 1.0
+0.0, 0.0, 2.0
+1.0, 3.0E-3, 2.0
+2.0, 6.0E-3, 2.0
+3.0, 9.0E-3, 2.0
+4.0, 12.0E-3, 2.0
+5.0, 15.0E-3, 2.0
+```
+
+then we will get:
+
+![](https://i.imgur.com/U6gWUhk.png)
