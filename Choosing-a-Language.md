@@ -10,11 +10,17 @@ This page will hopefully serve to help you decide out of the three main "target"
 
 ## Language Overview
 
-Out of the three target languages, `Kotlin` and `Python` appear quite similar, with some minor (but key) differences. On the other hand, `Java` stands out as the more traditional C/C++ style language.
+Out of the three target languages, we can classify them into two camps. Python and Kotlin are what I'd call "modern" whereas Java I would call "traditional" (as in similar in style to C/C++). What this boils down to is the "intelligence" of the compiler/interpreter in each case. Modern languages tend to be able to infer and/or assume things that older-style purposefully don't in order to make you explicitly state everything.
 
-Here's a quick preview of what the same, simple voltage sweep, `JISA` program looks like in each. This program connects to a Keithley 2450 connected via GPIB at address 25 and performs a voltage sweep from 0 V to 60 V in 61 steps, recording voltage and current at each step after a 500 ms delay.
+The result is that Kotlin and Python are more concise, allowing you to write your code quicker. However, the obvious drawback to this is that it's harder for someone else to come along and understand what you've done (unless you extensively comment your code of course). Java, on the other hand, requires you to explicitly state *`E V E R Y T H I N G`*. The main drawback being the added effort needed to write the code, but the plus side being that your code will make it painfully obvious what everything is doing, to the extent that commenting is much less of a priority.
 
-The result will look like this:
+The difference between Python and Kotlin then comes down to syntax. They both employ a simple syntax compared to Java but Kotlin stays closer to "tradition" in style than Python. The two most notable examples of this are variable declarations and code-blocks.
+
+When first using a variable in Kotlin you use either the `val` or `var` (depending on whether it should be constant or not) keyword to indicate that you have declared a **new** variable and not overwriting the value of an already existing variable. In Python you do not use any keyword to indicate this, you just state the name. Some people prefer this, and some don't. Either you argue that not having it is a simplification or you argue that having it adds a nice safe-guard against accidentally assigning a value to a new variable as well as being an indicator of where a variable first begins its life. [*There's also some technical issues with not having a declaration keyword in terms of scoping which ends up causing Python to resort to using a `global` keyword which is generally considered to be a moral defeat by most programmers (almost as much as branching statements). However, this may be a bit niche many simple applications.*]
+
+For code blocks, Kotlin retains the use of curly braces `{ }` to define where a block begins and ends as well as regular brackets for code-block arguments. This is a common trope across many languages and thus will be familiar to many people. Python, on the other hand, uses its edge-lord bracketless indentation-only approach. Some people, like myself, absolutely loathe this (saying it makes it hard to tell when blocks begin and end as well as stifling the possibility of introducing more complex structures), others think it's a nice simplification. Really it's a matter of style, and we each have our own in the end.
+
+To get a good feel of this let's take a look at the same program written in each language. When run, each of these programs will produce the same output:
 
 ![](https://i.imgur.com/OcyIsFS.png)
 
