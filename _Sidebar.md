@@ -17,7 +17,7 @@
 4. [Lock-Ins](./Using-Lock-In-Amplifiers)
 5. Power Supplies
 6. Pre-Amplifiers
-7. Writing New Drivers
+7. [Writing New Drivers](./Writing-new-Drivers)
 
 ## Data and Measurements
 
