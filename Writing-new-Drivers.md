@@ -239,6 +239,11 @@ public class MyInstrument extends VISADevice implements DCPower {
   }
 
   @Override
+  public boolean isOn() throws IOException {
+    return false;
+  }
+
+  @Override
   public void setVoltage(double voltage) throws IOException {
 
   }
@@ -340,6 +345,26 @@ public class IB12345 extends VISADevice implements DCPower {
   @Override
   public void turnOff() throws IOException {
     write("OUTPUT:ENABLED 0");
+  }
+
+  @Override
+  public boolean isOn() throws IOException {
+
+    int response = queryInt("OUTPUT:ENABLED?");
+
+    switch (response) {
+
+      case 0:
+        return false;
+
+      case 1:
+        return true;
+
+      default:
+        throw new IOException("Invalid response from IB12345.");
+
+    }
+
   }
 
   @Override
