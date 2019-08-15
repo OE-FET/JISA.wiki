@@ -12,7 +12,7 @@ This page will hopefully serve to help you decide out of the three main "target"
 
 Out of the three target languages, we can classify them into two camps. Python and Kotlin are what I'd call "modern" whereas Java I would call "traditional" (as in similar in style to C/C++). What this boils down to is the "intelligence" of the compiler/interpreter in each case. Modern languages tend to be able to infer and/or assume things that older-style purposefully don't in order to make you explicitly state everything.
 
-The result is that Kotlin and Python are more concise, allowing you to write your code quicker. However, the obvious drawback to this is that it's harder for someone else to come along and understand what you've done (unless you extensively comment your code of course). Java, on the other hand, requires you to explicitly state *`E V E R Y T H I N G`*. The main drawback being the added effort needed to write the code, but the plus side being that your code will make it painfully obvious what everything is doing, to the extent that commenting is much less of a priority.
+The result is that Kotlin and Python are more concise, allowing you to write your code quicker. However, the obvious drawback to this is that it's harder for someone else to come along and understand what you've done (unless you extensively comment your code of course). Java, on the other hand, requires you to explicitly state _`E V E R Y T H I N G`_. The main drawback being the added effort needed to write the code, but the plus side being that your code will make it painfully obvious what everything is doing, to the extent that commenting is much less of a priority.
 
 The difference between Python and Kotlin then comes down to syntax. They both employ a simple syntax compared to Java but Kotlin stays closer to "tradition" in style than Python. The two most notable examples of this are variable declarations and code-blocks.
 
@@ -106,7 +106,6 @@ public class Main {
     }
 
 }
-
 ```
 
 **Kotlin**
@@ -279,14 +278,14 @@ As a general overview:
 
 ## Kotlin
 
-| Attribute                         | Pros                                                                                                                   | Cons                                                            |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| **Concise**                       | Makes it quicker to write programs                                                                                     | Can make it harder to follow the logic of your code             |
-| **Static Inferred Typing**        | Fast to run, still easy to spot declarations but removes need to remember type names                                   | Harder to tell which variable is of what type                   |
-| **Simplified Traditional Syntax** | Very standard and similar to other tried and tested languages but more human readable than most                        | None really, unless you are conditioned to expect Python syntax |
-| **Input/Output Methods + Streams**          | Far simpler to use terminal input/output than in Java but you can also use streams like in Java if you wish                                                                  | None, best of both worlds really.                                      |
-| **Fair Object Orientation**       | Forces you into good practices, leads to well organised code but doesn't require your main method to be inside a class | None really                                                     |
-| **Compiled or Interpreted**       | Your choice, you can compile to run fast or write Kotlin scripts that run in an interpreter                            | None, you can choose whatever best suits your needs             |
+| Attribute                          | Pros                                                                                                                   | Cons                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| **Concise**                        | Makes it quicker to write programs                                                                                     | Can make it harder to follow the logic of your code             |
+| **Static Inferred Typing**         | Fast to run, still easy to spot declarations but removes need to remember type names                                   | Harder to tell which variable is of what type                   |
+| **Simplified Traditional Syntax**  | Very standard and similar to other tried and tested languages but more human readable than most                        | None really, unless you are conditioned to expect Python syntax |
+| **Input/Output Methods + Streams** | Far simpler to use terminal input/output than in Java but you can also use streams like in Java if you wish            | None, best of both worlds really.                               |
+| **Fair Object Orientation**        | Forces you into good practices, leads to well organised code but doesn't require your main method to be inside a class | None really                                                     |
+| **Compiled or Interpreted**        | Your choice, you can compile to run fast or write Kotlin scripts that run in an interpreter                            | None, you can choose whatever best suits your needs             |
 
 ## Python
 
@@ -301,6 +300,6 @@ As a general overview:
 
 ## MATLAB
 
-| Attribute | Pros | Cons |
-|-----------|------|------|
+| Attribute       | Pros                | Cons                    |
+| --------------- | ------------------- | ----------------------- |
 | **It's MATLAB** | You're not using it | It's possible to use it |
