@@ -126,15 +126,17 @@ setSerialParameters(
 `VISADevice` provides us with a set of I/O methods. These are:
 
 ```java
-write(message, ...);
+VISADevice device = new VISADevice(new SerialAddress("COM5"));
 
-String message  = read();
-int    message  = readInt();
-double message  = readDouble();
+device.write(message, ...);
 
-String response = query(message, ...);
-int    response = queryInt(message, ...);
-double response = queryDouble(message, ...);
+String message  = device.read();
+int    message  = device.readInt();
+double message  = device.readDouble();
+
+String response = device.query(message, ...);
+int    response = device.queryInt(message, ...);
+double response = device.queryDouble(message, ...);
 ```
 
 The `query...()` methods perform a `write(...)` immediately followed up by a `read()`, returning the read value. It is best to use these if you are expecting a response from a command as it will prevent other threads writing/reading to/from your device between the write and read of the query (ie it thread-locks).
@@ -142,7 +144,7 @@ The `query...()` methods perform a `write(...)` immediately followed up by a `re
 Each `...` indicates that you can use formatting parameters, for instance:
 
 ```java
-write("SET VOLTAGE %e", voltageValue);
+device.write("SET VOLTAGE %e", voltageValue);
 ```
 
 For both `read()` and `query()` we have extra methods that convert the returned string into either an integer or double.
