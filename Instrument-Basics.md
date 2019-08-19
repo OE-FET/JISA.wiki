@@ -14,21 +14,21 @@ For example, connecting to a Keithley 236 over GPIB (address 24) and to a LakeSh
 
 ```java
 K236  smu = new K236(new GPIBAddress(24));
-LS336 tc  = new LS336(new SerialAddress(5));
+LS336 tc  = new LS336(new SerialAddress("COM5"));
 ```
 
 **Kotlin**
 
 ```kotlin
 val smu = K236(GPIBAddress(24))
-val tc  = LS336(SerialAddress(5))
+val tc  = LS336(SerialAddress("COM5"))
 ```
 
 **Python**
 
 ```python
 smu = K236(GPIBAddress(24))
-tc  = LS336(SerialAddress(5))
+tc  = LS336(SerialAddress("COM5"))
 ```
 
 We can then control these instruments using these objects:
@@ -64,8 +64,11 @@ SMU k2450 = new K2450(new TCPIPAddress("192.168.0.5"));
 // ITC503 over GPIB at address 24
 MSTC itc503 = new ITC503(new GPIBAddress(24));
 
-// Keithley 2200 over serial, port 4
-DCPower k2200 = new K2200(new SerialAddress(4));
+// Keithley 2200 over serial, port ttyS4 (mac/linux)
+DCPower k2200 = new K2200(new SerialAddress("/dev/ttyS4"))
+
+// Keithley 2200 over serial, port 4 (windows)
+DCPower k2200 = new K2200(new SerialAddress("COM4"))
 ```
 
 **Kotlin**
@@ -77,8 +80,11 @@ val k2450 = K2450(TCPIPAddress("192.168.0.5"))
 // ITC503 over GPIB at address 24
 val itc503 = ITC503(GPIBAddress(24))
 
-// Keithley 2200 over serial, port 4
-val k2200 = K2200(SerialAddress(4))
+// Keithley 2200 over serial, port ttyS4 (mac/linux)
+val k2200 = K2200(SerialAddress("/dev/ttyS4"))
+
+// Keithley 2200 over serial, port 4 (windows)
+val k2200 = K2200(SerialAddress("COM4"))
 ```
 
 **Python**
@@ -90,8 +96,11 @@ k2450 = K2450(TCPIPAddress("192.168.0.5"))
 # ITC503 over GPIB at address 24
 itc503 = ITC503(GPIBAddress(24))
 
-# Keithley 2200 over serial, port 4
-k2200 = K2200(SerialAddress(4))
+# Keithley 2200 over serial, port ttyS4 (mac/linux)
+k2200 = K2200(SerialAddress("/dev/ttyS4"))
+
+# Keithley 2200 over serial, port 4 (windows)
+k2200 = K2200(SerialAddress("COM4"))
 ```
 
 ## Instrument Classes
@@ -128,8 +137,9 @@ To represent this, `JISA` uses `Address` objects. For each type of connection th
 | [](<>)           | `GPIBAddress(address)`                  | Assume first GPIB board   |
 | _Example_        | `GPIBAddress(0, 24)`                    | Board 0, Address 24       |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **Serial**       | `SerialAddress(portNumber)`             |                           |
-| _Example_        | `SerialAddress(3)`                      | COM port 3                |
+| **Serial**       | `SerialAddress(portName)`             |                           |
+| _Example_        | `SerialAddress("COM3")`                      | Windows COM port 3                |
+| _Example_        | `SerialAddress("/dev/ttyS3")`                      | Unix ttyS3 port                |
 | [](<>)           | [](<>)                                  | [](<>)                    |
 | **USB-TMC**      | `USBAddress(board, vID, pID, sNo)`      |                           |
 | [](<>)           | `USBAddress(vID, pID, sNo)`             | Assume first USB board    |
