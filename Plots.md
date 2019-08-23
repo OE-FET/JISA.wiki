@@ -27,8 +27,9 @@ This offers a straight-forward means of creating, managing and displaying plots.
     -   [Axis Limits](#axis-limits)
     -   [Axis Scaling (Linear or Log)](#axis-scaling)
     -   [Point Ordering](#point-ordering)
-8.  [Allowing User-Interaction](#allowing-user-interaction)
-9.  [Saving Plots](#saving-plots)
+8.  [Scale Slider](#scale-slider)
+9.  [Plot Toolbar](#plot-toolbar)
+10. [Saving Plots](#saving-plots)
 
 ## Creating a Plot
 
@@ -854,7 +855,28 @@ myPlot.setPointOrdering(Plot.Sort.Y_AXIS);      // by y-axis value
 myPlot.setPointOrdering(Plot.Sort.ORDER_ADDED); // by order added
 ```
 
-## Allowing User-Interaction
+## Scale Slider
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can optionally enable a slider at the bottom of the plot to allow the user to select which range of values to show on the x-axis like so:
+
+```java
+myPlot.showSlider(true);  // Show slider
+myPlot.showSlider(false); // Hide slider
+```
+
+The slider will reduce the range of the x-axis to a percentage of the whole range, always ending with the right-most point. This feature is particularly useful for displaying long-term logs allowing the user to focus in on more recent events or an entire history at will.
+
+The result looks like this:
+
+![](https://i.imgur.com/RSbBCz0.png)
+
+When sliding the slider to the left, the x-axis range reduces like so:
+
+![](https://i.imgur.com/K9nBlXw.png)
+
+## Plot Toolbar
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
@@ -889,6 +911,8 @@ myPlot.setAutoMode(); // Full
 myPlot.setDragMode(); // Drag
 myPlot.setZoomMode(); // Zoom
 ```
+
+
 
 ## Saving Plots
 
