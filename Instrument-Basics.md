@@ -154,7 +154,8 @@ To represent this, `JISA` uses `Address` objects. For each type of connection th
 | _Example_        | `TCPIPSocketAddress("192.168.0.2", 77)` | 192.168.0.2 port 77       |
 | [](<>)           | [](<>)                                  | [](<>)                    |
 | **Modbus RTU**   | `ModbusAddress(port, unit)`             |                           |
-| _Example_        | `ModbusAddress(3, 12)`                  | COM Port 3, Unit 12       |
+| _Example_        | `ModbusAddress("COM3", 12)`             | COM Port 3, Unit 12       |
+| _Example_        | `ModbusAddress("/dev/ttyS3", 12)`       | tty Port 3, Unit 12       |
 | [](<>)           | [](<>)                                  | [](<>)                    |
 | **VISA ID**      | `StrAddress(visaResourceID)`            | Convert from VISA address |
 | _Example_        | `StrAddress("GPIB0::12::INSTR")`        | GPIB board 0, address 12  |
