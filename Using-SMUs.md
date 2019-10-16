@@ -377,7 +377,7 @@ public class Main {
       channelA.setVoltage(voltage);
 
       // Wait 0.5 seconds (delay time)
-      Thread.sleep(500);
+      Util.sleep(500);
 
       // Measure current on channel A and voltage on channel B
       double current = channelA.getCurrent();
@@ -430,7 +430,7 @@ fun main() {
     channelA.setVoltage(voltage)
 
     // Wait 0.5 seconds (delay time)
-    Thread.sleep(500)
+    Util.sleep(500)
 
     // Measure current on channel A and voltage on channel B
     val current = channelA.getCurrent()
@@ -481,7 +481,7 @@ def main():
     channelA.setVoltage(voltage)
 
     # Wait 0.5 seconds (delay time)
-    Thread.sleep(500)
+    Util.sleep(500)
 
     # Measure current on channel A and voltage on channel B
     current = channelA.getCurrent()
