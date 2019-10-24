@@ -30,7 +30,7 @@ Connecting to instruments is easy with `JISA`. All you need to know is:
 
 For example, if we have a Keithley 2400 connected via GPIB (board 0, address 12), then the driver class is `K2400` and the address is `GPIBAddress(0,12)`. Thus, in Kotlin, we would write:
 ```kotlin
-var smu = K2400(GPIBAddress(0,12))
+val smu = K2400(GPIBAddress(0,12))
 ```
 Now, the variable `smu` is an object that represents our connection to the Keithley 2400, letting us do things like:
 ```kotlin
@@ -42,7 +42,7 @@ smu.turnOn()                 // Enable output
 ```
 If we were to use a different SMU, the code remains the same. All that changes is which driver class we use. For example if we use a Keithley 236 instead:
 ```kotlin
-var smu = K236(GPIBAddress(0,12))
+val smu = K236(GPIBAddress(0,12))
 
 smu.setVoltage(5.0)          // Set to source 5 V
 smu.setIntegrationTime(0.2)  // Set integration time to 0.2 s
@@ -57,7 +57,7 @@ This is why the instrument control is called "standardised": the way you use the
 ## Data Handling
 Storing and using experimental data is a must for any experimental control system. To this end, `JISA` provides the `ResultList` and `ResultTable` classes. For example:
 ```kotlin
-var results = ResultList(Col("Voltage", "V"), Col("Current", "A"))
+val results = ResultList(Col("Voltage", "V"), Col("Current", "A"))
 ```
 will define a "table of results" with two columns: "Voltage [V]" and "Current [A]", like so:
 
