@@ -2,7 +2,7 @@
 
 # Exceptions
 
-In programming we deal with things going wrong by things called "Exceptions". These are essentially special types of objects that your code can "throw" (or "raise" in the case of Python). If your code "throws" an exception then something should "catch" it and deal with it accordingly.
+In object-oriented programming we deal with things going wrong by things called "Exceptions". These are essentially special types of objects that your code can "throw" (or "raise" in the case of Python). If your code "throws" an exception then something should "catch" it and deal with it accordingly.
 
 Instrument objects from `JISA` can throw exceptions when something goes wrong. For example, it may throw an exception when trying to connect if a connection cannot be established or when trying to take a reading if the instrument takes too long to reply (ie a time-out).
 
