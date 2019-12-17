@@ -10,12 +10,13 @@ This offers a straight-forward means of creating, managing and displaying plots.
 
 1.  [Creating a Plot](#creating-a-plot)
 2.  [Creating a Series](#creating-a-series)
-3.  [Live-Plotting Results](#live-plotting-results)
-    -   [Individual Columns](#auto-plot-individual-columns)
-    -   [All Columns](#auto-plot-all-columns)
-    -   [Split Series](#split-series)
+3.  [Watching a ResultTable](#watching-a-resulttable)
+    -   [Plotting Two Columns Against Each Other](#plotting-two-columns-against-each-other)
+    -   [Two Columns with Error Bars](#two-columns-with-error-bars)
+    -   [Auto-Splitting into Sub-Series](#auto-splitting-into-sub-series)
+    -   [Plotting all Columns as Sub-Series](#plotting-all-columns-as-sub-series)
     -   [Filtering](#filtering)
-    -   [Functions of Columns](#plotting-functions-of-columns)
+    -   [Plotting Functions of Columns](#plotting-functions-of-columns)
 4.  [Styling Series](#styling-series)
     -   [Changing Colours](#changing-colours)
     -   [Customising the Markers](#customising-the-markers)
@@ -64,7 +65,42 @@ myPlot.show();
 we will see the following window appear:
 ![](https://i.imgur.com/ZO90XQy.png)
 
-## Creating a Series
+
+
+## Quickly Plotting a ResultTable
+
+When creating a `Plot` you can give it a `ResultTable` object and will automatically plot each column in it as a separate series against the first column.
+
+For example, let's say we have the following:
+
+```kotlin
+val results = ResultList("Time", "Voltage", "Current", "Power")
+```
+
+Then if we were to create a `Plot` like so:
+
+```kotlin
+val plot = Plot("Plot Title", results);
+```
+
+we will end up with a plot of all but the first column plotted against the first column. In our case that means:
+
+1. Voltage vs Time
+2. Current vs Time
+3. Power vs Time
+
+When shown (`plot.show()`) we will see
+
+<p align="center"><img src="https://i.imgur.com/AAuc1Lh.png"/></p>
+
+If you want a different column on the x-axis, then specify its index. For instance if we wanted all columns against "Current":
+
+```kotlin
+val plot = Plot("Plot Title", results, 2)
+```
+
+
+## Manually Creating a Series
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
@@ -157,381 +193,326 @@ for (x in values) {
 
 ![](https://i.imgur.com/68XtLIu.png)
 
-## Live-Plotting Results
+## Error Bars
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-You can create data series that automatically track the contents of a `ResultTable` when using a `Plot`. There are several means of doing this, depending on what you are wanting to achieve. In general, this lets you:
+You can add y-axis error bars to your data points by specifying the +/- error value as a third argument when adding a point to a `Series`:
 
--   Plot individual columns of a `ResultTable` against one-another
--   Plot all columns of a `ResultTable` against one of them
--   Automatically split into separate series based on a column
--   Filter rows to plot based on a condition
--   Plot functions of column values
+```java
+series.addPoint(xValue, yValue, eValue);
+```
 
-### Auto-Plot Individual Columns
+For instance, if we take our previous example, then we can add a `+/- 0.2` error bar to each point like so:
+
+```kotlin
+for (x in values) {
+    series.addPoint(x, sin(x), 0.2)
+}
+```
+
+resulting in error bars like so
+
+<p align="center"><img src="https://i.imgur.com/Vhdr1bY.png"/></p>
+
+## Watching a ResultTable
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-The first thing to learn is the `watch(...)` method. Calling this on a `Series` will tell it to watch a given `ResultTable` object and live plot two of its columns as it's updated.
-
-If no columns are specified, the first two are automatically chosen (ie column 0 on the x-axis, column 1 on the y-axis).
-
-**Java**
-
-```java
-Plot plot = new Plot("Plot Title");
-
-ResultTable results = new ResultList(
-  new Col("Voltage", "V"),
-  new Col("Current", "A"),
-  new Col("Gate", "V")
-);
-
-Series series  = plot.createSeries()
-                     .watch(results);
-```
-
-**Kotlin**
+After creating a series:
 
 ```kotlin
-val plot = Plot("Plot Title")
-
-val results = ResultList(
-  Col("Voltage", "V"),
-  Col("Current", "A"),
-  Col("Gate", "V")
-)
-
 val series = plot.createSeries()
-                 .watch(results)
 ```
 
-**Python**
+you can make that series automatically track the contents of a `ResultTable` in a number of different ways. These are:
 
-```python
-plot = Plot("Plot Title")
+- Plot one column against another
+- Plot one column against another using a third for error bar values
+- Plot all columns as sub-series
+- Split data into sub-series based on the value of a column
+- Only plot certain points based on a filter
+- Plot functions of columns (specified by lambdas)
 
-results = ResultList([
-  Col("Voltage", "V"),
-  Col("Current", "A"),
-  Col("Gate", "V")
-])
-
-series = (plot.createSeries()
-              .watch(results))
-```
-
-![](https://i.imgur.com/J2WtCWQ.png)
-
-To manually specify the columns to plot, add them afterwards like so:
-
-```java
-plot.createSeries()
-    .watch(results, 0, 1); // Plot 0 on x, 1 on y.
-```
-
-Using this, you can plot different columns as different series like so:
-
-```java
-// Plot column 1 against 0 in teal
-plot.createSeries()
-    .watch(results, 0, 1)
-    .setName("Drain Current")
-    .setColour(Colour.TEAL);
-
-// Plot column 2 against 0 in purple
-plot.createSeries()
-    .watch(results, 0, 2)
-    .setName("Gate Voltage")
-    .setColour(Colour.PURPLE);
-```
-
-This will result in both the `"Current"` and `"Gate"` columns being plotted against `"Voltage"` in teal and purple respectively.
-
-You can also quickly make a plot to plot two columns all in one go like so:
-
-**Java**
-
-```java
-// Creates a plot that live-plots column 1 vs column 0 in results
-Plot plot = new Plot("Plot Title", results, 0, 1);
-```
-
-**Kotlin**
-
-```kotlin
-// Creates a plot that live-plots column 1 vs column 0 in results
-val plot = Plot("Plot Title", results, 0, 1)
-```
-
-**Python**
-
-```python
-# Creates a plot that live-plots column 1 vs column 0 in results
-plot = Plot("Plot Title", results, 0, 1)
-```
-
-### Auto-Plot All Columns
-
-You can tell `JISA` to plot all columns in a `ResultTable` in separate series using `watchAll(...)`:
-
-```java
-plot.createSeries()
-    .watchAll(results);
-```
-
-For example:
-
-**Java**
-
-```java
-Plot        plot    = new Plot("Plot Title", "Time [s]", "Values");
-
-ResultTable results = new ResultList(
-  new Col("Time", "s"),
-  new Col("Voltage", "V"),
-  new Col("Current", "A"),
-  new Col("Power", "W")
-);
-
-Series series = plot.createSeries()
-                    .watchAll(results);
-```
-
-**Kotlin**
-
-```kotlin
-val plot    = Plot("Plot Title", "Time [s]", "Values")
-
-val results = ResultList(
-  Col("Time", "s"),
-  Col("Voltage", "V"),
-  Col("Current", "A"),
-  Col("Power", "W")
-)
-
-val series = plot.createSeries()
-                 .watchAll(results)
-```
-
-**Python**
-
-```python
-plot    = Plot("Plot Title", "Time [s]", "Values")
-
-results = ResultList([
-  Col("Time", "s"),
-  Col("Voltage", "V"),
-  Col("Current", "A"),
-  Col("Power", "W")
-])
-
-series = (plot.createSeries()
-              .watchAll(results))
-```
-
-will result in:
-
-![](https://i.imgur.com/erIEiDW.png)
-
-
-This will plot all but the first column against the first column. To specify a different column to plot against, specify its index like so:
-
-```java
-plot.createSeries()
-    .watchAll(results, 3);
-```
-
-In the above example, we plot all columns except column 3, against column 3 on the x-axis.
-
-You can do this all in one go like so:
-
-**Java**
-
-```java
-Plot plot = new Plot("Plot Title", results);    // All against column 0
-// == or ==
-Plot plot = new Plot("Plot Title", results, 3); // All against column 3
-```
-
-**Kotlin**
-
-```kotlin
-val plot = Plot("Plot Title", results)    // All against column 0
-// == or ==
-val plot = Plot("Plot Title", results, 3) // All against column 3
-```
-
-**Python**
-
-```python
-plot = Plot("Plot Title", results)    # All against column 0
-// == or ==
-plot = Plot("Plot Title", results, 3) # All against column 3
-```
-
-### Split Series
+### Plotting Two Columns Against Each Other
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-If you have data that you want to split into different series automatically by one of its columns you can call upon `split(...)` like so:
-
-```java
-plot.createSeries()
-    .watchList(results)  // Plot column 1 vs 0 of this ResultTable
-    .split(3);           // Split based on value in column 3
-```
-
-For example, returning to our example before with "Voltage", "Current" and "Gate" values, let's say that we want to split into series based on the value of `"Gate"`.
-
-**Java**
-
-```java
-Plot plot = new Plot("Plot Title");
-
-ResultTable results = new ResultList(
-  new Col("Voltage", "V"),
-  new Col("Current", "A"),
-  new Col("Gate", "V")
-);
-
-SeriesGroup series = plot.createSeries()
-                         .watch(results, 0, 1)  // Plot current vs voltage
-                         .split(2);             // Split by gate
-```
-
-**Kotlin**
+The most basic example of making a `Series` watch a `ResultTable` is where it is set to plot one column against another. First, let's assume we have the following `Plot` and a `ResultTable` that has been filled with data:
 
 ```kotlin
-val plot = Plot("Plot Title")
+val plot    = Plot("Plot Title")
+val results = ResultList("Time", "Voltage", "Current", "Power")
+```
 
-val results = ResultList(
-  Col("Voltage", "V"),
-  Col("Current", "A"),
-  Col("Gate", "V")
-)
+and that we have now created a new series:
 
+```kotlin
 val series = plot.createSeries()
-                 .watch(results, 0, 1)  // Plot current vs voltage
-                 .split(2)              // Split by gate
 ```
 
-**Python**
+You can then instruct this series to follow two of the columns in your `ResultTable` by use of the `watch(...)` method:
 
-```python
-plot = Plot("Plot Title")
-
-results = ResultList([
-  Col("Voltage", "V"),
-  Col("Current", "A"),
-  Col("Gate", "V")
-])
-
-series = plot.createSeries().watch(results, 0, 1).split(2)
+```kotlin
+series.watch(results, xCol, yCol)
 ```
 
-This results in:
+where `xCol` and `yCol` are the indices of the x-axis and y-axis columns respectively. For instance, if we wanted to plot column 0 on the x-axis and column 3 on the y-axis:
 
-![](https://i.imgur.com/R6gxY7d.png)
+```kotlin
+series.watch(results, 0, 3)
+```
 
-It is important to note that the `SeriesGroup` object returned by this method contains each data series automatically created to contain the split data. It has all the same methods as a regular `Series` but will instead perform the relevant action on all series that it holds (as well as applying those settings to any series that are created within it in the future).
+This whole process can be condensed by chaining methods like so:
 
-You can also specify a custom format for the auto-generated series names like so:
+```kotlin
+val series = plot.createSeries().watch(results, 0, 3)
+```
+
+if you omit the column indices like so:
+
+```kotlin
+plot.createSeries().watch(results)
+```
+
+then it will automatically choose columns `0` and `1`.
+
+#### Java Example
 
 ```java
-plot.createSeries()
-    .watch(results, 0, 1)     // Plot current vs voltage
-    .split(2, "Gate: %s V");  // Split by gate voltage    
+ResultList results = new ResultList("Time", "Voltage", "Current", "Power");
+Plot       plot    = new Plot("Plot Title");
+Series     series  = plot.createSeries().watch(results, 0, 3);
+
+plot.show();
 ```
 
-This will produce the same result as above, but the legend will say "Gate: 2.0 V", "Gate: 3.0 V" etc instead of just the values.
+#### Kotlin Example
+
+```kotlin
+val results = ResultList("Time", "Voltage", "Current", "Power")
+val plot    = Plot("Plot Title")
+val series  = plot.createSeires().watch(results, 0, 3)
+
+plot.show()
+```
+
+#### Python Example
+
+```python
+results = ResultList(["Time", "Voltage", "Current", "Power"])
+plot    = Plot("Plot Title")
+series  = plot.createSeries().watch(results, 0, 3)
+
+plot.show()
+```
+
+All of these will result in:
+
+<p align="center"><img src="https://i.imgur.com/BwRVOJt.png"/></p>
+
+### Two Columns with Error Bars
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+If we have a third column that we want to use for error values, then we can do so by specifying its index after those for the x-column and y-column like so:
+
+```java
+series.watch(results, xCol, yCol, eCol);
+```
+
+For instance, let's say we have the following:
+
+```kotlin
+val plot    = Plot("Plot Title")
+val results = ResultList("Time", "Voltage", "Current", "Error")
+```
+
+then we could plot "Voltage" vs "Time" with error bars defined by "Error" like so:
+
+```kotlin
+plot.createSeries().watch(results, 0, 1, 3)
+```
+
+### Auto-Splitting into Sub-Series
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+After creating a `Series` object that you have told to `watch(...)` two columns in a `ResultTable`, you can further instruct it to automatically split the data it plots into separate sub-series depending on the value of a third column.
+
+This us done by use of `split(colNum)` where `colNum` is the column index of the column to split by. For example, let's say we have the following `ResultTable` and `Plot`:
+
+```kotlin
+val results = ResultList("Voltage", "Current", "Gate")
+val plot    = Plot("Plot Title")
+```
+
+and we want to plot `Current` vs `Voltage` but grouped into series based on the value in `Gate`. If we've gone ahead and created a series that tracks Current vs Voltage like so:
+
+```kotlin
+val series = plot.createSeries().watch(results, 0 , 1)
+```
+
+then we can make it sort the data into sub-series based on column 2 ("Gate") by calling `split(...)` on it:
+
+```kotlin
+series.split(2)
+```
+
+Just as before, this can all be chained together like so:
+
+```kotlin
+val series = plot.createSeries().watch(results, 0, 1).split(2)
+```
+
+The result of this will look something like:
+
+<p align="center"><img src="https://i.imgur.com/iCc9NdE.png"/></p>
+
+You can further format the names generated for each sub-series by specifying a formatting pattern:
+
+```kotlin
+series.split(2, "Gate: %s V")
+```
+
+which will result in the following:
+
+<p align="center"><img src="https://i.imgur.com/4mzZVMb.png"/></p>
+
+### Plotting All Columns as Sub-Series
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+Similar to how you can quickly plot all columns by passing a `ResultTable` to the `Plot` constructor, you can make a series automatically plot all columns as sub-series by use of the `watchAll(...)` method.
+
+For instance, if we have:
+
+```kotlin
+val plot    = Plot("Plot Title")
+val results = ResultList("Time", "Voltage", "Current", "Power")
+val series  = plot.createSeries()
+```
+
+then we can make `series` plot all columns like so:
+
+```kotlin
+series.watchAll(results)
+```
+
+or, by chaining:
+
+```kotlin
+val series = plot.createSeries().watchAll(results)
+```
+
+As before, this will plot all but the first column agains the first column. To specify a different column to use on the x-axis just specify the index like so:
+
+```kotlin
+val series = plot.createSeries().watchAll(results, 3)
+```
 
 ### Filtering
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-You can filter which rows from a `ResultTable` are plotted from a `watch(...)` call by invoking `filter(...)`. Before, we look at that, however, we need to recall how to specify a filtering condition. This is done by using a `Predicate` lambda. Simply put, this is a lambda expression that takes a row of data and returns either `true` or `false` depending whether it should pass the filter to not. For example, if we only wanted rows where column 2 is less than 5:
+You can specify which points to actually plot from a `ResultTable` by sepcifying a `Predicate` lambda as a filter. For instance, if we have the following:
+
+```kotlin
+val plot    = Plot("Plot Title")
+val results = ResultList("Time", "Voltage", "Current", "Power")
+val series  = plot.createSeries().watch(results, 0, 1)
+```
+
+but we wanted our series to only plot rows from `results` where the Power column has a value greater than `25e-3` then we can call `filter(...)` on the series. We need to give this method a lambda function that takes a single row and returns either `true` or `false` depending on whether we want to plot it or not.
+
+Recall that individual rows in a `ResultTable` are represented by `Result` objects and that for a `Result`, `r`, the values inside it are accessed by use of `r.get(columnNo)`. Therefore, if we wanted to check if column 3 is greater than `25e-3` we would have something like `r.get(3) > 25e-3`.
 
 **Java**
 
 ```java
-r -> r.get(2) < 5.0
+series.filter(r -> r.get(3) > 25e-3);
 ```
 
 **Kotlin**
 
 ```kotlin
-{ r -> r.get(2) < 5.0 }
-// == or ==
-{ it.get(2) < 5.0 }
+series.filter { r -> r.get(3) > 25e-3 }
+// or
+series.filter { it.get(3) > 25e-3 }
 ```
 
 **Python**
 
 ```python
-lambda r: r.get(2) < 5.0
+series.filter(lambda r: r.get(3) > 25e-3)
 ```
 
-When we have our filter condition figured out we just supply it to `filter(...)` like so:
-
-**Java**
-
-```java
-plot.createSeries()
-    .watch(results)
-    .filter(r -> r.get(2) < 5.0);
-```
-
-**Kotlin**
+As with all these methods, we can chain them:
 
 ```kotlin
 plot.createSeries()
-    .watch(results)
-    .filter { it.get(2) < 5.0 }
-```
-
-**Python**
-
-```python
-(plot.createSeries()
-     .watch(results)
-     .filter(lambda r: r.get(2) < 5.0))
+    .watch(results, 0, 1)
+    .filter {r -> r.get(3) > 25e-3};
 ```
 
 ### Plotting Functions of Columns
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-If you want to plot a function of the value in a column rather than just the raw data, you can swap out the integer column indices in `watch(...)` for `Evaluable` lambdas. For example, if we wanted to plot the absolute value of column 1 against column 0:
+Anywhere that you need to specify a column index, you can instead specify a lambda with a single argument (representing a row) that returns a value based on some function of the values in that row.
+
+For instance, if we had:
+
+```kotlin
+val results = ResultList("Time", "Voltage", "Current")
+```
+
+but we wanted to plot Power vs Time (current times voltage) then we could define this using a lambda that returns `column 1 * column 2`.
+
+Recall that individual rows in a `ResultTable` are represented by `Result` objects and that for a `Result`, `r`, the values inside it are accessed by use of `r.get(columnNo)`. Therefore, if we wanted `column 1 * column 2`, we would have something like `r.get(1) * r.get(2)`.
+
+The exact syntax used to define a lambda function depends on the language you are using. Here's our example written in Java, Kotlin and Python:
 
 **Java**
 
 ```java
-plot.createSeries()
-    .watch(results, r -> r.get(0), r -> Math.abs(r.get(1)));
+r -> r.get(1) * r.get(2)
 ```
 
 **Kotlin**
 
 ```kotlin
-plot.createSeries()
-    .watch(results, { it.get(0) }, { abs(it.get(1)) })
+{ r -> r.get(1) * r.get(2)}
+// OR
+{ it.get(1) * it.get(2) }
 ```
 
 **Python**
 
 ```python
-(plot.createSeries()
-     .watch(results, lambda r: r.get(0), lambda r: abs(r.get(1))))
+lambda r: r.get(1) * r.get(2)
 ```
 
-You can also specify an `Evaluable` for the `split(...)` column as well. For example, to split by the value of column 2, rounded down to the nearest integer:
+When using a lambda in place of a column number for a method call, all other columns must be specified this way too. So for our example:
+
+**Java**
 
 ```java
-plot.createSeries()
-    .watch(results)
-    .split(r -> Math.floor(r.get(2)));
+series.watch(results, r -> r.get(0), r -> r.get(1) * r.get(2));
+```
+
+**Kotlin**
+
+```kotlin
+series.watch(results, { r -> r.get(0) }, { r -> r.get(1) * r.get(2) })
+// OR
+series.watch(results, { it.get(0) }, { it.get(1) * it.get(2) })
+```
+
+**Python**
+
+```python
+series.watch(results, lambda r: r.get(0), lambda r: r.get(1) * r.get(2))
 ```
 
 ## Styling Series
