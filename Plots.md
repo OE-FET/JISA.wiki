@@ -1,6 +1,6 @@
 <p align="center"><img src="https://i.imgur.com/TMV0Qh7.png"/></p>
 
-# Plots
+# Plots <!-- omit in toc -->
 
 It is often the case that you will want to plot experimental measurements as they are being taken. To allow this, `JISA` provides the `Plot` class as part of its `GUI` package.
 
@@ -8,29 +8,34 @@ This offers a straight-forward means of creating, managing and displaying plots.
 
 ### Contents
 
-1.  [Creating a Plot](#creating-a-plot)
-2.  [Creating a Series](#creating-a-series)
-3.  [Watching a ResultTable](#watching-a-resulttable)
-    -   [Plotting Two Columns Against Each Other](#plotting-two-columns-against-each-other)
-    -   [Two Columns with Error Bars](#two-columns-with-error-bars)
-    -   [Auto-Splitting into Sub-Series](#auto-splitting-into-sub-series)
-    -   [Plotting all Columns as Sub-Series](#plotting-all-columns-as-sub-series)
-    -   [Filtering](#filtering)
-    -   [Plotting Functions of Columns](#plotting-functions-of-columns)
-4.  [Styling Series](#styling-series)
-    -   [Changing Colours](#changing-colours)
-    -   [Customising the Markers](#customising-the-markers)
-    -   [Customising the Line](#customising-the-line)
-    -   [Chaining Methods](#chaining-methods)
-5.  [Auto-Fitting Series](#auto-fitting-series)
-6.  [Working with Large Data-Sets](#working-with-large-data-sets)
-7.  [Controlling Plots](#controlling-plots)
-    -   [Axis Limits](#axis-limits)
-    -   [Axis Scaling (Linear or Log)](#axis-scaling)
-    -   [Point Ordering](#point-ordering)
-8.  [Scale Slider](#scale-slider)
-9.  [Plot Toolbar](#plot-toolbar)
-10. [Saving Plots](#saving-plots)
+1. [Creating a Plot](#creating-a-plot)
+2. [Quickly Plotting a ResultTable](#quickly-plotting-a-resulttable)
+3. [Manually Creating a Series](#manually-creating-a-series)
+4. [Error Bars](#error-bars)
+5. [Watching a ResultTable](#watching-a-resulttable)
+   1. [Plotting Two Columns Against Each Other](#plotting-two-columns-against-each-other)
+   2. [Two Columns with Error Bars](#two-columns-with-error-bars)
+   3. [Split Data into Sub-Series](#split-data-into-sub-series)
+   4. [All Columns as Sub-Series](#all-columns-as-sub-series)
+   5. [Filtering](#filtering)
+   6. [Plotting Functions of Columns](#plotting-functions-of-columns)
+6. [Styling Series](#styling-series)
+   1. [Series Colour](#series-colour)
+   2. [Colour Sequence for Sub-Series](#colour-sequence-for-sub-series)
+   3. [Marker Visibility, Shape and Size](#marker-visibility-shape-and-size)
+   4. [Line Visibility and Width](#line-visibility-and-width)
+7. [Chaining Series Methods](#chaining-series-methods)
+8. [Fitted Lines](#fitted-lines)
+9. [Working with Large Data-Sets](#working-with-large-data-sets)
+10. [Controlling Plots](#controlling-plots)
+   1. [Axis Limits](#axis-limits)
+   2. [Axis Scaling](#axis-scaling)
+   3. [Point Ordering](#point-ordering)
+11. [Scale Slider](#scale-slider)
+12. [User Interaction](#user-interaction)
+13. [Toolbar Buttons](#toolbar-buttons)
+14. [Saving Plots](#saving-plots)
+15. [Save Buttons](#save-buttons)
 
 ## Creating a Plot
 
@@ -44,16 +49,16 @@ The first this to do is to create a `Plot` object. This is easily done like so:
 Plot myPlot = new Plot("Title", "X Label", "Y Label");
 ```
 
+**Kotlin**
+
+```kotlin
+val myPlot = Plot("Title", "X Label", "Y Label")
+```
+
 **Python**
 
 ```python
 myPlot = Plot("Title", "X Label", "Y Label")
-```
-
-**Kotlin**
-
-```kotlin
-var myPlot = Plot("Title", "X Label", "Y Label")
 ```
 
 This will create a plot with the specified title and axis labels. If we now show it like so:
@@ -63,11 +68,12 @@ myPlot.show();
 ```
 
 we will see the following window appear:
-![](https://i.imgur.com/ZO90XQy.png)
 
-
+<p align="center"><img src="https://i.imgur.com/ZO90XQy.png"/></p>
 
 ## Quickly Plotting a ResultTable
+
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 When creating a `Plot` you can give it a `ResultTable` object and will automatically plot each column in it as a separate series against the first column.
 
@@ -109,25 +115,25 @@ To add data to the plot, we first need to create a series. To do this use the `c
 **Java**
 
 ```java
-Series mySeries = myPlot.createSeries()
+Series series = myPlot.createSeries()
 ```
 
 **Kotlin**
 
 ```kotlin
-var mySeries = myPlot.createSeries()
+var series = myPlot.createSeries()
 ```
 
 **Python**
 
 ```python
-mySeries = myPlot.createSeries()
+series = myPlot.createSeries()
 ```
 
 You can specify extra options by chaining methods like so:
 
 ```java
-mySeries.setName("Name")
+series.setName("Name")
         .setColour(Colour.TEAL)
         .setLineWidth(2.5)
         .showMarkers(true);
@@ -138,7 +144,7 @@ In the above example, we have set the name of the series to "My Data", set it to
 Since these are chainable, you can call them all in one go when creating the series like so:
 
 ```java
-Series mySeries = myPlot.createSeries()
+Series series = myPlot.createSeries()
                         .setName("Name")
                         .setColour(Colour.TEAL)
                         .setLineWidth(2.5)
@@ -148,17 +154,17 @@ Series mySeries = myPlot.createSeries()
 Now, to add data to the series, use the `addPoint(...)` method like so:
 
 ```java
-mySeries.addPoint(0, 10);
-mySeries.addPoint(1, 42);
-mySeries.addPoint(2, 12);
-mySeries.addPoint(3, 33);
-mySeries.addPoint(4, 95);
-mySeries.addPoint(5, 25);
+series.addPoint(0, 10);
+series.addPoint(1, 42);
+series.addPoint(2, 12);
+series.addPoint(3, 33);
+series.addPoint(4, 95);
+series.addPoint(5, 25);
 ```
 
 The result looks like:
 
-![](https://i.imgur.com/k3sPPUJ.png)
+<p align="center"><img src="https://i.imgur.com/k3sPPUJ.png"/></p>
 
 Alternatively:
 
@@ -168,7 +174,7 @@ Alternatively:
 double[] values = Util.makeLinearArray(0, 2.0*Math.PI, 100);
 
 for (double x : values) {
-    mySeries.addPoint(x, Math.sin(x));
+    series.addPoint(x, Math.sin(x));
 }
 ```
 
@@ -178,7 +184,7 @@ for (double x : values) {
 values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
 
 for x in values:
-    mySeries.addPoint(x, sin(x))
+    series.addPoint(x, sin(x))
 ```
 
 **Kotlin**
@@ -187,11 +193,11 @@ for x in values:
 val values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
 
 for (x in values) {
-    mySeries.addPoint(x, sin(x))
+    series.addPoint(x, sin(x))
 }
 ```
 
-![](https://i.imgur.com/68XtLIu.png)
+<p align="center"><img src="https://i.imgur.com/68XtLIu.png"/></p>
 
 ## Error Bars
 
@@ -277,7 +283,7 @@ plot.createSeries().watch(results)
 
 then it will automatically choose columns `0` and `1`.
 
-#### Java Example
+**Java Example**
 
 ```java
 ResultList results = new ResultList("Time", "Voltage", "Current", "Power");
@@ -287,7 +293,7 @@ Series     series  = plot.createSeries().watch(results, 0, 3);
 plot.show();
 ```
 
-#### Kotlin Example
+**Kotlin Example**
 
 ```kotlin
 val results = ResultList("Time", "Voltage", "Current", "Power")
@@ -297,7 +303,7 @@ val series  = plot.createSeires().watch(results, 0, 3)
 plot.show()
 ```
 
-#### Python Example
+**Python Example**
 
 ```python
 results = ResultList(["Time", "Voltage", "Current", "Power"])
@@ -334,7 +340,7 @@ then we could plot "Voltage" vs "Time" with error bars defined by "Error" like s
 plot.createSeries().watch(results, 0, 1, 3)
 ```
 
-### Auto-Splitting into Sub-Series
+### Split Data into Sub-Series
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
@@ -379,7 +385,7 @@ which will result in the following:
 
 <p align="center"><img src="https://i.imgur.com/4mzZVMb.png"/></p>
 
-### Plotting All Columns as Sub-Series
+### All Columns as Sub-Series
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
@@ -527,36 +533,55 @@ Now that we have a data series, in the form of a `Series` object, we can customi
 -   Change the line width
 -   Hide the line entirely
 
-### Changing Colours
+If the series you are styling has sub-series, then they will also be styled the same way.
+
+### Series Colour
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-To change the colour of a series, use `setColour(...)` like so:
+To set the colour of a series, use `setColour(...)` like so:
 
 ```java
-mySeries.setColour(Colour.PURPLE);
+series.setColour(Colour.PURPLE);
 ```
 
-![](https://i.imgur.com/kj9pu7g.png)
+<p align="center"><img src="https://i.imgur.com/kj9pu7g.png"/></p>
 
-### Customising the Markers
+### Colour Sequence for Sub-Series
+
+When generating sub-series within a series (for example if using `split(...)` or `watchAll(...)`), they are coloured according to a list of colours. The first sub-series will be the first colour in the list, the second the second in the list etc. When the end of the list is reached, it begins again at the first colour.
+
+To change the contents of this list, use the `setColourSequence(...)` method like so:
+
+```java
+series.setColourSequence(colour1, colour2, colour3, etc...);
+```
+
+For instance, if we wanted sub-series generated by the series to go blue, green, orange, teal (then back to blue, etc):
+
+```java
+series.setColourSequence(Colour.BLUE, Colour.GREEN, Colour.ORANGE, Colour.TEAL);
+```
+
+This will immediately update the colours for any existing sub-series as well as making sure any new sub-series are coloured accordingly.
+
+### Marker Visibility, Shape and Size
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
 We can hide the data point markers like so:
 
 ```java
-mySeries.showMarkers(false);
+series.showMarkers(false);
 ```
 
-![](https://i.imgur.com/rhggJ0k.png)
+<p align="center"><img src="https://i.imgur.com/rhggJ0k.png"/></p>
 
 You can also change the symbols like so:
 
 ```java
-mySeries.setMarkerShape(shape, size);
-// == or ==
-mySeries.setMarkerShape(shape);
+series.setMarkerShape(shape);
+series.setMarkerSize(size);
 ```
 
 The available shapes are:
@@ -574,174 +599,130 @@ Series.Shape.STAR;
 For example:
 
 ```java
-mySeries.setMarkerShape(Series.Shape.STAR, 8.0);
+series.setMarkerShape(Series.Shape.STAR).setMarkerSize(8.0);
 ```
 
-![](https://i.imgur.com/UthyUUb.png)
+<p align="center"><img src="https://i.imgur.com/UthyUUb.png"/></p>
 
-### Customising the Line
+### Line Visibility and Width
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
 You can alter the line width using:
 
 ```java
-mySeries.setLineWidth(15.0);
+series.setLineWidth(15.0);
 ```
 
-![](https://i.imgur.com/9UF0YRX.png)
+<p align="center"><img src="https://i.imgur.com/9UF0YRX.png"/></p>
 
-You can set the width to 0 to hide the line:
+To hide the line altogether you can use:
 
 ```java
-mySeries.setLineWidth(0.0);
+series.showLine(false);
 ```
 
-![](https://i.imgur.com/0dH0fhh.png)
+<p align="center"><img src="https://i.imgur.com/0dH0fhh.png"/></p>
 
-## Chaining Methods
-
-As previously mentioned, these methods are all chainable meaning you can call them in one long chain. For instance, if we wanted to set the colour to black, marker shape to stars and name to "My Data Series":
+To make it show again just supply it with `true` instead:
 
 ```java
-mySeries.setName("My Data Series")
-        .setColour(Colour.BLACK)
-        .setMarkerShape(Series.Shape.STAR);
+series.showLine(true);
 ```
 
-Of course, this means that you can chain these from right after creating the series too:
+## Chaining Series Methods
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+All `Series` methods that don't otherwise return any value instead return a self-reference. In basic terms, this means you can chain further method calls onto the end of them like so:
 
 ```java
-plot.createSeries()
-    .setName("My Data Series")
-    .setColour(Colour.BLACK)
-    .setMarkerShape(Series.Shape.STAR);
+series.setName("My Data Series").setColour(Colour.BLACK).showLine(false);
 ```
 
-## Auto-Fitting Series
-
-You can get `JISA` to automatically fit polynomials to any data series by use of the `polyFit(...)` method. For example, let's say we have a `Series` called `series`.
-
-Then by simply calling:
+In Java and Kotlin, this is often neater when each chained method is on a new line:
 
 ```java
-series.polyFit(2);
+series.setName("My Data Series")
+      .setColour(Colour.BLACK)
+      .showLine(false);
 ```
 
-`JISA` will automatically fit a 2nd-order polynomial to the data in `series` and plot the fit, automatically updating the fit every time a new data-point is added. This method will return a new `Series` object representing the now combined data series and fitted line, allowing you to control them simultaneously. Because of this, you can call `polyFit` immediately when creating a series just like all the styling and `ResultTable` methods covered previously:
-
-**Java**
+You can chain like this straight after after creating the series too:
 
 ```java
-ResultList  myResults = new ResultList("X", "Y");
-Series      series    = plot.createSeries()
-                            .watch(myResults) // Live-plot contents of myResults
-                            .polyFit(3);      // Fit 3rd order polynomial curve
+Series series = plot.createSeries()
+                    .setName("Voltage")
+                    .setLineWidth(1.0)
+                    .showMarkers(false)
+                    .watch(results, 0, 1);
 ```
 
-**Kotlin**
+This can be a nice way of defining the series in a `Plot` as it reads well and keeps everything to do with the name/style/contents of your series to a single statement.
 
-```kotlin
-val myResults = ResultList("X", "Y")
-val series    = plot.createSeries()
-                    .watch(myResults) // Live-plot contents of myResults
-                    .polyFit(3)       // Fit 3rd order polynomial curve
-```
+## Fitted Lines
 
-**Python**
+<p align="right"><a href="#contents">Top ↑</a></p>
 
-```python
-myResults = ResultList(["X", "Y"])
-series    = (plot.createSeries()
-                 .watch(myResults)   # Live-plot contents of myResults
-                 .polyFit(3))        # Fit 3rd order polynomial curve
-```
+Normally, when plotting data, the line drawn for a series is simply a linenar interpolation between points. However, you can tell a series to use a fitted line instead by use of either `polyFit(...)` or the more general `fit(...)` methods.
 
-As an example, let's take a set of data that we wish to auto-split into series (see previous sections), then fit straight lines to.
-
-**Java**
+For instance, if we wanted the line to instead be a third-order polynomial fit:
 
 ```java
-Plot       plot   = new Plot("Title");
-ResultList list   = new ResultList("X", "Y", "S");
-Series     series = plot.createSeries()
-                        .watch(list, 0, 1)
-                        .split(2);
-
-plot.show();
-
-/* ... code to fill in list here ... */
-
-series.polyFit(1);
+series.polyFit(3);
 ```
 
-**Kotlin**
+which would result in something like:
 
-```kotlin
-val plot   = Plot("Title")
-val list   = ResultList("X", "Y", "S")
-val series = plot.createSeries()
-                 .watch(list, 0, 1)
-                 .split(2)
+<p align="center"><img src="https://i.imgur.com/tgiFZSe.png"/></p>
 
-plot.show()
+This fitting mode will also be applied to any sub-series already existing in your series or any created subsequently:
 
-/* ... code to fill in list here ... */
-
-series.polyFit(1)
-```
-
-**Python**
-
-```python
-plot   = Plot("Title")
-list   = ResultList("X", "Y", "S")
-series = (plot.createSeries()
-              .watch(list, 0, 1)
-              .split(2))
-
-plot.show()
-
-# ... code to fill in list here ...
-
-series.polyFit(1)
-```
-
-![](https://i.imgur.com/TtSDTfd.png)
+<p align="center"><img src="https://i.imgur.com/rzQJwbE.png"/></p>
 
 ## Working with Large Data-Sets
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-When working with large amounts of data (ie thousands, tens of thousands, depending on your hardware), there are several problems you could walk into.
-1. The data itself taking up too much memory
-2. Plotted data points taking up too much memory
-3. Large number of plotted data points causing GUI to become unresponsive
+If you are planning on recording a large amount of data, then you may well run into memory issues. For example, if you are using a `ResultList` to store data then each data point will take up space in memory. This issue is compounded if you then plot it because each point on the plot also takes up memory.
 
-To avoid this `JISA` provides several counter-measures. The first is to use the `ResultStream` implementation of `ResultTable` instead of `ResultList`. This will write your data directly to disk instead of holding it in memory thus allaying the first problem.
+For this reason, `JISA` provides the `ResultStream` implementation of the `ResultTable` which instead writes data directly to a file rather than keeping it in memory. However, we will still run into problems if we have too many plotted points. To get around this there are two techniques that you can use on any series:
 
-There are two methods that can be used to avoid the last two. They both involve limiting the number of points that are displayed on the plot, either by:
-1. Intelligently removing points when hitting a maximum value whilst preserving shape as best as possible
-2. Removing points out of a certain range of the latest
+1. Automatically removing points that are too far from the maximum value
+2. Intelligently removing points while retaining the overall shape of the plot
 
-By default, the first is set to occur for series that automatically track `ResultTable` objects when reaching 1000 points. However, you can impose any limit you want (including none at all) by using:
+The first is the most simple and can be achieved by using the `setXAutoRemove(...)` and/or `setYAutoRemove(...)` methods. For example, if we wanted all points in the series that are 60 units behind on the x-axis than the maximum x-value then we would write:
 
 ```java
-series.setAutoReduction(40, 80); // Reduce to 40 points when hitting 80
-series.disableAutoReduction();   // No Limit
+series.setXAutoRemove(60.0);
 ```
 
-The result of no limit vs 40 point limit:
-
-![](https://i.imgur.com/6UvXhgp.png)
-
-The second can be enacted by invoking the `setXAutoRemove(...)` or `setYAutoRemove(...)` method like so:
+This is crude, but effective. If at any point we want to stop this from happening any further we can call:
 
 ```java
-series.setXAutoRemove(52.6);
+series.disableXAutoRemove();
 ```
 
-This will remove points that are more than 52.6 away from the greatest x value.
+Likewise for the y-axis we have:
+
+```java
+series.setYAutoRemove(60.0);
+series.disableYAutoRemove();
+```
+
+The more intelligent option of automatically "thinning-out" the number of points can be enabled by use of the `setAutoReduction(...)` method:
+
+```java
+series.setAutoReduction(reduceTo, triggerLimit);
+```
+
+This will cause points to be algorithmically removed to reduce the total to `reduceTo` every time the total number of points reaches (or exceeds) `triggerLimit`. For example, reduce to 15 points every time we reach 25 or more:
+
+```java
+series.setAutoReduction(15, 25);
+```
+
+<p align="center"><img src="https://i.imgur.com/WzpIXI5.png"/></p>
 
 ## Controlling Plots
 
@@ -796,7 +777,7 @@ myPlot.setYAxisType(Plot.AxisType.LOGARITHMIC); // Log scale
 
 For example, plotting `y = exp(x)`:
 
-![](https://i.imgur.com/quryVSE.png)
+<p align="center"><img src="https://i.imgur.com/quryVSE.png"/></p>
 
 ### Point Ordering
 
@@ -816,7 +797,7 @@ myPlot.show();
 
 the lines joining the points will be determined by their order on the x-axis, causing it to be drawn like so:
 
-![](https://i.imgur.com/8f0Cm7N.png)
+<p align="center"><img src="https://i.imgur.com/8f0Cm7N.png"/></p>
 
 To change this so that the lines connect the dots in the order that they were added, we need to use the `setPointOrdering(...)` method like so:
 
@@ -826,7 +807,7 @@ myPlot.setPointOrdering(Plot.Sort.ORDER_ADDED);
 
 which will result in:
 
-![](https://i.imgur.com/gYEAJ1R.png)
+<p align="center"><img src="https://i.imgur.com/gYEAJ1R.png"/></p>
 
 All available options are:
 
@@ -851,51 +832,132 @@ The slider will reduce the range of the x-axis to a percentage of the whole rang
 
 The result looks like this:
 
-![](https://i.imgur.com/RSbBCz0.png)
+<p align="center"><img src="https://i.imgur.com/RSbBCz0.png"/></p>
 
 When sliding the slider to the left, the x-axis range reduces like so:
 
-![](https://i.imgur.com/K9nBlXw.png)
+<p align="center"><img src="https://i.imgur.com/K9nBlXw.png"/></p>
 
-## Plot Toolbar
+## User Interaction
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-You can give the user some control over the plot by enabling the toolbar. This is done with the method:
+It is possible to let the user manually pan and zoom using their mouse by enabling mouse commands. This can be done by use of:
 
 ```java
-myPlot.showToolbar(true);  // Show toolbar
-myPlot.showToolbar(false); // Hide toolbar
+plot.useMouseCommands(true);  // Enabled
+plot.useMouseCommands(false); // Disabled
 ```
 
-Enabling the toolbar will result in the following:
+When enabled, this lets the user pan by holding `CTRL` while dragging with their primary button (normally left) or by dragging with the middle mouse button. They can zoom by drawing a rectangle by dragging with the secondary/right mouse button and can reset to automatic axis limits by double-clicking.
 
-![](https://i.imgur.com/kfIotzS.png)
-
-As we can see, the toolbar offers 3 modes for the user:
-1. Full: Automatically set the x and y limits to see the full plot
-
-![](https://i.imgur.com/KVUZNKH.png)
-
-2.  Drag: Allows the user to move the plot around by dragging the mouse
-
-![](https://i.imgur.com/ozwg8ac.png)
-
-3.  Zoom: Allows the user to zoom in on an area by drawing a box by dragging the mouse
-
-![](https://i.imgur.com/lx3Yj5w.png)
-
-You can also activate these modes in code by use of:
+You can also set what should happen when a user clicks on a data point in a series by using the `setOnClick(...)` method. This takes a lambda (or referenced method) that takes three arguments: x-value, y-value and error-value:
 
 ```java
-myPlot.setAutoMode(); // Full
-myPlot.setDragMode(); // Drag
-myPlot.setZoomMode(); // Zoom
+series.setOnClick((x, y, e) -> {
+    // Do something here
+});
 ```
 
+For example, if we want clicking a data-point to show an alert detailing the x and y values of the point clicked:
 
+**Java**
+
+```java
+series.setOnClick((x, y, e) -> {
+
+    String message = String.format("Point: (%s, %s)", x, y);
+    GUI.infoAlert(message);
+
+});
+```
+
+**Kotlin**
+
+```kotlin
+series.setOnClick { x, y, e ->
+
+    val message = "Point: (%s, %s)".format(x, y)
+    GUI.infoAlert(message)
+
+}
+```
+
+**Python**
+
+```python
+def showPoint(x, y, e):
+    message = "Point: (%s, %s)" % (x, y)
+    GUI.infoAlert(message)
+
+
+series.setOnClick(showPoint)
+```
+
+## Toolbar Buttons
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can add toolbar buttons to a plot by use of the `addToolbarButton(...)` method:
+
+```java
+plot.addToolbarButton(buttonText, buttonAction);
+```
+
+where `buttonText` is the text to be displayed on the button and `buttonAction` is either a lambda function or method reference that will be run when the button is clicked.
+
+For instance, if we wanted to add a button that saves the plot to a fixed file-name when clicked:
+
+**Java**
+
+```java
+plot.addToolbarButton("Save", () -> {
+
+    plot.saveSVG("saved-plot.svg");
+    GUI.infoAlert("Plot saved!");
+
+});
+```
+
+**Kotlin**
+
+```kotlin
+plot.addToolbarButton("Save") {
+
+    plot.saveSVG("saved-plot.svg")
+    GUI.infoAlert("Plot saved!")
+
+}
+```
+
+**Python**
+
+```python
+def savePlot():
+    plot.saveSVG("saved-plot.svg")
+    GUI.infoAlert("Plot saved!")
+
+plot.addToolbarButton("Save", savePlot)
+```
+
+Calling `addToolbarButton(...)` returns a `Button` object that represents the button you've just added:
+
+```java
+Button button = plot.addToolbarButton(...);
+```
+x
+You can then use this object to do things like remove, hide, disable and change the text on the button:
+
+```java
+button.setDisabled(true/false);
+button.setVisible(true/false);
+button.setText("New Text");
+button.remove();
+```
 
 ## Saving Plots
+
+<p align="right"><a href="#contents">Top ↑</a></p>
 
 Plots can be saved as either png bitmap images, or svg vector graphics.
 
@@ -908,7 +970,7 @@ myPlot.saveSVG(fileName, width, height);
 
 For example, if we had the following plot:
 
-![](https://i.imgur.com/qhyyJUL.png)
+<p align="center"><img src="https://i.imgur.com/qhyyJUL.png"/></p>
 
 and on it we called
 
@@ -918,4 +980,18 @@ myPlot.saveSVG("plot.svg", 600.0, 500.0);
 
 then this will save the plot as an SVG file called `plot.svg` with a size of 600x500 that looks like:
 
-![](https://gist.githubusercontent.com/WuhrlWuhrd/6855c6841b010b9f75ba9e4e17747592/raw/3966dbe80167303e77fbee13f5c9438d485f69fc/hall.svg)
+<p align="center"><img src="https://gist.githubusercontent.com/WuhrlWuhrd/6855c6841b010b9f75ba9e4e17747592/raw/3966dbe80167303e77fbee13f5c9438d485f69fc/hall.svg"/></p>
+
+## Save Buttons
+
+<p align="right"><a href="#contents">Top ↑</a></p>
+
+You can add a pre-made save button to your plot toolbar by using:
+
+```java
+plot.addSaveButton("Button Text");
+```
+
+This will add a button to the toolbar with the specified button text that will open a plot save dialogue window when clicked.
+
+<p align="center"><img src="https://i.imgur.com/32jI3n8.png"/></p>
