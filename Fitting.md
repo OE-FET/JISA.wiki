@@ -21,7 +21,9 @@ Mathematical (univariate) functions in `JISA` are represented as `Function` obje
 Function function = x -> 5*x + 12;
 ```
 
-which is the equivalent of writing $f(x) = 5x + 12$.
+which is the equivalent of writing 
+
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x) = 5x + 12"/></p>
 
 You can evaluate a `Function` for any value of `x` by using `value(...)` like so:
 
@@ -136,9 +138,9 @@ GaussianFit fit = Fitting.gaussianFit(List<Data> data);
 
 The form used for fitting a Gaussian is the following:
 
-$f(x) = a + b\exp{\left[- \dfrac{(x-c)^2}{2d^2}\right]}$
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x) = a + b\exp{\left[- \dfrac{(x-c)^2}{2d^2}\right]}"/></p>
 
-Therefore, a `GuassianFit` object lets you get the value of $a, b, c, d$ by use of the following:
+Therefore, a `GuassianFit` object lets you get the value of <img src="https://latex.codecogs.com/svg.latex?a, b, c, d"/> by use of the following:
 
 ```java
 double a = fit.getOffset();
@@ -158,7 +160,9 @@ CosFit fit = Fitting.cosFit(Matrix x, Matrix y);
 CosFit fit = Fitting.cosFit(List<Data> data);
 ```
 
-This fits the function $f(x) = a\cos{(\omega x + \phi)}$.
+This fits the function 
+
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x) = a\cos{(\omega x + \phi)}"/></p>
 
 You can then extract the parameters from the fit like so:
 
@@ -181,7 +185,7 @@ Fit fit = Fitting.fit(List<Data> data, PFunction toFit, double[] guess);
 
 To define the function to fit, you need to create a `PFunction` expression. These take an x-value and array of fitting parameters. For instance, if we wanted to fit the function
 
-$f(x) = a\sqrt{bx - c}$
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x) = a\sqrt{bx - c}"/></p>
 
 then we would write:
 
