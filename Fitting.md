@@ -23,7 +23,7 @@ Function function = x -> 5*x + 12;
 
 which is the equivalent of writing 
 
-<p align="center"><img src="https://latex.codecogs.com/png.latex?f(x)%20=%205x%20+%2012"/></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)%20=%205x%20+%2012"/></p>
 
 You can evaluate a `Function` for any value of `x` by using `value(...)` like so:
 
@@ -138,9 +138,9 @@ GaussianFit fit = Fitting.gaussianFit(List<Data> data);
 
 The form used for fitting a Gaussian is the following:
 
-<p align="center"><img src="https://latex.codecogs.com/png.latex?f(x)%20=%20a%20+%20b\exp{\left[-%20\dfrac{(x-c)^2}{2d^2}\right]}"/></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)%20=%20a%20+%20b\exp{\left[-%20\dfrac{(x-c)^2}{2d^2}\right]}"/></p>
 
-Therefore, a `GuassianFit` object lets you get the value of <img src="https://latex.codecogs.com/png.latex?a,%20b,%20c,%20d"/> by use of the following:
+Therefore, a `GuassianFit` object lets you get the value of <img src="https://latex.codecogs.com/svg.latex?a,%20b,%20c,%20d"/> by use of the following:
 
 ```java
 double a = fit.getOffset();
@@ -162,7 +162,7 @@ CosFit fit = Fitting.cosFit(List<Data> data);
 
 This fits the function 
 
-<p align="center"><img src="https://latex.codecogs.com/png.latex?f(x)%20=%20a\cos{(\omega%20x%20+%20\phi)}"/></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)%20=%20a\cos{(\omega%20x%20+%20\phi)}"/></p>
 
 You can then extract the parameters from the fit like so:
 
@@ -185,7 +185,7 @@ Fit fit = Fitting.fit(List<Data> data, PFunction toFit, double[] guess);
 
 To define the function to fit, you need to create a `PFunction` expression. These take an x-value and array of fitting parameters. For instance, if we wanted to fit the function
 
-<p align="center"><img src="https://latex.codecogs.com/png.latex?f(x)%20=%20a\sqrt{bx%20-%20c}"/></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)%20=%20a\sqrt{bx%20-%20c}"/></p>
 
 then we would write:
 
