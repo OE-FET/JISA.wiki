@@ -12,7 +12,7 @@ This offers a straight-forward means of creating, managing and displaying plots.
 2. [Quickly Plotting a ResultTable](#quickly-plotting-a-resulttable)
 3. [Manually Creating a Series](#manually-creating-a-series)
 4. [Error Bars](#error-bars)
-5. [Watching a ResultTable](#watching-a-resulttable)
+5. [Plotting Data in a ResultTable](#plotting-data-in-a-resulttable)
    1. [Plotting Two Columns Against Each Other](#plotting-two-columns-against-each-other)
    2. [Two Columns with Error Bars](#two-columns-with-error-bars)
    3. [Split Data into Sub-Series](#split-data-into-sub-series)
@@ -105,7 +105,6 @@ If you want a different column on the x-axis, then specify its index. For instan
 val plot = Plot("Plot Title", results, 2)
 ```
 
-
 ## Manually Creating a Series
 
 <p align="right"><a href="#contents">Top ↑</a></p>
@@ -134,9 +133,9 @@ You can specify extra options by chaining methods like so:
 
 ```java
 series.setName("Name")
-        .setColour(Colour.TEAL)
-        .setLineWidth(2.5)
-        .showMarkers(true);
+      .setColour(Colour.TEAL)
+      .setLineWidth(2.5)
+      .showMarkers(true);
 ```
 
 In the above example, we have set the name of the series to "My Data", set it to appear teal in colour, set its line width to 2.5 pixels and told it to show markers for each data point.
@@ -145,10 +144,10 @@ Since these are chainable, you can call them all in one go when creating the ser
 
 ```java
 Series series = myPlot.createSeries()
-                        .setName("Name")
-                        .setColour(Colour.TEAL)
-                        .setLineWidth(2.5)
-                        .showMarkers(true);
+                      .setName("Name")
+                      .setColour(Colour.TEAL)
+                      .setLineWidth(2.5)
+                      .showMarkers(true);
 ```
 
 Now, to add data to the series, use the `addPoint(...)` method like so:
@@ -178,15 +177,6 @@ for (double x : values) {
 }
 ```
 
-**Python**
-
-```python
-values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
-
-for x in values:
-    series.addPoint(x, sin(x))
-```
-
 **Kotlin**
 
 ```kotlin
@@ -195,6 +185,15 @@ val values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
 for (x in values) {
     series.addPoint(x, sin(x))
 }
+```
+
+**Python**
+
+```python
+values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
+
+for x in values:
+    series.addPoint(x, sin(x))
 ```
 
 <p align="center"><img src="https://i.imgur.com/68XtLIu.png"/></p>
@@ -221,7 +220,7 @@ resulting in error bars like so
 
 <p align="center"><img src="https://i.imgur.com/Vhdr1bY.png"/></p>
 
-## Watching a ResultTable
+## Plotting Data in a ResultTable
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
@@ -231,7 +230,7 @@ After creating a series:
 val series = plot.createSeries()
 ```
 
-you can make that series automatically track the contents of a `ResultTable` in a number of different ways. These are:
+you can make that series automatically track the contents of a `ResultTable` in a number of different ways. Specifically, you can:
 
 - Plot one column against another
 - Plot one column against another using a third for error bar values
@@ -577,7 +576,7 @@ series.showMarkers(false);
 
 <p align="center"><img src="https://i.imgur.com/rhggJ0k.png"/></p>
 
-You can also change the symbols like so:
+You can also change which symbol is used for the markers like so:
 
 ```java
 series.setMarkerShape(shape);
@@ -599,6 +598,10 @@ Series.Shape.STAR;
 For example:
 
 ```java
+series.setMarkerShape(Series.Shape.STAR);
+series.setMarkerSize(8.0);
+
+// or, all in one go:
 series.setMarkerShape(Series.Shape.STAR).setMarkerSize(8.0);
 ```
 
@@ -664,7 +667,7 @@ This can be a nice way of defining the series in a `Plot` as it reads well and k
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-Normally, when plotting data, the line drawn for a series is simply a linenar interpolation between points. However, you can tell a series to use a fitted line instead by use of either `polyFit(...)` or the more general `fit(...)` methods.
+Normally, when plotting data, the line drawn between points is simply a linenar interpolation. However, you can tell a series to use a fitted line instead by use of either `polyFit(...)` or the more general `fit(...)` methods.
 
 For instance, if we wanted the line to instead be a third-order polynomial fit:
 
@@ -679,6 +682,42 @@ which would result in something like:
 This fitting mode will also be applied to any sub-series already existing in your series or any created subsequently:
 
 <p align="center"><img src="https://i.imgur.com/rzQJwbE.png"/></p>
+
+If you want a different fit then you can use the `fit(...)` method instead. This requires a `Fitter` lambda expression which takes the plotted data and returns a `Fit` object. For more information about `Fit` objects and fitting methods, please refer to the "Mathematical Functions and Fittings" page.
+
+Let's say we want to fit a Gaussian to the following points:
+
+<p align="center"><img src="https://i.imgur.com/9VBOtNc.png"/></p>
+
+Recall that a Gaussian fit can be performed by using:
+
+```java
+GaussianFit fit = Fitting.gaussianFit(data);
+```
+
+Therefore, we would want to give `fit(...)` something like:
+
+**Java**
+
+```java
+series.fit(data -> Fitting.gaussianFit(data));
+```
+
+**Kotlin**
+
+```kotlin
+series.fit { data -> Fitting.gaussianFit(data) }
+```
+
+**Python**
+
+```python
+series.fit(lambda data: Fitting.gaussianFit(data))
+```
+
+Which results in:
+
+<p align="center"><img src="https://i.imgur.com/cR0gGoe.png"/></p>
 
 ## Working with Large Data-Sets
 

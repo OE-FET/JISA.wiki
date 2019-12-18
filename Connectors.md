@@ -1,15 +1,15 @@
 <p align="center"><img src="https://i.imgur.com/QHPbpNB.png"/></p>
 
-# Connectors
+# Connectors <!-- omit in toc -->
 
 `Connector` objects are GUI elements that allow the user to connect to an instrument of their choosing by selecting which driver to use and their address. These can be narrowed to down to only allow connections to certain types of instrument (ie `SMU`, `TC`, `VMeter`, etc) or even so far as to requiring a single specific driver.
 
 ### Contents
 
-1. [Creating a `Connector` Element](#creating-a-connector-element)
-2. [Using `ConnectorGrid` Objects](#using-connectorgrid-objects)
-3. [Saving to a `ConfigStore`](#saving-to-a-configstore)
-4. [Onwards using `Configurators`](#onwards-using-configurators)
+1. [Creating a Connector Element](#creating-a-connector-element)
+2. [Using ConnectorGrid Objects](#using-connectorgrid-objects)
+3. [Saving to a ConfigStore](#saving-to-a-configstore)
+4. [Onwards using Configuators](#onwards-using-configuators)
 
 ## Creating a `Connector` Element
 
@@ -41,7 +41,7 @@ connector.show();
 
 we get:
 
-![](https://i.imgur.com/0WFZAML.png)
+<p align="center"><img src="https://i.imgur.com/0WFZAML.png"/></p>
 
 In the "Driver" drop-down menu the user gets to choose from all available `Instrument` driver classes that qualify as being a `VMeter`. When the user has selected a driver, entered the address and pressed "Apply" causing it to successfully connect, you can then extract the `Instrument` object (in this case a `VMeter` object) itself by use of `get()` like so:
 
@@ -106,7 +106,7 @@ Grid               grid  = new Grid("Connectors", smu, tc, lockIn);
 grid.show();
 ```
 
-![](https://i.imgur.com/Zbwm8M5.png)
+<p align="center"><img src="https://i.imgur.com/Zbwm8M5.png"/></p>
 
 However, there is an extension to `Grid` called `ConnectorGrid` that makes things slightly easier. For instance it lets you add `Connector` objects easily with in-build method, turning out previous code into:
 
@@ -127,7 +127,7 @@ grid.connectAll();
 
 A `ConnectorGrid` also comes with an in-built toolbar button that will allow the user to activate this `connectAll()` method themselves.
 
-![](https://i.imgur.com/qlCsVro.png)
+<p align="center"><img src="https://i.imgur.com/qlCsVro.png"/></p>
 
 ## Saving to a `ConfigStore`
 
