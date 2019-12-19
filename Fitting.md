@@ -185,12 +185,12 @@ Fit fit = Fitting.fit(List<Data> data, PFunction toFit, double[] guess);
 
 To define the function to fit, you need to create a `PFunction` expression. These take an x-value and array of fitting parameters. For instance, if we wanted to fit the function
 
-<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)%20=%20a\sqrt{bx%20-%20c}"/></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)=\dfrac{ax}{x^2+b}+c"/></p>
 
 then we would write:
 
 ```java
-PFunction toFit = (x, p) -> p[0] * Math.sqrt(p[1]*x - p[2]);
+PFunction toFit = (x, p) -> (p[0]*x / (x*x + p[1])) + p[2];
 ```
 
 Where `p = {a, b, c}`.
@@ -198,8 +198,8 @@ Where `p = {a, b, c}`.
 We also need to provide the fitting method with an initial guess of the parameters.
 
 ```java
-PFunction toFit   = (x, p) -> p[0] * Math.sqrt(p[1]*x - p[2]);
-double[]  initial = {0, 0, 0};
+PFunction toFit   = (x, p) -> (p[0]*x / (x*x + p[1])) + p[2];
+double[]  initial = {1, 1, 1};
 Fit       fit     = Fitting.fit(x, y, toFit, initial);
 ```
 
@@ -210,3 +210,19 @@ double a = fit.getParameter(0);
 double b = fit.getParameter(1);
 double c = fit.getParameter(2);
 ```
+
+For instance, if in-fact
+
+<p align="center"><img src="https://latex.codecogs.com/gif.latex?f(x)=\dfrac{3x}{x^2&plus;6}&plus;2" title="f(x)=\dfrac{3x}{x^2+6}+2" /></p>
+
+then running the above on 11 points from 0 to 100 results in:
+
+```
+a = 3.0
+b = 5.999999999999929
+c = 2.0
+```
+
+| Before Fit                           | After Fit                            |
+|--------------------------------------|--------------------------------------|
+| ![](https://i.imgur.com/x1GAuUx.png) | ![](https://i.imgur.com/31ycMfb.png) |
