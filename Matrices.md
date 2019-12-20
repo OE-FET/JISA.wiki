@@ -196,7 +196,7 @@ Matrix B = A.map(Function mapping);
 
 For example, if we wanted `B` such that
 
-<p align="center"><img src="https://latex.codecogs.com/svg.latex?B_{ij}=A_{ij}^2 + 2" /></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?B_{ij}=A_{ij}^2+2" /></p>
 
 then we would write
 ```java
