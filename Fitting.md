@@ -101,11 +101,11 @@ PolyFit fit = Fitting.polyFit(List<Data> data, int order);
 For example if we have the following:
 
 ```java
-Matrix x = new Matrix(5, 1);
+RMatrix x = new RMatrix(5, 1);
 x.setValues(0, 1, 2, 3, 4);
 
 // Create y = 3*x^2 + 2
-Matrix y = x.map(a -> 3*a*a + 2);
+RMatrix y = x.map(a -> 3*a*a + 2);
 ```
 
 then we could call:
@@ -118,9 +118,9 @@ The `PolyFit` object we get back will contain the polynomial co-efficients which
 
 ```java
 // y = ax^2 + bx + c
-double a = fit.getParameter(2);
-double b = fit.getParameter(1);
-double c = fit.getParameter(0);
+double a = fit.getParameter(2); // = 3
+double b = fit.getParameter(1); // = 0
+double c = fit.getParameter(0); // = 2
 ```
 
 The index for each co-efficient is equal to its order. In our case that means the quadratic term is `2`, the linear term is `1` and the y-intercept (zeroth-order) is `0`.
@@ -213,7 +213,7 @@ double c = fit.getParameter(2);
 
 For instance, if in-fact
 
-<p align="center"><img src="https://latex.codecogs.com/gif.latex?f(x)=\dfrac{3x}{x^2&plus;6}&plus;2" title="f(x)=\dfrac{3x}{x^2+6}+2" /></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?f(x)=\dfrac{3x}{x^2&plus;6}&plus;2" title="f(x)=\dfrac{3x}{x^2+6}+2" /></p>
 
 then running the above on 11 points from 0 to 100 results in:
 

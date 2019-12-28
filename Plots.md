@@ -828,7 +828,7 @@ By default, points added to data series will be ordered by their value on the x-
 Series data = myPlot.createSeries("Circle");
 
 for (double t : Util.makeLinearArray(0, 2*Math.PI, 25)) {
-    data,addPoint(Math.cos(t), Math.sin(t));
+    data.addPoint(Math.cos(t), Math.sin(t));
 }
 
 myPlot.show();
