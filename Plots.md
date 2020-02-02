@@ -170,9 +170,7 @@ Alternatively:
 **Java**
 
 ```java
-double[] values = Util.makeLinearArray(0, 2.0*Math.PI, 100);
-
-for (double x : values) {
+for (double x : Range.linear(0, 2.0 * Math.PI, 100)) {
     series.addPoint(x, Math.sin(x));
 }
 ```
@@ -180,9 +178,7 @@ for (double x : values) {
 **Kotlin**
 
 ```kotlin
-val values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
-
-for (x in values) {
+for (x in Range.linear(0, 2.0 * PI, 100)) {
     series.addPoint(x, sin(x))
 }
 ```
@@ -190,9 +186,7 @@ for (x in values) {
 **Python**
 
 ```python
-values = Util.makeLinearArray(0.0, 2.0*Math.PI, 100)
-
-for x in values:
+for x in Range.linear(0, 2.0 * PI, 100):
     series.addPoint(x, sin(x))
 ```
 
@@ -827,7 +821,7 @@ By default, points added to data series will be ordered by their value on the x-
 ```java
 Series data = myPlot.createSeries("Circle");
 
-for (double t : Util.makeLinearArray(0, 2*Math.PI, 25)) {
+for (double t : Range.linear(0, 2*Math.PI, 25)) {
     data.addPoint(Math.cos(t), Math.sin(t));
 }
 
