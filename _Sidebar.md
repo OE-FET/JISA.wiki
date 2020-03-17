@@ -1,4 +1,4 @@
-## General
+**General**
 
 1. [Getting Started](./Getting-Started)
 2. [Object Orientation](./OO)
@@ -9,7 +9,7 @@
 7. [Exceptions](./Exceptions)
 8. [Functions as Objects](./Functions-as-Objects)
 
-## Instruments
+**Instruments**
 
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
@@ -19,14 +19,14 @@
 6. Pre-Amplifiers
 7. [Writing New Drivers](./Writing-new-Drivers)
 
-## Data and Measurements
+**Data and Measurements**
 
 1. [Result Tables](./Result-Handling)
 2. [Functions and Fittings](./Fitting)
 3. [Logging and Large Data](./Logging)
 4. [Measurements](./Measurements)
 
-## GUI Creation
+**GUI Creation**
 
 1. [GUI Elements](./GUI-Elements)
 2. [Dialogues](./Dialogues)
@@ -39,10 +39,6 @@
 8. [Connectors](./Connectors)
 9. [Configurators](./Configurators)
 
-## References
+**References**
 
 1. [Structural Overview](./Structural-Overview-of-JISA)
-
-## Examples
-
-1. Nothing yet...
