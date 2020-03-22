@@ -305,7 +305,7 @@ grid.addToolbarButton("Click Me!", {
     println("Button clicked!")
     GUI.infoAlert("Clicked", "Button Clicked", "You clicked it!")
 })
-```c
+```
 
 can be written as:
 
