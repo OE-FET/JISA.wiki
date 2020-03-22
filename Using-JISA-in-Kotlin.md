@@ -158,9 +158,9 @@ val myObject = ClassName(arg1, arg2, arg3, ...)
 When using a class, you need to import it just like in Java and Python, by use of an `import` statement at the top of your file like so:
 
 ```kotlin
-import JISA.Devices.K2450
-import JISA.Addresses.GPIBAddress
-import JISA.Util
+import jisa.devices.K2450
+import jisa.addresses.GPIBAddress
+import jisa.Util
 
 fun main() {
 
@@ -182,8 +182,8 @@ If an object has a pair of matching `set..` and `get...()` methods, for example:
 Consider the following code:
 
 ```kotlin
-import JISA.Addresses.*
-import JISA.Devices.*
+import jisa.addresses.*
+import jisa.devices.*
 
 fun main() {
 
@@ -200,8 +200,8 @@ fun main() {
 Instead we can write this in property access form:
 
 ```kotlin
-import JISA.Addresses.*
-import JISA.Devices.*
+import jisa.addresses.*
+import jisa.devices.*
 
 fun main() {
 
@@ -222,7 +222,7 @@ This is certainly interesting.
 Just like in Java and Python, we should set `setExitOnClose(true)` on our main window, so that the program terminates when it is closed and doesn't just keep running in the background:
 
 ```kotlin
-import JISA.GUI.*
+import jisa.gui.*
 
 fun main() {
 
@@ -319,11 +319,11 @@ grid.addToolbarButton("Click Me!") {
 ## Full Example using GUI Elements
 
 ```kotlin
-import JISA.GUI.*
-import JISA.Devices.*
-import JISA.Addresses.*
-import JISA.Experiment.*
-import JISA.Util
+import jisa.gui.*
+import jisa.devices.*
+import jisa.addresses.*
+import jisa.experiment.*
+import jisa.Util
 import javafx.scene.paint.Color
 import kotlin.system.exitProcess
 

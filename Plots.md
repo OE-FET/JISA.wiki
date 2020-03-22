@@ -10,7 +10,7 @@ This offers a straight-forward means of creating, managing and displaying plots.
 
 1. [Creating a Plot](#creating-a-plot)
 2. [Quickly Plotting a ResultTable](#quickly-plotting-a-resulttable)
-3. [Manually Creating a Series](#manually-creating-a-series)
+3. [Data Series](#data-series)
 4. [Error Bars](#error-bars)
 5. [Plotting Data in a ResultTable](#plotting-data-in-a-resulttable)
    1. [Plotting Two Columns Against Each Other](#plotting-two-columns-against-each-other)
@@ -41,7 +41,7 @@ This offers a straight-forward means of creating, managing and displaying plots.
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-The first this to do is to create a `Plot` object. This is easily done like so:
+The first thing to do is to create a `Plot` object. This is easily done like so:
 
 **Java**
 
@@ -105,11 +105,11 @@ If you want a different column on the x-axis, then specify its index. For instan
 val plot = Plot("Plot Title", results, 2)
 ```
 
-## Manually Creating a Series
+## Data Series
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
-To add data to the plot, we first need to create a series. To do this use the `createSeries()` method like so:
+Points on a plot a grouped into different series. Each series in a `Plot` is represented by a `Series` object. To create a new series, call `createSeries()` on the relevant `Plot` object, like so:
 
 **Java**
 
@@ -299,7 +299,7 @@ plot.show()
 **Python Example**
 
 ```python
-results = ResultList(["Time", "Voltage", "Current", "Power"])
+results = ResultList("Time", "Voltage", "Current", "Power")
 plot    = Plot("Plot Title")
 series  = plot.createSeries().watch(results, 0, 3)
 
@@ -486,10 +486,10 @@ r -> r.get(1) * r.get(2)
 { it.get(1) * it.get(2) }
 ```
 
-**Python**
+**Python** (needs to be wrapped in `toEvaluable(...)` for PyJISA)
 
 ```python
-lambda r: r.get(1) * r.get(2)
+toEvaluable(lambda r: r.get(1) * r.get(2))
 ```
 
 When using a lambda in place of a column number for a method call, all other columns must be specified this way too. So for our example:
@@ -511,7 +511,11 @@ series.watch(results, { it.get(0) }, { it.get(1) * it.get(2) })
 **Python**
 
 ```python
-series.watch(results, lambda r: r.get(0), lambda r: r.get(1) * r.get(2))
+series.watch(
+    results, 
+    toEvaluable(lambda r: r.get(0)), 
+    toEvaluable(lambda r: r.get(1) * r.get(2))
+)
 ```
 
 ## Styling Series
