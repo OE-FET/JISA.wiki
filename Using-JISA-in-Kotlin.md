@@ -9,7 +9,7 @@ If you're looking for something robust but at the same time quite simple, then t
 Kotlin programs are easy to create and look like this:
 
 ```kotlin
-import JISA.GUI.*;
+import jisa.gui.*;
 
 fun main() {
 
