@@ -1,5 +1,5 @@
 
-<p align="center"><img src="https://i.imgur.com/4puRggU.png"/></p>
+<p align="center"><img src="https://i.imgur.com/ctTgsws.png"/></p>
 
 # Pages <!-- omit in toc -->
 Being able to split your user interface up into different sections is often advantageous. `JISA` allows you to do this by use of the `Pages` container. Each element added to a `Pages` is added as its own tabbed page.
