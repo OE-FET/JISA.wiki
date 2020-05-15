@@ -2,34 +2,17 @@
 This page is to show you how to set-up the necessary tools to be able to start making your own `JISA` applications in Java.
 
 ## 1. Getting Java
-The first thing to do is to download the Java Development Kit (JDK). This is the set of libraries and tools needed for compiling and running Java programs.
+The first thing to do is to download the Java Development Kit (JDK). This is the set of libraries and tools needed for compiling and running Java programs. You will need version 11 or newer.
 
-How you do this will depend on your operating system.
+How you do this exactly will depend on your operating system. For instance on a Linux system you might already have OpenJDK 11 installed, or just need to install it using your system's package manager, for instance on debian-based systems:
 
-(Note that by downloading anything from Oracle you agree to their [license agreement](http://www.oracle.com/technetwork/java/javase/terms/license/index.html).)
+```
+sudo apt install openjdk-11-jdk
+```
 
-### 1.1 Windows
-For Windows users the easiest method will probably be to download this handily packaged openJDK installer from here:
+For Windows and Mac (as well as Linux), you can download the latest release of JDK 11 from here:
 
-https://github.com/ojdkbuild/ojdkbuild/releases/download/1.8.0.201-1/java-1.8.0-openjdk-1.8.0.201-1.b09.ojdkbuild.windows.x86_64.msi
-
-**Make sure that if there's an option to install "JavaFX", that it is enabled.**
-
-### 1.2 MacOS
-Mac users will probably find that using Oracle's verion is easiest:
-
-https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-
-### 1.3 Linux
-Linux users will either have a JDK installed already (for example, this is the case on Fedora installations), or will simply need to install it via their package manager. The trick is to make you you also have JavaFX installed since it has been removed as a core library since Java 11 and now exists as a separate module.
-
-On Linux, the easiest way of ensuring this is to use an openJDK build that was built with JavaFX, such as those provided by [Azul](https://www.azul.com/downloads/zulu/zulufx/).
-
-For Ubuntu/Debian based distros, you can simply download and install one of the `.deb` files I packaged from the Azul builds here:
-
-https://drive.google.com/open?id=1ofEcsu1i4DBoVNBSoLPfa2ktaKu0Xnfp
-
-`JISA` is written in Java 8, but you might wish to use Java 11 for your own project.
+[https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=hotspot](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=hotspot)
 
 ## 2. Drivers
 `JISA` can use multiple different harware-level drivers to provide its instrument control features. The idea of VISA is to provide an umbrella API that covers all the commonly used communication protocol libraries (such as GPIB, COM ports, USB-TMC, etc) through one standard interface.
