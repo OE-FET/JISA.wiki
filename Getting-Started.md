@@ -108,17 +108,17 @@ That's it! You're now ready to write your code. To run it, just press the green 
 
 For example, let's connect to a Keithley 2450 SMU and read out voltage every 5 seconds:
 ```java
-package PackageName;
+package org.something.packagename;
 
-import JISA.Devices.K2450;
-import JISA.Addresses.GPIBAddress;
-import JISA.Util;
+import jisa.devices.K2450;
+import jisa.addresses.GPIBAddress;
+import jisa.Util;
 
 public class Main {
 
     public static void main(String[] args) throws Exception {
     
-        K2450 smu = new K2450( new GPIBAddress(0, 15) );
+        K2450 smu = new K2450(new GPIBAddress(0, 15));
         
         while (true) {
 
