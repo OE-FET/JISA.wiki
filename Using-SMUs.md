@@ -237,14 +237,14 @@ double integrationTime = smu.getIntegrationTime();
 An SMU provides you with two sets of terminals: "force" and "sense". This allows you to source with one whilst measuring with the other, allowing you to perform four-probe measurements. To enable or disable this functionality use:
 
 ```java
-smu.useFourProbe(true);  // Use four-wire measurements
-smu.useFourProbe(false); // Use two-wire measurements
+smu.setFourProbeEnabled(true);  // Use four-wire measurements
+smu.setFourProbeEnabled(false); // Use two-wire measurements
 ```
 
 To check which it is using:
 
 ```java
-boolean fourProbe = smu.isUsingFourProbe();
+boolean fourProbe = smu.isFourProbeEnabled();
 ```
 
 ## Front/Rear Terminal Selection
