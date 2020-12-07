@@ -31,6 +31,8 @@ and after running the sweep by pressing the "Run Sweep" button:
 **Java**
 
 ```java
+import jisa.Util;
+import jisa.maths.Range;
 import jisa.addresses.GPIBAddress;
 import jisa.devices.K2450;
 import jisa.devices.SMU;
@@ -76,11 +78,9 @@ public class Main {
 
             results.clear();
 
-            double[] voltages = Util.makeLinearArray(0, 60, 61);
-
             smu.turnOn();
 
-            for (double v : voltages) {
+            for (double v : Range.linear(0, 60)) {
 
                 smu.setVoltage(v);
                 Util.sleep(500);
@@ -112,6 +112,7 @@ public class Main {
 
 ```kotlin
 import jisa.Util
+import jisa.maths.Range
 import jisa.addresses.GPIBAddress
 import jisa.devices.K2450
 import jisa.devices.SMU
@@ -155,11 +156,9 @@ fun run() {
 
         results.clear()
 
-        val voltages = Util.makeLinearArray(0, 60, 61)
-
         smu.turnOn()
 
-        for (v in voltages) {
+        for (v in Range.linear(0, 60)) {
 
             smu.voltage = v
             Util.sleep(500)
@@ -189,6 +188,7 @@ fun run() {
 
 ```python
 from jisa import Util
+from jisa.maths import Range
 from jisa.addresses import GPIBAddress
 from jisa.devices import K2450
 from jisa.experiment import ResultList, Col
@@ -227,11 +227,9 @@ def run():
 
         results.clear()
 
-        voltages = Util.makeLinearArray(0, 60, 61)
-
         smu.turnOn()
 
-        for v in voltages:
+        for v in Range.linear(0, 60):
 
             smu.setVoltage(v)
             Util.sleep(500)
