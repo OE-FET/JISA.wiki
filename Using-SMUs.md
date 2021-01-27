@@ -368,10 +368,8 @@ public class Main {
     channelA.turnOn();
     channelB.turnOn();
 
-    // Generate list of voltages to loop through
-    double[] voltages = Util.makeLinearArray(0, 60, 61);
-
-    for (double voltage : voltages) {
+    // Loop through generated list of voltages
+    for (double voltage : Range.linear(0, 60, 61)) {
 
       // Source voltage on channel A
       channelA.setVoltage(voltage);
@@ -421,10 +419,8 @@ fun main() {
   channelA.turnOn()
   channelB.turnOn()
 
-  // Generate list of voltages to loop through
-  val voltages = Util.makeLinearArray(0.0, 60.0, 61)
-
-  for (voltage in voltages) {
+  // Loop through generated list of voltages
+  for (voltage in Range.linear(0, 60, 61)) {
 
     // Source voltage on channel A
     channelA.setVoltage(voltage)
@@ -472,10 +468,8 @@ def main():
   channelA.turnOn()
   channelB.turnOn()
 
-  # Generate list of voltages to loop through
-  voltages = Util.makeLinearArray(0.0, 60.0, 61)
-
-  for voltage in voltages:
+  # Loop through generated list of voltages
+  for voltage in Range.linear(0, 60, 61):
 
     # Source voltage on channel A
     channelA.setVoltage(voltage)
