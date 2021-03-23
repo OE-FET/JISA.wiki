@@ -861,8 +861,8 @@ myPlot.setPointOrdering(Plot.Sort.ORDER_ADDED); // by order added
 You can optionally enable a slider at the bottom of the plot to allow the user to select which range of values to show on the x-axis like so:
 
 ```java
-myPlot.showSlider(true);  // Show slider
-myPlot.showSlider(false); // Hide slider
+myPlot.setSliderVisible(true);  // Show slider
+myPlot.setSliderVisible(false); // Hide slider
 ```
 
 The slider will reduce the range of the x-axis to a percentage of the whole range, always ending with the right-most point. This feature is particularly useful for displaying long-term logs allowing the user to focus in on more recent events or an entire history at will.
@@ -882,8 +882,8 @@ When sliding the slider to the left, the x-axis range reduces like so:
 It is possible to let the user manually pan and zoom using their mouse by enabling mouse commands. This can be done by use of:
 
 ```java
-plot.useMouseCommands(true);  // Enabled
-plot.useMouseCommands(false); // Disabled
+plot.setMouseEnabled(true);  // Enabled
+plot.setMouseEnabled(false); // Disabled
 ```
 
 When enabled, this lets the user pan by holding `CTRL` while dragging with their primary button (normally left) or by dragging with the middle mouse button. They can zoom by drawing a rectangle by dragging with the secondary/right mouse button and can reset to automatic axis limits by double-clicking.
