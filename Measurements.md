@@ -606,3 +606,77 @@ and after pressing "OK" on that will run the measurement as configured by the
 user like so:
 
 <p align="center"><img src="https://i.imgur.com/0b8LPEJ.png"/></p>
+
+## Example in Kotlin
+
+Kotlin is similar to Java in many ways but also different. Namely, it is much
+more concise which ends up lending itself very well to writing measurement code
+in `Measurement` classes. Here's what the same `ConductivityMeasurement` class
+would look like written in Kotlin - with some annotation:
+
+```kotlin
+class ConductivityMeasurement : Measurement() {
+
+    val currents = RangeParameter("Source-Drain", "Current", "A", 0.0, 10e-6, 11)
+    val delay    = IntegerParameter("Basic", "Delay", "ms", 500)
+
+    val iSource  = addInstrument("Current Source", ISource::class)
+    val vMeter   = addInstrument("Voltmeter", VMeter::class)
+
+    // Kotlin "expression" syntax - for methods that just return a value
+    override fun getName(): String = "Conductivity Measurement"
+
+    override fun getColumns(): Array<Col> = arrayOf(
+        Col("Injected Current", "A"),
+        Col("Measured Voltage", "V")
+    )
+
+    override fun run(results: ResultTable) {
+        
+        // Property access syntax: equivalent to writing delay.getValue()
+        val delayTime     = delay.value
+        val currentValues = currents.value
+
+        // Elvis operator "?:": defines what to do instead if null
+        val currentSource = iSource.instrument 
+            ?: throw Exception("No Current Source Configured.")
+
+        val voltMeter = vMeter.instrument
+            ?: throw Exception("No Voltmeter Configured.")
+
+        // Same as writing currentSource.setCurrent(0.0)
+        currentSource.current = 0.0
+
+        currentSource.turnOn()
+        voltMeter.turnOn()
+
+        for (current in currentValues) {
+
+            currentSource.current = current
+            sleep(delayTime)
+
+            results.addData(currentSource.current, voltMeter.voltage)
+
+        }
+
+    }
+
+    override fun onFinish() {
+
+        // Lambdas don't need to be inside the () of a method call in Kotlin
+        // The "?" means only do this if it's not null (returns null otherwise)
+        Util.runRegardless { iSource.instrument?.turnOff() }
+        Util.runRegardless { vMeter.instrument?.turnOff() }
+
+    }
+
+    override fun onInterrupt() {
+        println("Conductivity measurement interrupted.")
+    }
+
+    override fun onError() {
+        println("Conductivity measurement encountered an error.")
+    }
+
+}
+```
