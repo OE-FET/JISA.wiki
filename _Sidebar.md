@@ -26,9 +26,10 @@
 **Data and Measurements**
 
 1. [Result Tables](./Result-Handling)
-2. [Functions and Fittings](./Fitting)
-3. [Logging and Large Data](./Logging)
-4. [Measurements](./Measurements)
+2. [Ranges](./Ranges)
+3. [Functions and Fittings](./Fitting)
+4. [Logging and Large Data](./Logging)
+5. [Measurements](./Measurements)
 
 ***
 
