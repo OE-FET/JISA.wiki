@@ -5,7 +5,7 @@ to run into what it calls `Measurement` objects. These provide you with several
 advantages including:
 
 - Automatic threading and interrupts for measurements (lets you have a "stop" button)
-- Built-in error handling
+- Simple error handling
 - Compatibility with `MeasurementConfigurator` GUI elements
 - Compatibility with `ActionQueue` objects
 
@@ -45,8 +45,17 @@ window.addToolbarButton("Start", () -> {
     if (measurement.isRunning()) {
         GUI.errorAlert("Measurement is already running!");
     } else {
+
         measurement.newResults();
-        measurement.start();            
+
+        try {
+            measurement.start();
+        } catch (InterruptedException e) {
+            // Measurement was stopped early
+        } catch (Exception e) {
+            // Measurement encountered an error
+        }
+        
     }
 
 });
