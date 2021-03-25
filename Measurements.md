@@ -557,10 +557,18 @@ window.addToolbarButton("Start", () -> {
 
         if (config.showInput()) {
 
-            measurement.newResults();
+            table.clear();
+            plot.clear();
+
+            ResultTable results = measurement.newResults();
+
+            table.watch(results);
+            plot.createSeries().watch(results);
 
             try {
                 measurement.start();
+            } catch (InterruptedException e) {
+                GUI.warningAlert("Measurement Interrupted.");
             } catch (Exception e) {
                 GUI.errorAlert(e.getMessage());
             } finally {
@@ -570,7 +578,6 @@ window.addToolbarButton("Start", () -> {
         }
 
     }
-
 });
 
 window.addToolbarButton("Stop", () -> {
@@ -580,7 +587,7 @@ window.addToolbarButton("Stop", () -> {
     } else {
         GUI.errorAlert("No measurement is currently running.");
     }
-
+    
 });
 
 window.show();
