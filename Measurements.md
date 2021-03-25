@@ -1,3 +1,4 @@
+<!-- omit in toc -->
 # Measurements
 
 `JISA` provides a means of neatly packaging any measurement routines you may want
@@ -8,6 +9,24 @@ advantages including:
 - Simple error handling
 - Compatibility with `MeasurementConfigurator` GUI elements
 - Compatibility with `ActionQueue` objects
+
+<!-- omit in toc -->
+### Contents
+1. [Using a `Measurement` Object](#using-a-measurement-object)
+2. [Methods](#methods)
+   1. [The `getName()` Method](#the-getname-method)
+   2. [The `getColumns()` Method](#the-getcolumns-method)
+   3. [The `run()` Method](#the-run-method)
+   4. [The `onFinish()` Method](#the-onfinish-method)
+   5. [The `onInterrupt()` Method](#the-oninterrupt-method)
+   6. [The `onError()` Method](#the-onerror-method)
+3. [Interrupts, Sleeps and Checkpoints](#interrupts-sleeps-and-checkpoints)
+4. [User-Configurable Parameters](#user-configurable-parameters)
+   1. [Parameters](#parameters)
+   2. [Instruments](#instruments)
+5. [Completed Example](#completed-example)
+6. [Measurement Configurators](#measurement-configurators)
+7. [Example in Kotlin](#example-in-kotlin)
 
 ## Using a `Measurement` Object
 
@@ -55,7 +74,7 @@ window.addToolbarButton("Start", () -> {
         } catch (Exception e) {
             // Measurement encountered an error
         }
-        
+
     }
 
 });
@@ -220,16 +239,33 @@ This method is called if the measurement code is interrupted due to
 `measurement.stop()` being called. This is often left blank but could be useful
 if you wanted to log a measurement being interrupted etc. This will be called
 **before** `onFinish()`, so don't put anything in here that will block the
-thread.
+thread. After `onInterrupt()` and `onFinish()` have finished executing, the
+measurement will throw an `InterruptedException` up to whichever thread called
+the `start()` method on the `Measurement`.
 
-For instance, if we wanted our conductivity measurement to print to the stderr
-output when it's interrupted, then we could write:
+If we wanted our conductivity measurement to print to the stderr output when
+it's interrupted, then we could write:
 
 ```java
 public void onInterrupt() throws Exception {
     System.err.println("Conductivity Measurement Interrupted.");
 }
 ```
+
+Then if we started the measurement like so:
+
+```java
+try {
+    measurement.start();
+} catch (InterruptedException e) {
+    GUI.warningAlert("Measurement interrupted.");
+}
+```
+
+Then interrupting the measurement will cause the interrupt to be logged in
+`stderr`, all relevant instruemnts to be returned to a safe state **before**
+throwing an `InterruptedException` causing the warning alert is displayed to the
+user.
 
 ### The `onError()` Method
 
@@ -238,7 +274,9 @@ called **before** the `onFinish()` method, so don't put anything in here that
 will block the thread. After `onError()` and `onFinish()` have completed, the
 exception that caused `onError()` to be called in the first place will be thrown
 up to whichever thread is running the measurement. Much like `onInterrupt()`
-this is often left empty.
+this is often left empty. Similarly, when the `onError()` and `onFinish()`
+methods have returned, the `Measurement` will throw the exception it encountered
+up to where the `start()` method was called.
 
 As an example, let's say we wanted our conductivity measurement to write to the
 stderr output when it encounters an error, we could do so like this:
@@ -248,6 +286,65 @@ public void onError() throws Exception {
     System.err.println("Error encountered during conductivity measurement.");
 }
 ```
+
+And the structure of our try-catch block:
+
+```java
+try {
+    measurement.start();
+} catch (InterruptedException e) {
+    GUI.warningAlert("Measurement interrupted.");
+} catch (Execption e) {
+    GUI.errorAlert(e.getMessage());
+}
+```
+
+## Interrupts, Sleeps and Checkpoints
+
+To facilitate the ability for the measurement to be interrupted `Measurement`
+provides two methods: `sleep(...)` and `checkPoint()`. Basically, wherever you
+use one of these methods will become a point in your measurement code at which
+it can be interrupted by a `measurement.stop()` call.
+
+Most measurement will require there to be some element of timing involved (i.e.
+some amount of "delay" time between setting a voltage/current and measuring).
+Therefore, the `sleep(...)` method will become a natural break-point for your
+code. For instance, in our conductivity example we use `sleep()` to cause a 500
+millisecond pause between setting the injected current and measuring the
+resulting voltage:
+
+```java
+for (double current : currentValues) {
+
+    currentSource.setCurrent(current);
+    sleep(500);
+
+    results.addData(...);
+
+}
+```
+
+Therefore, everytime it gets to the `sleep(500)` call if the stop button has
+been pressed, it will interrupt the measurement instead of waiting the 500 ms
+(or however long is left when the button is pressed).
+
+In the case that your measurement code doesn't need any `sleep(...)` calls, just
+call `checkPoint()` periodically in your code at places that you consider to be
+safe for it to break-out. For instance, if we were to write
+
+```java
+for (double current : currentValues) {
+
+    currentSource.setCurrent(current);
+    results.addData(currentSource.getCurrent(), voltMeter.getVoltage());
+
+    checkPoint();
+
+}
+```
+
+then the measurement will stop whenever the `checkPoint()` method is reached
+after `measurement.stop()` has been called.
 
 ## User-Configurable Parameters
 
