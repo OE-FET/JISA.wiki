@@ -78,7 +78,7 @@ which will result in the output:
 
 You can create sequences of equally-spaced numbers where
 
-$$X_{n} = X_{n-1} + A = X_0 + nA$$
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?X_{n}=X_{n-1}+A=X_0+nA" title="X_{n}=X_{n-1}+A=X_0+nA" /></p>
 
 by use of `linear(...)` or `step(...)` depending on whether you want to define the range by the number of elements within it or by the step size, $A$.
 
