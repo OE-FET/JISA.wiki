@@ -70,10 +70,10 @@ public class MyInstrument extends VISADevice {
 
     // Automatically append \n to all messages sent since the instrument
     // expects us to do this to indicate the end of a message
-    setTerminator("\n");
+    setWriteTerminator("\n");
 
     // Consider \n to mean the end of a response from the instrument
-    setReadTerminationCharacter("\n");
+    setReadTerminator("\n");
 
     // Remove any "\n" from responses after reading
     addAutoRemove("\n");
@@ -89,15 +89,15 @@ Below is listed all of these types of methods:
 
 ```java
 // Append this to all messages sent to instrument
-setTerminator(String terminator);
+setWriteTerminator(String terminator);
 
 // Sets which character means "end of message" from the instrument
 // read() will keep trying to read data from the instrument until this is found
 // so if this is incorrect then all read() operations will timeout.
-setReadTerminationCharacter(String character);
+setReadTerminator(String character);
 
 // Same as above, but the character is a numerical ascii code because reasons
-setReadTerminationCharacter(long characterCode);
+setReadTerminator(long characterCode);
 
 // Remove all instances of this from messages received
 addAutoRemove(String toRemove);
@@ -164,8 +164,8 @@ public class MyInstrument extends VISADevice {
 
     setSerialParameters(...);
 
-    setTerminator("\n");
-    setReadTerminationCharacter("\n");
+    setWriteTerminator("\n");
+    setReadTerminator("\n");
     addAutoRemove("\n");
 
     String idn = query("*IDN?");
@@ -327,8 +327,8 @@ public class IB12345 extends VISADevice implements DCPower {
       Connection.Flow.NONE      // Flow control
     );
 
-    setTerminator("\n");
-    setReadTerminationCharacter("\n");
+    setWriteTerminator("\n");
+    setReadTerminator("\n");
     addAutoRemove("\n");
 
     String idn = query("*IDN?");
