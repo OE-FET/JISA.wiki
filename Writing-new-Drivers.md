@@ -99,7 +99,8 @@ setReadTerminator(String character);
 // Same as above, but the character is a numerical ascii code because reasons
 setReadTerminator(long characterCode);
 
-// Remove all instances of this from messages received
+// Remove all instances of this from messages received (normally used to remove
+// termination characters after the message has been read)
 addAutoRemove(String toRemove);
 
 // Sets how long JISA should wait for a response before giving up (in milliseconds)
