@@ -92,7 +92,7 @@ if (connection.isConnected()) {
 }
 ```
 
-Similarly to `Connection` objects, you can call `writeToConfig(...)`, `loadFromConfig(...)` and `linkToConfig(...)` on any `Connector` object. This basically just called the same method on the underlying `Connection` object anyway.
+Similarly to `Connection` objects, you can call `writeToConfig(...)`, `loadFromConfig(...)` and `linkToConfig(...)` on any `Connector` object. This basically just calls the same method on the underlying `Connection` object anyway.
 
 Each `Connector` object will visually display the status of the connection with an icon. There's four statuses that it can have:
 
