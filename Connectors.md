@@ -134,3 +134,11 @@ For instance, they could add `SMU`, `VMeter` and `LockIn` connections like so:
 <p align="center"><img width="1475" src="https://i.imgur.com/zcvwolf.png"/></p>
 
 (in the above example, the first two connections worked where the third one encountered an error).
+
+You can then use the `writeToConfig(...)`, `loadFromConfig(...)` and `linkToConfig(...)` methods to save/load/link the whole thing to a configuration file. For instance:
+
+```java
+grid.linkToConfig(configBlock);
+```
+
+will mean that whatever we add this time will be loaded back up next time we start the program after exiting.
