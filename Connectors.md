@@ -10,14 +10,6 @@ JISA has the means to provide and store user-configurable connections for instru
 
 These are important concepts in JISA as they are what allow for the polymorphic behaviour of its standardised instrument interfaces to be exploited (i.e. to let the user swap-and-change instrument makes/models without needing to edit the code).
 
-### Contents
-
-1. [Connection Objects](#connections)
-2. [Connector Elements](#creating-a-connector-element)
-2. [Using ConnectorGrid Objects](#using-connectorgrid-objects)
-3. [Saving to a ConfigStore](#saving-to-a-configstore)
-4. [Onwards using Configuators](#onwards-using-configuators)
-
 ## Connection Objects
 
 JISA has a class called `Connection` to represent a configurable connection to an instrument of a given type. Generally, speaking you won't be creating these directly - but by creating `Connector` GUI elements (more on that in the next section). However, when you have a `Connection` object, you can define the connection parameters, connect to the instrument and extract its object representation like so:
