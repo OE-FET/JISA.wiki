@@ -24,8 +24,6 @@ connection.connect();
 VMeter voltmeter = connection.getInstrument();
 ```
 
-***
-
 In Kotlin, you'd instantiate a `Connection` object like so:
 
 ```kotlin
