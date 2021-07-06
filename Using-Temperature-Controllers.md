@@ -288,7 +288,7 @@ public class Main {
 
   public static void main(String[] args) throws Exception {
 
-    LS336  tc       = new LS336(new SerialAddress(4));
+    LS336  tc       = new LS336(new SerialAddress("COM4"));
     MSTC   sample   = tc.getOutput(0);
     MSTC   base     = tc.getOutput(1);
     TMeter rad      = tc.getSensor(1);
