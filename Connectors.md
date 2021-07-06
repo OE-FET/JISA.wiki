@@ -1,36 +1,77 @@
-<p align="center"><img src="https://i.imgur.com/QHPbpNB.png"/></p>
+<p align="center"><img width="592" src="https://i.imgur.com/nhKUnPa.png"/></p>
 
-# Connectors <!-- omit in toc -->
+# Connections and Connectors <!-- omit in toc -->
 
-`Connector` objects are GUI elements that allow the user to connect to an instrument of their choosing by selecting which driver to use and their address. These can be narrowed to down to only allow connections to certain types of instrument (ie `SMU`, `TC`, `VMeter`, etc) or even so far as to requiring a single specific driver.
+JISA has the means to provide and store user-configurable connections for instruments by use of `Connection` and `Connector` objects. 
+
+`Connection` objects represent a configurable connection to a given type of instrument. For instance a `Connection<SMU>` object represents a connection to an `SMU` - where the exact make/model/driver and address are configurable.
+
+`Connector` objects are GUI elements that visually represent a `Connection` object. These let the user graphically configure a connection to an instrument. For instance, a `Connector<SMU>` object is a GUI representation of a `Connection<SMU>` allowing the user to select which `SMU` driver class to use as well as which address to use.
+
+These are important concepts in JISA as they are what allow for the polymorphic behaviour of its standardised instrument interfaces to be exploited (i.e. to let the user swap-and-change instrument makes/models without needing to edit the code).
 
 ### Contents
 
-1. [Creating a Connector Element](#creating-a-connector-element)
+1. [Connection Objects](#connections)
+2. [Connector Elements](#creating-a-connector-element)
 2. [Using ConnectorGrid Objects](#using-connectorgrid-objects)
 3. [Saving to a ConfigStore](#saving-to-a-configstore)
 4. [Onwards using Configuators](#onwards-using-configuators)
 
-## Creating a `Connector` Element
+## Connection Objects
 
-To create a `Connector` element for one of the normal instrument types, all you need to do is instantiate one of the pre-defined `Connector` classes. For instance, if we wanted to connect to a `VMeter` then we would instantiate `Connector.VMeter` like so:
+JISA has a class called `Connection` to represent a configurable connection to an instrument of a given type. Generally, speaking you won't be creating these directly - but by creating `Connector` GUI elements (more on that in the next section). However, when you have a `Connection` object, you can define the connection parameters, connect to the instrument and extract its object representation like so:
+
+```java
+Connection<VMeter> connection = new Connection<>("Voltmeter", VMeter.class);
+
+connection.setDriver(K2181.class);
+connection.setAddress(new GPIBAddress(24));
+connection.connect();
+
+VMeter voltmeter = connection.getInstrument();
+```
+
+***
+
+In Kotlin, you'd instantiate a `Connection` object like so:
+
+```kotlin
+val connection = Connection<>("Voltmeter", VMeter::class.java)
+```
+
+You can save/load/link connections to a `ConfigFile` by using `writeToConfig(...)`, `loadFromConfig(...)` and/or `linkToConfig(...)` respectively and passing the desired `ConfigBlock` to save it into as the argument:
+
+```java
+ConfigFile  file             = new ConfigFile("UniqueNameForProgram");
+ConfigBlock instrumentConfig = file.subBlock("UniqueNameForConnection");
+
+// Write current configuration to config once
+connection.writeToConfig(instrumentConfig);
+
+// Load configuration from file
+connection.loadFromConfig(instrumentConfig);
+
+// Load from file, and automatically write when program exits
+connection.linkToConfig(instrumentConfig);
+```
+
+The `writeToConfig(...)` and `loadFromConfig(...)` methods will perform a one-time write/load whereas `linkToConfig(...)` will first load from the given block followed by an automatic write when the program exits.
+
+## Connector Elements
+
+To allow the user to define a `Connection` themselves graphically, we use `Connector` objects. These are JISA GUI elements that allow the user to visually select the driver, protocol and address parameters to connect to an instrument. To create one, simply instantiate a `Connector` object and provide it a name for the connection and the target class (i.e. what kind of instrument should it be connecting to). For instance, if we wanted a connection to a Voltmeter (i.e. a `VMeter`) we could write:
 
 **Java**
 
 ```java
-Connector<VMeter> connector = new Connector.VMeter("Voltmeter Connector");
+Connector<VMeter> connector = new Connector<>("Voltmeter", VMeter.class);
 ```
 
 **Kotlin**
 
 ```kotlin
-val connector = Connector.VMeter("Voltmeter Connector")
-```
-
-**Python**
-
-```python
-connector = Connector.VMeter("Voltmeter Connector")
+val connector = Connector<>("Voltmeter Connector", VMeter::class.java)
 ```
 
 Then by making it show itself:
@@ -41,131 +82,65 @@ connector.show();
 
 we get:
 
-<p align="center"><img src="https://i.imgur.com/0WFZAML.png"/></p>
+<p align="center"><img width="592" src="https://i.imgur.com/NezZHHE.png"/></p>
 
-In the "Driver" drop-down menu the user gets to choose from all available `Instrument` driver classes that qualify as being a `VMeter`. When the user has selected a driver, entered the address and pressed "Apply" causing it to successfully connect, you can then extract the `Instrument` object (in this case a `VMeter` object) itself by use of `get()` like so:
-
-```java
-VMeter voltMeter = connector.get();
-```
-
-If the `Connector` object is not connected to anything it will return `null` instead. Alternatively, you can check if it's connected or not using `isConnected()` like so:
+In the "Driver" drop-down menu the user gets to choose from all available `Instrument` driver classes that qualify as being a `VMeter`. When the user has selected a driver, entered the address and pressed "Apply" - the `connect()` method is called on the underlying `Connection`. You can extract the underlying `Connection` object, and thus the `Instrument` (i.e. the `VMeter`) object representing the connected instrument itself like so:
 
 ```java
-boolean connected = connector.isConnected();
+Connection<VMeter> connection = connector.getConnection();
+VMeter             voltmeter  = connection.getInstrument();
 ```
 
-The other standard types include:
+If the `Connection` object is not connected to anything it will return `null` instead. Alternatively, you can check if it's connected or not using `isConnected()` like so:
 
 ```java
-Connector.SMU(...);
-Connector.TC(...);
-Connector.TMeter(...);
-Connector.LockIn(...);
-Connector.DPLockIn(...);
-Connector.DCPower(...);
-Connector.VPreAmp(...);
-Connector.VMeter(...);
-Connector.IMeter(...);
-Connector.VSource(...);
-Connector.ISource(...);
-Connector.IVMeter(...);
-Connector.IVSource(...);
+if (connection.isConnected()) {
+    VMeter voltmeter = connection.getInstrument();
+    // Do stuff with the voltmeter
+} else {
+    GUI.errorAlert("Voltmeter is not connected!");
+}
 ```
 
-Alternatively, you can manually specify which driver classes to use by directly instantiating a `Connector<>` object. For instance, if we only wanted to be able to connect to Keithley 2450s (ie using `K2450`):
+Similarly to `Connection` objects, you can call `writeToConfig(...)`, `loadFromConfig(...)` and `linkToConfig(...)` on any `Connector` object. This basically just called the same method on the underlying `Connection` object anyway.
+
+Each `Connector` object will visually display the status of the connection with an icon. There's four statuses that it can have:
+
+1. Not connected (grey dots)
+2. Connecting (yellow hour-glass)
+3. Connected (green tick)
+4. Error (red exclamation mark)
+
+If there was an error connecting, the error will be displayed in a red box at the top of the connector (until the connection is re-attempted or the error is clicked-on):
+
+<p align="center"><img width="582" src="https://i.imgur.com/Bz2PjOk.png"/></p>
+
+## Connector Grids
+
+If you have need of letting the user configure any arbitrary number of instruments - which they can define - then you will want to use a `ConnectorGrid`. To create one, instantiate a `ConnectorGrid` object, giving it a title and the number of columns you want it to display `Connectors` in like so:
 
 **Java**
 
 ```java
-Connector<K2450> connector = new Connector<>("Keithley 2450", K2450.class);
+ConnectorGrid grid = new ConnectorGrid("Instrument Connections", 3);
 ```
 
 **Kotlin**
 
 ```kotlin
-val connector = Connector("Keithley 2450", K2450::class.java)
+val grid = ConnectorGrid("Instrument Connections", 3)
 ```
 
-**Python**
+When shown using `grid.show()` the user will be presented with an empty grid into which they can add as many user-configurable instrument connections as they like:
 
-```python
-connector = Connector("Keithley 2450", K2450)
-```
+<p align="center"><img width="1023" src="https://i.imgur.com/a4bl70v.png"/></p>
 
-## Using `ConnectorGrid` Objects
+By clicking "Add" the user can select what type of instrument connection they wish to define:
 
-It is often useful to put multiple `Connector` objects together in `Grid`. This can obviously be done using a bog-standard `Grid` like so:
+<p align="center"><img width="404" src="https://i.imgur.com/hDY2XVT.png"/></p>
 
-```java
-Connector<SMU>    smu    = new Connector.SMU("SMU Connector");
-Connector<TC>     tc     = new Connector.TC("TC Connector");
-Connector<LockIn> lockIn = new Connector.LockIn("Lock-In Connector");
-Grid               grid  = new Grid("Connectors", smu, tc, lockIn);
+For instance, they could add `SMU`, `VMeter` and `LockIn` connections like so:
 
-grid.show();
-```
+<p align="center"><img width="1475" src="https://i.imgur.com/zcvwolf.png"/></p>
 
-<p align="center"><img src="https://i.imgur.com/Zbwm8M5.png"/></p>
-
-However, there is an extension to `Grid` called `ConnectorGrid` that makes things slightly easier. For instance it lets you add `Connector` objects easily with in-build method, turning out previous code into:
-
-```java
-ConnectorGrid     grid   = new ConnectorGrid("Connectors");
-Connector<SMU>    smu    = grid.addSMU("SMU Connector");
-Connector<TC>     tc     = grid.addTC("TC Connector");
-Connector<LockIn> lockIn = grid.addLockIn("Lock-In Connector");
-
-grid.show();
-```
-
-This then offers extra functionality like `connectAll()` which will do the same as the user clicking "Apply" on each `Connector` element.
-
-```java
-grid.connectAll();
-```
-
-A `ConnectorGrid` also comes with an in-built toolbar button that will allow the user to activate this `connectAll()` method themselves.
-
-<p align="center"><img src="https://i.imgur.com/qlCsVro.png"/></p>
-
-## Saving to a `ConfigStore`
-
-Like with most user-configuration based `JISA` elements you can link both individual `Connector` objects as well as entire `ConnectorGrid` objects to a `ConfigStore`, allowing for the last entered settings to be saved upon exit and automatically loaded at next start-up.
-
-For a `Connector` object, like most others, you need to provide both a config "key" (this is just a unique name that is used to label the parameters in the settings file), as well as the `ConfigStore` itself:
-
-**Java**
-
-```java
-ConfigStore     config    = new ConfigStore("config-name");
-Connector<SMU>  connector = new Connector.SMU("SMU Connector", "smu-1", config);
-```
-
-**Kotlin**
-
-```kotlin
-val config    = ConfigStore("config-name")
-val connector = Connector.SMU("SMU Connector", "smu-1", config)
-```
-
-**Python**
-
-```python
-config    = ConfigStore("config-name")
-connector = Connector.SMU("SMU Connector", "smu-1", config)
-```
-
-For a `ConnectorGrid` you do much the same:
-
-```java
-ConnectorGrid grid = new ConnectorGrid("Grid Name", "key", config);
-```
-
-then any `Connector` added to it using `addSMU`, `addTC` etc is automatically saved in the config.
-
-## Onwards using `Configuators`
-
-`Connector` objects allow the user to configure which instruments they want the program to use without having to change the code. However, going beyond this you may wish to allow them to control things to a finer degree. For instance, you may want them to specify which channel should be used on an `MCSMU` or what the range/limit settings should be.
-
-For these sorts of things you should look into using `Configurator` objects. Information about these can be found on the ["Configurators" page](./Configurators)
+(in the above example, the first two connections worked where the third one encountered an error).
