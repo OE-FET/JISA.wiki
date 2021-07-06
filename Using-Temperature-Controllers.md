@@ -327,7 +327,7 @@ public class Main {
 ```kotlin
 fun main() {
 
-  val tc       = LS336(SerialAddress(4))
+  val tc       = LS336(SerialAddress("COM4"))
   val sample   = tc.getOutput(0)
   val base     = tc.getOutput(1)
   val rad      = tc.getSensor(1)
@@ -364,7 +364,7 @@ fun main() {
 ```python
 def main():
 
-  tc       = LS336(SerialAddress(4))
+  tc       = LS336(SerialAddress("COM4"))
   sample   = tc.getOutput(0)
   base     = tc.getOutput(1)
   rad      = tc.getSensor(1)
