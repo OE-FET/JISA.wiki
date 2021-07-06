@@ -1,5 +1,3 @@
-![](https://i.imgur.com/8vgdYdH.png)
-
 # Thermometers and Controllers
 
 `JISA` provides drivers for a number of different temperature-related instrumentation. The first and most basic of these are thermometers or temperature sensors. These are represented as `TMeter` objects in `JISA`. Extending from this are temperature controllers, represented as `TC` objects. Since these are, in simple terms, a thermometer with a PID controller and heater, they contain all the functions that a `TMeter` would, with extra functions relating to the PID control.
