@@ -303,9 +303,7 @@ public class Main {
 
     sample.useAutoHeater();
 
-    double[] temperatures = Util.makeLinearArray(100.0, 300.0, 3);
-
-    for (double temperature : temperatures) {
+    for (double temperature : Range.manual(100, 200, 300)) {
 
       sample.setTargetTemperature(temperature);
       sample.waitForStableTemperature(temperature, 1.0, 60000);
@@ -344,9 +342,7 @@ fun main() {
 
   sample.useAutoHeater()
 
-  val temperatures = Util.makeLinearArray(100.0, 300.0, 3)
-
-  for (temperature in temperatures) {
+  for (temperature in Range.manual(100, 200, 300)) {
 
     sample.setTargetTemperature(temperature)
     sample.waitForStableTemperature(temperature, 1.0, 60000)
