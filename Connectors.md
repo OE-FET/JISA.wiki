@@ -50,7 +50,7 @@ The `writeToConfig(...)` and `loadFromConfig(...)` methods will perform a one-ti
 
 ## Connector Elements
 
-To allow the user to define a `Connection` themselves graphically, we use `Connector` objects. These are JISA GUI elements that allow the user to visually select the driver, protocol and address parameters to connect to an instrument. To create one, simply instantiate a `Connector` object and provide it a name for the connection and the target class (i.e. what kind of instrument should it be connecting to). For instance, if we wanted a connection to a Voltmeter (i.e. a `VMeter`) we could write:
+To allow the user to define a `Connection` themselves graphically, we use `Connector` objects. These are JISA GUI elements that, in short, visually represent a `Connection` object. To create one, simply instantiate a `Connector` object and provide it a name for the connection and the target class (i.e. what kind of instrument should it be connecting to). For instance, if we wanted a connection to a Voltmeter (i.e. a `VMeter`) we could write:
 
 **Java**
 
