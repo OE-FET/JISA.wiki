@@ -154,7 +154,7 @@ public class MessageGUI extends JFXElement {
 }
 ```
 
-> *Make sure that when you import the relevant classes for each GUI element that you import the correct on (i.e. the JavaFX ones and not the Swing or AWT classes with the same names)*
+> *Make sure that when you import the relevant classes for each GUI element that you import the correct ones (i.e. the JavaFX ones and not the Swing or AWT classes with the same names)*
 
 How this works is that when we call `super(...)` (ie the `JFXElement` constructor), any elements with an `fx:id` are automatically assigned to a matching class property (if it exists). So, in our case, it finds a `Label` with `fx:id="message"`, then finds a class property of type `Label` called `message` and thus assigns the `Label` defined in our FXML file to the class property. Clever, innit?
 
@@ -245,7 +245,7 @@ class MessageGUI : JFXElement("Window Title", "path/to/fxml/file.fxml") {
 }
 ```
 
-> *Make sure that when you import the relevant classes for each GUI element that you import the correct on (i.e. the JavaFX ones and not the Swing or AWT classes with the same names)*
+> *Make sure that when you import the relevant classes for each GUI element that you import the correct ones (i.e. the JavaFX ones and not the Swing or AWT classes with the same names)*
 
 How this works is that when we call `JFXElement(...)` in the class definition (ie the `JFXElement` constructor), any elements with an `fx:id` are automatically assigned to a matching class property (if it exists). So, in our case, it finds a `Label` with `fx:id="message"`, then finds a class property of type `Label` called `message` and thus assigns the `Label` defined in our FXML file to the class property. Clever, innit?
 
