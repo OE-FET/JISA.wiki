@@ -9,8 +9,6 @@
 7. [Exceptions](./Exceptions)
 8. [Functions as Objects](./Functions-as-Objects)
 
-***
-
 ## Instruments
 
 1. [Instrument Basics](./Instrument-Basics)
@@ -21,8 +19,6 @@
 6. Pre-Amplifiers
 7. [Writing New Drivers](./Writing-new-Drivers)
 
-***
-
 ## Data and Measurements
 
 1. [Result Tables](./Result-Handling)
@@ -30,8 +26,6 @@
 3. [Functions and Fittings](./Fitting)
 4. [Logging and Large Data](./Logging)
 5. [Measurements](./Measurements)
-
-***
 
 ## GUI Creation
 
@@ -46,8 +40,6 @@
 8. [Connectors](./Connectors)
 9. [Configurators](./Configurators)
 10. [Custom GUIs](./Advanced-GUI-Creation)
-
-***
 
 ## References
 
