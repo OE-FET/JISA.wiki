@@ -1,4 +1,4 @@
-**General**
+## General
 
 1. [Getting Started](./Getting-Started)
 2. [Object Orientation](./OO)
@@ -11,7 +11,7 @@
 
 ***
 
-**Instruments**
+## Instruments
 
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
@@ -23,7 +23,7 @@
 
 ***
 
-**Data and Measurements**
+## Data and Measurements
 
 1. [Result Tables](./Result-Handling)
 2. [Ranges](./Ranges)
@@ -33,7 +33,7 @@
 
 ***
 
-**GUI Creation**
+## GUI Creation
 
 1. [GUI Elements](./GUI-Elements)
 2. [Dialogues](./Dialogues)
@@ -49,6 +49,6 @@
 
 ***
 
-**References**
+## References
 
 1. [Structural Overview](./Structural-Overview-of-JISA)
