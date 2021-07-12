@@ -45,6 +45,7 @@
 8. [Tabs](./Tab-Groups)
 8. [Connectors](./Connectors)
 9. [Configurators](./Configurators)
+10. [Custom GUIs](./Advanced-GUI-Creation)
 
 ***
 
