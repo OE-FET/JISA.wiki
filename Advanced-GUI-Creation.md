@@ -1,8 +1,6 @@
 # Advanced GUI Creation
 If you want to create a GUI more complex than can be achieved by using the various blocks provided in `JISA.GUI`, like the example below, then you will need to create your GUI from scratch. Thankfully, Java provides several fully-fledged GUI libraries for you to use. The most modern of these is JavaFX.
 
-![](https://i.imgur.com/9TxC9lL.png)
-
 This page aims to provide you with the basics for creating a GUI with JavaFX, assuming that you are using IntelliJ IDEA to create your application.
 
 ## Structure
@@ -106,18 +104,22 @@ We will also want the button to run a function when it is clicked (to change the
 We are now ready to start writing our controller.
 
 
-## Controller Class - The Simple Way
-Now that we have our layout and given our important elements their own IDs etc, we can write the code to control it all. To do this, we create a class which is referred to as the "controller". Doing this from scratch can be a bit fiddly, however `JISA` provides the `JFXWindow` class that we can extend which makes things far simpler.
+## Controller Class - Java
+
+Now that we have our layout and given our important elements their own IDs etc, we can write the code to control it all. To do this, we create a class which is referred to as the "controller". Doing this from scratch can be a bit fiddly, however `JISA` provides the `JFXElement` class that we can extend which makes things far simpler.
 
 To begin, let's do that:
+
 ```java
-public class MessageGUI extends JFXWindow {
+public class MessageGUI extends JFXElement {
 
 }
 ```
-At this point, your java IDE might be putting scary red lines under things. Do not fear! This is simply because we need to create a constructor for our class (ie the code that is run when we create an object of it). All we need to put in this constructor is a call to the constructor of `JFXWindow`. Since `JFXWindow` is the "next level up" in our class hierarchy (ie it's the one `MessageGUI` inherits from), Java refers to it as the "super" class of `MessageGUI`. Therefore, in code, it is referred to as `super`. So to call its constructor:
+
+At this point, your java IDE might be putting scary red lines under things. Do not fear! This is simply because we need to create a constructor for our class (ie the code that is run when we create an object of it). All we need to put in this constructor is a call to the constructor of `JFXElement`. Since `JFXElement` is the "next level up" in our class hierarchy (ie it's the one `MessageGUI` inherits from), Java refers to it as the "super" class of `MessageGUI`. Therefore, in code, it is referred to as `super`. So to call its constructor:
+
 ```java
-public class MessageGUI extends JFXWindow {
+public class MessageGUI extends JFXElement {
 
     public MessageGUI() throws IOException {
         super("Window Title", "path/to/fxml/file.fxml");
@@ -125,11 +127,23 @@ public class MessageGUI extends JFXWindow {
 
 }
 ```
-As we can see the `JFXWindow` constructor takes two arguments, the first being the title we want to show in the title-bar of our window and the second being the (relative) path to our FXML file. When called, the `JFXWindow` constructor reads the specified FXML file and builds the GUI layout from it, then puts it in a window and links the whole thing to this `MessageGUI` object.
+
+As we can see the `JFXElement` constructor takes two arguments, the first being the title we want to show in the title-bar of our window and the second being the (relative) path to our FXML file. When called, the `JFXElement` constructor reads the specified FXML file and builds the GUI layout from it, then puts it in a window and links the whole thing to this `MessageGUI` object. You may also have noticed that our constructor can throw an `IOException`. This is because we're having to open a file (i.e. the FXML file) which could throw an IOException if you provide it with an invalid path. If you know your FXML file is definitely there you can isntead pass it a URL resource by using your class' `getResource` method like so:
+
+```java
+public class MessageGUI extends JFXElement {
+
+    public MessageGUI() {
+        super("Window Title", MessageGUI.class.getResource("path/to/fxml/file.fxml"));
+    }
+
+}
+```
 
 Next up, we want to get a handle on the elements that we gave special `fx:id` values. To do this, simply give the class `public` properties of the same type and name as the element. In our case, we had a `Label` called `message`, so we would put:
+
 ```java
-public class MessageGUI extends JFXWindow {
+public class MessageGUI extends JFXElement {
 
     public Label message;
 
@@ -139,11 +153,13 @@ public class MessageGUI extends JFXWindow {
 
 }
 ```
-How this works is that when we call `super(...)` (ie the `JFXWindow` constructor), any elements with an `fx:id` are automatically assigned to a matching class property (if it exists). So, in our case, it finds a `Label` with `fx:id="message"`, then finds a class property of type `Label` called `message` and thus assigns the `Label` defined in our FXML file to the class property. Clever, innit?
+
+How this works is that when we call `super(...)` (ie the `JFXElement` constructor), any elements with an `fx:id` are automatically assigned to a matching class property (if it exists). So, in our case, it finds a `Label` with `fx:id="message"`, then finds a class property of type `Label` called `message` and thus assigns the `Label` defined in our FXML file to the class property. Clever, innit?
 
 Finally, we just need to create methods to match those we set as the `onActions` properties of things like buttons etc. In our example we gave the button an `onAction` value of `changeMessage`, so we need to create a matching method:
+
 ```java
-public class MessageGUI extends JFXWindow {
+public class MessageGUI extends JFXElement {
 
     public Label message;
 
@@ -157,14 +173,18 @@ public class MessageGUI extends JFXWindow {
 
 }
 ```
+
 Now, when the button is clicked, the `changeMessage()` method will be run causing the text displayed in our `Label` to change to say "Hooray!".
 
 Our controller is now complete and we can use our new GUI window in our existing code by instantiating an object of it and calling `show()` like so:
+
 ```java
 MessageGUI window = new MessageGUI();
 window.show();
 ```
-Since we extended the `JFXWindow` class, we inherit some useful methods:
+
+Since we extended the `JFXElement` class, we inherit some useful methods:
+
 ```java
 // Makes the window show/open
 window.show();
@@ -184,247 +204,89 @@ window.setMaximised(true/false); // default: false
 window.setExitOnClose(true/false); // default: false
 ```
 
-## Controller Class - The Long Way
-This section covers how to create the controller the "long way round". This version gives you insight into what actually happens whereas the simpler version before essentially cuts out a lot of detail. However, when creating your own GUI for real, it is better to use the `JFXWindow` method as it provides a lot of useful functionality that we don't implement here.
 
-To start with:
-```java
-public class MessageGUI {
+## Controller Class - Kotlin
 
-}
-```
-In this class, you should add a property for each element you gave an `fx:id`. For our example, we only have the `Label` called `message`:
-```java
-public class MessageGUI {
+Now that we have our layout and given our important elements their own IDs etc, we can write the code to control it all. To do this, we create a class which is referred to as the "controller". Doing this from scratch can be a bit fiddly, however `JISA` provides the `JFXElement` class that we can extend which makes things far simpler.
 
-    public Label message;
+To begin, let's do that:
+
+```kotlin
+class MessageGUI : JFXElement {
 
 }
 ```
-When we connect our FXML file to an object of this class, the property `message` will be automatically linked to the `Label` we called `message` in our FXML file. Now, we can also add our method we specified in the `onAction` property of the `Button`:
-```java
-public class MessageGUI {
 
-    public Label message;
+At this point, your java IDE might be putting scary red lines under things. Do not fear! This is simply because we need to give some parameters to the `JFXElement` constructor. These are the title to use for the window as well as the path to the FXML file to use:
 
-    public void changeMessage() {
-        message.setText("Hooray!");
-    }
+```kotlin
+class MessageGUI : JFXElement("Window Title", "path/to/fxml/file.fxml") {
 
 }
 ```
-Now we want to make it so that our FXML file is loaded up and linked to our object when it is instantiated, so we add a constructor:
-```java
-public class MessageGUI {
 
-    public Stage stage;
-    public Label message;
+When called, the `JFXElement` constructor reads the specified FXML file and builds the GUI layout from it, then puts it in a window and links the whole thing to this `MessageGUI` object. If you want the user to specify the title of the window for each `MeassageGUI` object they create, rather than them all having the same title, then you can just add it as a constructor parameter for `MessageGUI` instead like so:
 
-    public MessageGUI() throws IOException {
-
-        // Create a loader for our FXML file
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("path/to/FXMLFile.fxml"));
-
-        // Tell the loader to link the FXML file to this object
-        loader.setController(this);
-
-        // Load our layout from our FXML file as a "Scene":
-        Scene scene = new Scene(loader.load());
- 
-        // Create the stage (window) and add the layout to it in GUI thread.
-        GUI.runNow(() -> {
-            stage = new Stage();
-            stage.setScene(scene);
-            stage.setTitle("Example GUI");
-        });
-    }
-
-    public void changeMessage() {
-        message.setText("Hooray!");
-    }
+```kotlin
+class MessageGUI(title: String) : JFXElement(title, "path/to/fxml/file.fxml") {
 
 }
 ```
-We add the `Stage` as another class property. In JavaFX terms a `Stage` is what it calls a window, so essentially we are creating a window and adding the layout from our FXML file into it (and giving it the title "Example GUI"). When creating and setting the stage, we do it inside the `GUI.runNow(() -> {...});` method call. This is to make sure that this part is run on the GUI thread (if we're not currently on it) since creating a stage/window MUST always be done on the GUI thread.
 
-In general, to make something run on the GUI thread you use the following method:
-```java
-Platform.runLater(() -> {
-    // Code goes here
-});
+Next up, we want to get a handle on the elements that we gave special `fx:id` values. To do this, simply give the class `lateinit` variables of the same type and name as the element. In our case, we had a `Label` called `message`, so we would put:
+
+```kotlin
+class MessageGUI : JFXElement("Window Title", "path/to/fxml/file.fxml") {
+
+    lateinit var message: Label
+
+}
 ```
-However, this will return immediately and not wait for the code to finish on the GUI thread. Therefore `JISA.GUI` provides the `GUI.runNow(...);` method which does the same but will wait for the code to finish before returning.
 
-For reference this is what the `runNow(...)` method looks like in `JISA.GUI`:
-```java
-public static void runNow(Runnable toRun) {
+How this works is that when we call `JFXElement(...)` in the class definition (ie the `JFXElement` constructor), any elements with an `fx:id` are automatically assigned to a matching class property (if it exists). So, in our case, it finds a `Label` with `fx:id="message"`, then finds a class property of type `Label` called `message` and thus assigns the `Label` defined in our FXML file to the class property. Clever, innit?
 
-    if (Platform.isFxApplicationThread()) {
-        toRun.run();
-    } else {
-        Semaphore s = new Semaphore(0);
-        Platform.runLater(() -> {
-            toRun.run();
-            s.release();
-        });
-        try {
-            s.acquire();
-        } catch (InterruptedException ignored) { }
+Finally, we just need to create methods to match those we set as the `onActions` properties of things like buttons etc. In our example we gave the button an `onAction` value of `changeMessage`, so we need to create a matching method:
+
+```kotlin
+class MessageGUI : JFXElement("Window Title", "path/to/fxml/file.fxml") {
+
+    lateinit var message: Label
+    
+    fun changeMessage() {
+        message.text = "Hooray!"
     }
 
 }
 ```
 
-It is now worth adding the three methods `show()`, `hide()` and `close()` to control our window like so:
-```java
-public class MessageGUI {
+Now, when the button is clicked, the `changeMessage()` method will be run causing the text displayed in our `Label` to change to say "Hooray!".
 
-    public Stage stage;
-    public Label message;
+Our controller is now complete and we can use our new GUI window in our existing code by instantiating an object of it and calling `show()` like so:
 
-    public MessageGUI() throws IOException {
-
-        // Create a loader for our FXML file
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("path/to/FXMLFile.fxml"));
-
-        // Tell the loader to link the FXML file to this object
-        loader.setController(this);
-
-        // Load our layout from our FXML file as a "Scene":
-        Scene scene = new Scene(loader.load());
- 
-        // Create the stage (window) and add the layout to it in GUI thread.
-        GUI.runNow(() -> {
-            stage = new Stage();
-            stage.setScene(scene);
-            stage.setTitle("Example GUI");
-        });
-    }
-
-    public void changeMessage() {
-        message.setText("Hooray!");
-    }
-
-    public void show() {
-        GUI.runNow(() -> {
-            stage.show();
-        });
-    }
-
-    public void hide() {
-        GUI.runNow(() -> {
-            stage.hide();
-        });
-    }
-
-    public void close() {
-        GUI.runNow(() -> {
-            stage.close();
-        });
-    }
-
-}
+```kotlin
+val window = MessageGUI()
+window.show()
 ```
-Similarly: showing, hiding and closing a window must also be done on the GUI thread, hence why they are all within `GUI.runNow(...);` calls.
 
-Alternatively you can simply extend the `JFXWindow` class from `JISA.GUI` like so:
-```java
-public class MessageGUI extends JFXWindow {
+Since we extended the `JFXElement` class, we inherit some useful methods:
 
-    public Label message;
+```kotlin
+// Makes the window show/open
+window.show()
 
-    public MessageGUI() throws IOException {
-        super("Window Title", "path/to/fxml/file.fxml");
-    }
+// Makes the window close but keep running
+window.hide()
 
-    public void changeMessage() {
-        message.setText("Hooray!");
-    }
+// Makes the window close and not keep running
+window.close()
 
-}
+// Makes the window maximised (true) 
+// or un-maximised (false)
+window.setMaximised(true/false) // default: false
+
+// Makes the programme terminate when 
+// this window is closed (true) or not (false)
+window.setExitOnClose(true/false) // default: false
 ```
-This does everything we have just covered for you (including providing the `show()`, `hide()` and `close()` methods), which obviously saves you time but is not very instructive for the purposes of understanding what's going on (hence why we did it the long way around first).
 
-Now we can use our GUI:
-```java
-public class Main extends GUI {
 
-    public static void main(String[] args) throws Exception {
- 
-        MessageGUI gui = new MessageGUI();
-        gui.show();
-
-    }
-
-}
-```
-## Quick Summary
-1. Create FXML file, removing the `fx:controller="..."` line
-2. Add elements to FXML file by dragging and dropping in "Scene Builder"
-3. Give important elements an `fx:id`
-4. Set the function to call when "actioned" (clicked for a button, enter pressed for textfield etc) in the `onAction` field
-5. Create controller class, extending `JFXWindow`
-```java
-public class MyWindow extends JFXWindow {
-
-}
-```
-6. Make its constructor call the parent constructor with the window title and path to fxml file
-```java
-public class MyWindow extends JFXWindow {
-
-    public MyWindow() throws IOException {
-        super("Window Title", "path/to/fxml/file.fxml");
-    }
-
-}
-```
-7. Add all elements with an `fx:id` as public class properties:
-```java
-public class MyWindow extends JFXWindow {
-
-    public Label     myLabel;
-    public TextField myTextBox;
-    public Button    myButton;
-
-    public MyWindow() throws IOException {
-        super("Window Title", "path/to/fxml/file.fxml");
-    }
-
-}
-```
-8. Add all methods referenced in `onAction` properties:
-```java
-public class MyWindow extends JFXWindow {
-
-    public Label     myLabel;
-    public TextField myTextBox;
-    public Button    myButton;
-
-    public MyWindow() throws IOException {
-        super("Window Title", "path/to/fxml/file.fxml");
-    }
-
-    public void onButtonClick() {
-        // ...
-    }
-
-    public void onTextEntered() {
-        // ...
-    }
-
-}
-```
-9. Use your class in your code
-```java
-public class Main extends GUI {
-
-    public static void main (String[] args) throws Exception {
-
-        MyWindow window = new MyWindow();
-        window.show();
-
-    }
-
-}
-```
