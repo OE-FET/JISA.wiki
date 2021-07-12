@@ -9,7 +9,7 @@
 7. [Exceptions](./Exceptions)
 8. [Functions as Objects](./Functions-as-Objects)
 
-## Instruments
+# Instruments
 
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
@@ -19,7 +19,7 @@
 6. Pre-Amplifiers
 7. [Writing New Drivers](./Writing-new-Drivers)
 
-## Data and Measurements
+# Data and Measurements
 
 1. [Result Tables](./Result-Handling)
 2. [Ranges](./Ranges)
@@ -27,7 +27,7 @@
 4. [Logging and Large Data](./Logging)
 5. [Measurements](./Measurements)
 
-## GUI Creation
+# GUI Creation
 
 1. [GUI Elements](./GUI-Elements)
 2. [Dialogues](./Dialogues)
@@ -41,6 +41,6 @@
 9. [Configurators](./Configurators)
 10. [Custom GUIs](./Advanced-GUI-Creation)
 
-## References
+# References
 
 1. [Structural Overview](./Structural-Overview-of-JISA)
