@@ -13,15 +13,6 @@ Since they both `ResultTable` objects, they seem to work in exactly the same way
 
 ### Contents
 
-1.  [Creating a `ResultTable`](#creating-a-resulttable)
-2.  [Adding Data](#adding-data)
-3.  [Accessing Data](#accessing-data)
-4.  [Outputting Data](#outputting-data)
-5.  [Automatic Columns](#automatic-columns)
-6.  [Filtering Data](#filtering-data)
-7.  [Matrices](#matrices)
-8.  [Loading from File](#loading-from-file)
-
 ## Creating a `ResultTable`
 
 <p align="right"><a href="#contents">Top ↑</a></p>
