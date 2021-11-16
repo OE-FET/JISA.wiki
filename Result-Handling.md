@@ -285,7 +285,7 @@ for (row in results) {
 
 ## Attributes
 
-Any `ResultTable` can have values stored along-side it to provide supplimentary
+Any `ResultTable` can have values stored along-side it to provide supplementary
 information. For instance, it's quite common that one would want to save
 experimental parameters along with the result data from a measurement. To facilitate this, there are two methods: `setAttribute(key, value)` and `getAttribute(key)`.
 
