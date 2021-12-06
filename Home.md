@@ -9,7 +9,7 @@ Language|How
 --------|---
 Java    | `Java.isJava() == true`
 Kotlin  | Designed to compile to java byte-code (thus fully inter-operable with Java)
-Python  | By running on the Jython interpreter (which is written in Java)
+Python  | By running on the Jython interpreter (which is written in Java) or by using JPype / [PyJISA](https://github.com/OE-FET/PyJISA)
 Ruby    | By running on the jRuby interpreter (which is written in Java)
 MATLAB  | MATLAB is written in Java
 C++     | Can be compiled to java byte-code by use of gcc-bridge
@@ -57,7 +57,7 @@ This is why the instrument control is called "standardised": the way you use the
 ## Data Handling
 Storing and using experimental data is a must for any experimental control system. To this end, `JISA` provides the `ResultList` and `ResultTable` classes. For example:
 ```kotlin
-val results = ResultList(Col("Voltage", "V"), Col("Current", "A"))
+val results = ResultList("Voltage [V]", "Current [A]")
 ```
 will define a "table of results" with two columns: "Voltage [V]" and "Current [A]", like so:
 
@@ -74,7 +74,7 @@ results.addData(voltageValue, currentValue)
 For example, if we were to sweep voltage on an SMU:
 ```kotlin
 val smu     = K2400(GPIBAddress(0,12))
-val results = ResultList(Col("Voltage", "V"), Col("Current", "A"))
+val results = ResultList("Voltage [V]", "Current [A]")
 
 smu.turnOn()
 for (v in 0..60) {
