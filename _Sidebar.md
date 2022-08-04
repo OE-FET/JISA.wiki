@@ -13,11 +13,12 @@
 
 1. [Instrument Basics](./Instrument-Basics)
 2. [SMUs](./Using-SMUs)
-3. [Thermometers and TCs](./Using-Temperature-Controllers)
-4. [Lock-Ins](./Using-Lock-In-Amplifiers)
-5. Power Supplies
-6. Pre-Amplifiers
-7. [Writing New Drivers](./Writing-new-Drivers)
+3. [Thermometers (and old TCs)](./Using-Temperature-Controllers)
+4. [PID and Temperature Controllers](./PID)
+5. [Lock-Ins](./Using-Lock-In-Amplifiers)
+6. Power Supplies
+7. Pre-Amplifiers
+8. [Writing New Drivers](./Writing-new-Drivers)
 
 ## Data and Measurements
 
