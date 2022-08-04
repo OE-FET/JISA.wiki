@@ -131,7 +131,7 @@ loop.setPIDEnabled(true/false);
 ## PID Zoning
 
 You can further configure a PID loop to use a table of PID values corresponding
-to different regions of the input value. For instance, if the input was
+to different regions of the set-point value. For instance, if the input was
 temperature then you may want something like
 
 | Min [K] | Max [K] | P  | I | D | Limit [%] |
