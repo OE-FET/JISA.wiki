@@ -197,10 +197,10 @@ TC.Output heater      = loop1.getAvailableHeaters().get(0)
 loop1.setInput(thermometer);
 loop1.setOutput(heater);
 loop1.setPIDValues(70, 30, 0);
-loop1.setPIDEnabled(true);
 
 // Go to 150 K
 loop1.setTemperature(150);
+loop1.setPIDEnabled(true);
 ```
 
 **Kotlin**
@@ -221,11 +221,11 @@ val heater      = loop1.availableHeaters.first()
 // Configuring loop
 loop1.input  = thermometer
 loop1.output = heater
-loop1.P = 70.0
-loop1.I = 30.0
-loop1.D = 0.0
-loop1.isPIDEnabled = true
+loop1.P      = 70.0
+loop1.I      = 30.0
+loop1.D      = 0.0
 
 // Go to 150.0 K
-loop1.temperature = 150.0
+loop1.temperature  = 150.0
+loop1.isPIDEnabled = true
 ```
