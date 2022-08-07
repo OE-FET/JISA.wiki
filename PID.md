@@ -29,7 +29,7 @@ to control the `PID.Input` value).
 To extract these, you can use the relevant `get...(...)` methods like so:
 
 ```java
-PID pid = new DriverName(new Address(...));
+PID pid = new Driver(new Address(...));
 
 List<PID.Input>  inputs  = pid.getInputs();
 List<PID.Output> outputs = pid.getOutputs();
@@ -41,7 +41,7 @@ Each `PID.Loop` can therefore have a single `PID.Input` object and a single
 configured as such, you can call `getInput()` and `getOutput()` like so:
 
 ```java
-PID pid = new DriverName(new Address(...));
+PID pid = new Driver(new Address(...));
 
 PID.Loop   loop   = pid.getLoops().get(0); // Get the first loop
 PID.Input  input  = loop.getInput();       // Get the input used for this loop
@@ -69,7 +69,7 @@ which will return lists of the various inputs and outputs that can be used for
 that loop. For instance, to configure the first loop to use its first available input and output:
 
 ```java
-PID pid = new DriverName(new Address(...)); // Connect to instrument
+PID pid = new Driver(new Address(...)); // Connect to instrument
 
 // Get first loop, and first available input and output
 PID.Loop   loop   = pid.getLoops().get(0);
@@ -182,7 +182,7 @@ Here's some example code:
 
 ```java
 // Accessing individual input/output components
-TC        tc          = new DriverName(new Address(...));
+TC        tc          = new Driver(new Address(...));
 TC.Heater heater1     = tc.getHeaters().get(0);
 TMeter    sensor1     = tc.getThermometers().get(0);
 double    temperature = sensor1.getTemperature();
@@ -207,7 +207,7 @@ loop1.setTemperature(150);
 
 ```kotlin
 // Accessing individual input/output components
-val tc          = DriverName(Address(...));
+val tc          = Driver(Address(...));
 val heater1     = tc.heaters[0]
 val sensor1     = tc.thermometers[0]
 val temperature = sensor1.temperature
