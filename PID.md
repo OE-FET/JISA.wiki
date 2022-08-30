@@ -16,6 +16,7 @@ PID instruments.
 - [Loop Set-Points and Quantities](#loop-set-points-and-quantities)
 - [Loop PID Values and Manual Output](#loop-pid-values-and-manual-output)
 - [PID Zoning](#pid-zoning)
+- [Ramping](#ramping)
 - [Temperature Controllers](#temperature-controllers)
 
 ## Basics of Inputs, Outputs and Loops
@@ -162,6 +163,33 @@ To disable it, and return to the single set of PID values, use:
 
 ```java
 loop.setPIDZoningEnabled(false);
+```
+
+## Ramping
+
+Most (if not all) PID controllers offer a means of ramping their controlled quantity at a specified maximum rate (i.e. "go to this value at a constant rate of x" as opposed to "go to this value as quickly as possible"). To access this feature through the `PID.Loop` interface you can use the following methods:
+
+```java
+// Methods to set
+loop.setRampRate(...);
+loop.setRampEnabled(true/false);
+
+// Methods to query
+double  rate    = loop.getRampRate();
+boolean ramping = loop.isRampEnabled();
+```
+
+For instance, to enable ramping for a temperature controller at 1.0 K/min:
+
+```java
+loop.setRampRate(1.0);
+loop.setRampEnabled(true);
+```
+
+The ramp can then later be disabled by using:
+
+```java
+loop.setRampEnabled(false);
 ```
 
 ## Temperature Controllers
