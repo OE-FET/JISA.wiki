@@ -171,7 +171,7 @@ Most (if not all) PID controllers offer a means of ramping their controlled quan
 
 ```java
 // Methods to set
-loop.setRampRate(...);
+loop.setRampRate(value);
 loop.setRampEnabled(true/false);
 
 // Methods to query
