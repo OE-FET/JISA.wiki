@@ -1,5 +1,4 @@
-> :information_source: _**There is an incoming revamp to temperature
-> controllers, this page may soon be out of date as a result.**_
+> :warning: _**Temperature controllers have recently undergone a revamp, please read the [PID and Temperature Controllers](./PID) page for how to use temperature controllers.**_
 
 <!-- omit in toc -->
 # Temperature and Temperature Control
