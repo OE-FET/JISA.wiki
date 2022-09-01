@@ -30,6 +30,15 @@ pyjisa.load()
 
 Calling `pyjisa.load()` is important as this is what starts up the Java Virtual Machine and hooks your current Python session into it, enabling you to import JISA classes.
 
+To update the copy of JISA used by PyJISA to its latest verion, you can use `updateJISA()` like so:
+
+```python
+import pyjisa
+pyjisa.updateJISA()
+```
+
+This will redownload JISA.jar from github, even if you already have the latest version. Therefore, it's a bad idea to incorporate this into a JISA program. Just run it manually in a python terminal when you want to update.
+
 ## Importing JISA into Python
 
 To start using JISA packages you need to import `pyjisa` and then call `load()` from it, then you can import JISA classes as you would any other Python classes:
