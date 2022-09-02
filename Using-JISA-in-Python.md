@@ -113,13 +113,13 @@ This will cause the current Python thread to wait indefinitely. When the plot wi
 
 JPype has a bit of a limitation when it comes to passing function-type objects as arguments. To get around this, the pyjisa package provides a number of methods to wrap a Python method reference or lambda so that JISA methods can accept them.
 
-For instance, the various methods to add buttons to GUI elements require a `Runnable` object which you would normally define in Java with a method reference or lambda. To turn a Python method reference or lambda into a `Runnable` you can use the `toRunnable(...)` method in the `pyjisa` package. For example, adding a toolbar button to a `Grid` element using a method reference:
+For instance, the various methods to add buttons to GUI elements require a `SRunnable` object which you would normally define in Java with a method reference or lambda. To turn a Python method reference or lambda into a `SRunnable` you can use the `SRunnable(...)` factory in the `pyjisa` package. For example, adding a toolbar button to a `Grid` element using a method reference:
 
 ```python
 import pyjisa
 pyjisa.load()
 
-from pyjisa import toRunnable
+from pyjisa import SRunnable
 from jisa.gui import Grid, GUI
 
 grid = Grid("Grid Title")
@@ -128,7 +128,7 @@ def onClick():
     GUI.infoAlert("Button Clicked!")
 
 
-grid.addToolbarButton("Click Me!", toRunnable(onClick))
+grid.addToolbarButton("Click Me!", SRunnable(onClick))
 ```
 
 or by using a lambda:
@@ -137,15 +137,15 @@ or by using a lambda:
 import pyjisa
 pyjisa.load()
 
-from pyjisa import toRunnable
+from pyjisa import SRunnable
 from jisa.gui import Grid, GUI
 
 grid = Grid("Grid Title")
 
-grid.addToolbarButton("Click Me!", toRunnable(lambda: GUI.infoAlert("Button Clicked!")))
+grid.addToolbarButton("Click Me!", SRunnable(lambda: GUI.infoAlert("Button Clicked!")))
 ```
 
-Similarly, there are `toPredicate(...)` and `toEvaluable(...)` methods for `Predicate` and `Evaluable` objects respectively.
+Similarly, there are `Predicate(...)` and `Evaluable(...)` methods for `Predicate` and `Evaluable` objects respectively.
 
 ## CLI Example
 
@@ -222,7 +222,7 @@ import pyjisa
 import time
 pyjisa.load()
 
-from pyjisa import toRunnable
+from pyjisa import SRunnable
 from jisa.gui  import Grid, Plot, Table, GUI
 from jisa.devices import K2450
 from jisa.addresses import GPIBAddress
@@ -267,8 +267,8 @@ def main():
             data.output(file)
 
 
-    grid.addToolbarButton("Start Measurement", toRunnable(runMeasurement))
-    grid.addToolbarButton("Save Data", toRunnable(save))
+    grid.addToolbarButton("Start Measurement", SRunnable(runMeasurement))
+    grid.addToolbarButton("Save Data", SRunnable(save))
     grid.setExitOnClose(True)
     grid.show()
 
