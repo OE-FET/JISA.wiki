@@ -59,7 +59,7 @@ Here's some examples of connecting to instruments, for a quick overview of what 
 
 ```java
 // Keithley 2450 over TCP-IP at 192.168.0.5:
-SMU k2450 = new K2450(new TCPIPAddress("192.168.0.5"));
+SMU k2450 = new K2450(new TCPIPAddress("192.168.0.5", 5656));
 
 // ITC503 over GPIB at address 24
 MSTC itc503 = new ITC503(new GPIBAddress(24));
@@ -74,8 +74,8 @@ DCPower k2200 = new K2200(new SerialAddress("COM4"))
 **Kotlin**
 
 ```kotlin
-// Keithley 2450 over TCP-IP at 192.168.0.5:
-val k2450 = K2450(TCPIPAddress("192.168.0.5"))
+// Keithley 2450 over TCP-IP at 192.168.0.5 port 5656:
+val k2450 = K2450(TCPIPAddress("192.168.0.5", 5656))
 
 // ITC503 over GPIB at address 24
 val itc503 = ITC503(GPIBAddress(24))
@@ -91,7 +91,7 @@ val k2200 = K2200(SerialAddress("COM4"))
 
 ```python
 # Keithley 2450 over TCP-IP at 192.168.0.5:
-k2450 = K2450(TCPIPAddress("192.168.0.5"))
+k2450 = K2450(TCPIPAddress("192.168.0.5", 5656))
 
 # ITC503 over GPIB at address 24
 itc503 = ITC503(GPIBAddress(24))
@@ -137,21 +137,27 @@ To represent this, `JISA` uses `Address` objects. For each type of connection th
 | [](<>)           | `GPIBAddress(address)`                  | Assume first GPIB board   |
 | _Example_        | `GPIBAddress(0, 24)`                    | Board 0, Address 24       |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **Serial**       | `SerialAddress(portName)`             |                           |
-| _Example_        | `SerialAddress("COM3")`                      | Windows COM port 3                |
-| _Example_        | `SerialAddress("/dev/ttyS3")`                      | Unix ttyS3 port                |
+| **Serial**       | `SerialAddress(portName)`               |                           |
+| _Example_        | `SerialAddress("COM3")`                 | Windows COM port 3        |
+| _Example_        | `SerialAddress("/dev/ttyS3")`           | Unix ttyS3 port           |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **USB-TMC**      | `USBAddress(board, vID, pID, sNo)`      |                           |
-| [](<>)           | `USBAddress(vID, pID, sNo)`             | Assume first USB board    |
-| _Example_        | `USBAddress(0x05E6, 0x2450, "5EA2")`    |                           |
+| **USB-TMC**      | `USBTMCAddress(board, vID, pID, sNo, iFace)` |                           |
+| [](<>)           | `USBTMCAddress(vID, pID, sNo, iFace)`   | Assume first USB board    |
+| [](<>)           | `USBTMCAddress(vID, pID, sNo)`          | Automatically choose interface |
+| _Example_        | `USBTMCAddress(0x05E6, 0x2450, "5EA2")` |                           |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **TCP-IP (LXI)** | `TCPIPAddress(nic, host)`               |                           |
-| [](<>)           | `TCPIPAddress(host)`                    | Assume first NIC          |
-| _Example_        | `TCPIPAddress(0, "192.168.0.2")`        | First NIC, IP Address     |
+| **USB-Raw**      | `USBRawAddress(board, vID, pID, sNo, iFace)` |                           |
+| [](<>)           | `USBRawAddress(vID, pID, sNo, iFace)`   | Assume first USB board    |
+| [](<>)           | `USBRawAddress(vID, pID, sNo)`          | Automatically choose interface |
+| _Example_        | `USBRawAddress(0x05E6, 0x2450, "5EA2")` |                           |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **TCP-IP (Raw)** | `TCPIPSocketAddress(nic, host, port)`   |                           |
-| [](<>)           | `TCPIPSocketAddress(host, port)`        | Assume first NIC          |
-| _Example_        | `TCPIPSocketAddress("192.168.0.2", 77)` | 192.168.0.2 port 77       |
+| **TCP-IP (Raw)** | `TCPIPAddress(nic, host, port)`         |                           |
+| [](<>)           | `TCPIPAddress(host, port)`              | Assume first NIC          |
+| _Example_        | `TCPIPAddress(0, "192.168.0.2", 55)`    | First NIC, IP, Port       |
+| [](<>)           | [](<>)                                  | [](<>)                    |
+| **TCP-IP (LXI)** | `LXIAddress(nic, host)`                 |                           |
+| [](<>)           | `LXIAddress(host)`                      | Assume first NIC          |
+| _Example_        | `LXIAddress("192.168.0.2")`             | 192.168.0.2               |
 | [](<>)           | [](<>)                                  | [](<>)                    |
 | **Modbus RTU**   | `ModbusAddress(port, unit)`             |                           |
 | _Example_        | `ModbusAddress("COM3", 12)`             | COM Port 3, Unit 12       |
