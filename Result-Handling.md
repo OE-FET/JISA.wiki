@@ -24,19 +24,21 @@ pre-defined `Column<T>` types:
 
 ```java
 // Floating-point number column
-Column<Double>  numerical = new DoubleColumn("Name", "Units");
+Column<Double>  numerical = Column.ofDoubles("Name", "Units");
+                          = Column.ofDecimals("Name", "Units"); // Alias
 
 // Integer number column
-Column<Integer> integer   = new IntColumn("Name", "Units");
+Column<Integer> integer   = Column.ofIntegers("Name", "Units");
 
 // Long integer number column
-Column<Long>    longInt   = new LongColumn("Name", "Units");
+Column<Long>    longInt   = Column.ofLongs("Name", "Units");
 
 // Boolean (true/false) column
-Column<Boolean> bool      = new BooleanColumn("Name", "Units");
+Column<Boolean> bool      = Column.ofBooleans("Name", "Units");
 
 // Text column
-Column<String>  string    = new StringColumn("Name", "Units");
+Column<String>  string    = Column.ofStrings("Name", "Units");
+                          = Column.ofText("Name", "Units");    // Alias
 ```
 
 For instance, if we wanted three numerical columns to hold "Voltage", "Current"
@@ -45,17 +47,17 @@ and "Frequency" values respectively we could write:
 **Java**
 
 ```java
-Column<Double> voltage   = new DoubleColumn("Voltage", "V");
-Column<Double> current   = new DoubleColumn("Current", "A");
-Column<Double> frequency = new DoubleColumn("Frequency", "Hz");
+Column<Double> voltage   = Column.ofDecimals("Voltage", "V");
+Column<Double> current   = Column.ofDecimals("Current", "A");
+Column<Double> frequency = Column.ofDecimals("Frequency", "Hz");
 ```
 
 **Kotlin**
 
 ```kotlin
-val voltage   = new DoubleColumn("Voltage", "V")
-val current   = new DoubleColumn("Current", "A")
-val frequency = new DoubleColumn("Frequency", "Hz")
+val voltage   = Column.ofDecimals("Voltage", "V")
+val current   = Column.ofDecimals("Current", "A")
+val frequency = Column.ofDecimals("Frequency", "Hz")
 ```
 
 **Java**
@@ -106,27 +108,39 @@ After creating a `ResultTable`, you can add data to it in one of two ways. Let's
 
 ```kotlin
 
-val time      = LongColumn("Time", "ms")
-val voltage   = DoubleColumn("Voltage", "V")
-val current   = DoubleColumn("Current", "A")
-val frequency = DoubleColumn("Frequency", "Hz")
+val time      = Column.ofLongs("Time", "ms")
+val voltage   = Column.ofDecimals("Voltage", "V")
+val current   = Column.ofDecimals("Current", "A")
+val frequency = Column.ofDecimals("Frequency", "Hz")
 
 val rList = ResultList(time, voltage, current, frequency)
 ```
 
-To add a new row, start by calling `startRow()`, then you can chain `set(column, value)` calls to set the column values followed by `endRow()` to add the new row. For exmaple:
+To add a new row, call `addRow(...)`, providing it with a lambda function which takes the new row object and sets its values by calling `.set(column, value)` like so:
 
-```kotlin
-rList.startRow()
-     .set(time, 100)
-     .set(voltage, 1.0)
-     .set(current, 50e-3)
-     .set(frequency, 5.5)
-     .endRow()
+**Java**
+
+```java
+rList.addRow(row -> {
+    row.set(time, 100);
+    row.set(voltage, 1.0);
+    row.set(current, 50e-3);
+    row.set(frequency, 5.5);
+});
 ```
 
-Will add a new row like so:
+**Kotlin**
 
+```kotlin
+rList.addRow { row ->
+    row[time]      = 100
+    row[voltage]   = 1.0
+    row[current]   = 50e-3
+    row[frequency] = 5.5
+}
+```
+
+This will add a new row like so:
 
 | Time [ms] | Voltage [V] | Current [A] | Frequency [Hz] |
 | --------- | ----------- | ----------- | -------------- |
@@ -134,8 +148,7 @@ Will add a new row like so:
 
 
 You do not need to call each `set(...)` in any particular order - any values you
-do not specify before calling `endRow()` will simply be filled with a `null`
-value.
+do not specify will simply be filled with a `null` value.
 
 Alterniatvely, you can specify each value in column-order in one go by use of
 `addData(...)` like so:
@@ -149,26 +162,26 @@ which would do the same.
 As en example, starting with an empty `ResultList`, the following code:
 
 ```java
-rList.startRow()
-     .set(time, 100)
-     .set(voltage, 1.0)
-     .set(current, 50e-3)
-     .set(frequency, 5.5)
-     .endRow();
+rList.addRow(row -> {
+    row.set(time, 100);
+    row.set(voltage, 1.0);
+    row.set(current, 50e-3);
+    row.set(frequency, 5.5);
+});
 
-rList.startRow()
-     .set(time, 200)
-     .set(voltage, 2.0)
-     .set(current, 100e-3)
-     .set(frequency, 4.5)
-     .endRow();
+rList.addRow(row -> {
+    row.set(time, 200);
+    row.set(voltage, 2.0);
+    row.set(current, 100e-3);
+    row.set(frequency, 4.5);
+});
 
-rList.startRow()
-     .set(time, 300)
-     .set(voltage, 5.0)
-     .set(current, 120e-3)
-     .set(frequency, 2.5)
-     .endRow();
+rList.startRow(row -> {
+    row.set(time, 300);
+    row.set(voltage, 5.0);
+    row.set(current, 120e-3);
+    row.set(frequency, 2.5);
+});
 ```
 
 or written the alternative way:
@@ -192,8 +205,8 @@ As another example let's say we're sweeping voltage on an SMU:
 **Java**
 
 ```java
-Column<Double> voltage = new DoubleColumn("Voltage", "V");
-Column<Double> current = new DoubleColumn("Current", "A");
+Column<Double> voltage = Column.ofDecimals("Voltage", "V");
+Column<Double> current = Column.ofDecimals("Current", "A");
 ResultTable    rList   = new ResultList(voltage, current);
 
 ...
@@ -202,10 +215,10 @@ for (double v : voltages) {
 
   smu.setVoltage(v);
 
-  rList.startRow()
-       .set(voltage, smu.getVoltage())
-       .set(current, smu.getCurrent())
-       .endRow();
+  rList.addRow(row -> {
+       row.set(voltage, smu.getVoltage());
+       row.set(current, smu.getCurrent());
+  });
 
 }
 ```
@@ -222,10 +235,10 @@ for (v in voltages) {
 
   smu.voltage = v
 
-  rList.startRow()
-       .set(voltage, smu.voltage)
-       .set(current, smu.current)
-       .endRow()
+  rList.addRow {
+       it[voltage] = smu.voltage
+       it[current] = smu.current
+  }
 
 }
 ```
@@ -246,9 +259,9 @@ the value of:
 **Java**
 
 ```java
-final Column<Double> V = new DoubleColumn("Voltage", "V");
-final Column<Double> I = new DoubleColumn("Current", "A");
-final Column<Double> T = new DoubleColumn("Temperature", "K");
+final Column<Double> V = Column.ofDecimals("Voltage", "V");
+final Column<Double> I = Column.ofDecimals("Current", "A");
+final Column<Double> T = Column.ofDecimals("Temperature", "K");
 
 ResultTable results = new ResultList(V, I, T);
 
@@ -266,9 +279,9 @@ for (Row row : results) {
 **Kotlin**
 
 ```kotlin
-val V = DoubleColumn("Voltage", "V")
-val I = DoubleColumn("Current", "A")
-val T = DoubleColumn("Temperature", "K")
+val V = Column.ofDecimals("Voltage", "V")
+val I = Column.ofDecimals("Current", "A")
+val T = Column.ofDecimals("Temperature", "K")
 
 val results = ResultList(V, I, T)
 
@@ -475,7 +488,7 @@ are smart enough to match them.
 However, to save it from having to search each time, you can use `findColumn(...)` to find the matching column in the `ResultTable` like so:
 
 ```java
-Column<Type> column = new ...;
+Column<Type> column = Column.ofX(...);
 
 column = resultTable.findColumn(column);
 ```
@@ -494,7 +507,7 @@ Column<Type> column = (Column<Type>) resultTable.getColumn(index);
 **Kotlin**
 
 ```kotlin
-val column = resultTable[index] as Column<Type>
+val column = resultTable.getColumn(index) as Column<Type>
 ```
 
 ## Extracting Lists
@@ -550,19 +563,18 @@ val values = resultTable.toList { it[column] }
 You can extract any combination of numerical columns as a `RealMatrix` object by using `toMatrix(...)` and specifying what you want to be in each column of the matrix. For instance, if we had the following `ResultTable`:
 
 ```java
-Column<String> timestamp = new StringColumn("Timestamp");
-Column<Double> voltage   = new DoubleColumn("Voltage", "V");
-Column<Double> current   = new DoubleColumn("Current", "A");
-
-ResultTable table     = new ResultList(timestamp, voltage, current);
+Column<String> timestamp = Column.ofText("Timestamp");
+Column<Double> voltage   = Column.ofDecimals("Voltage", "V");
+Column<Double> current   = Column.ofDecimals("Current", "A");
+ResultTable    table     = new ResultList(timestamp, voltage, current);
 
 for (...) {
 
-  table.startRow()
-       .set(timestamp, Util.getCurrentTimeString())
-       .set(voltage, smu.getVoltage())
-       .set(current, smu.getCurrent())
-       .endRow();
+  table.addRow(row -> {
+       row.set(timestamp, Util.getCurrentTimeString());
+       row.set(voltage, smu.getVoltage());
+       row.set(current, smu.getCurrent());
+  });
 
 }
 ```
@@ -648,8 +660,8 @@ You can get a `ResultTable` to return a sorted copy of itself by using the `sort
 **Java**
 
 ```java
-Column<Double> number = new DoubleColumn(...);
-Column<String> string = new StringColumn(...);
+Column<Double> number = Column.ofDecimals(...);
+Column<String> string = Column.ofText(...);
 
 // By specifying column
 ResultTable sortedByNumber = table.sorted(number);
@@ -662,8 +674,8 @@ ResultTable sortedByAbs = table.sorted(r -> Math.abs(r.get(number)));
 **Kotlin**
 
 ```kotlin
-val number = DoubleColumn(...)
-val string = StringColumn(...)
+val number = Column.ofDecimals(...)
+val string = Column.ofText(...)
 
 // By specifying column
 val sortedByNumber = table.sorted(number)
@@ -676,8 +688,8 @@ val sortedByAbs = table.sorted { abs(it[number]) }
 For example, if we had some temperature-dependent data but it was not in any particular order:
 
 ```java
-Column<Double> temperature = new DoubleColumn("Temperature", "K");
-Column<Double> resistance  = new DoubleColumn("Resistance", "Ohm");
+Column<Double> temperature = Column.ofDecimals("Temperature", "K");
+Column<Double> resistance  = Column.ofDecimals("Resistance", "Ohm");
 ResultTable    table       = new ResultList(temperature, resistance);
 
 // Data gets added to table here but at random temperatures
