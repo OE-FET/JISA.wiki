@@ -473,12 +473,18 @@ For instance, if you know the name and type of the column you can use it like so
 
 ```java
 Column<Type> column = resultTable.findColumn("Name", Type.class);
+
+// Or find a column of any type and cast it afterwards
+Column<Type> column = (Column<Type>) resultTable.findColumn("Name");
 ```
 
 **Kotlin**
 
 ```kotlin
 val column = resultTable.findColumn("Name", Type::class.java)
+
+// Or find a column of any type and cast it afterwards
+val column = resultTable.findColumn("Name") as Column<Type>
 ```
 
 Alternatively, if you have a `Column<>` object to hand with the same name, units
