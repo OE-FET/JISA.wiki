@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/5gavL0C.png"/></p>
+<p align="center"><img width="704" src="https://i.imgur.com/5gavL0C.png"/></p>
 
 # Plots <!-- omit in toc -->
 
