@@ -418,14 +418,11 @@ If we have a third column that we want to use for error values, then we can do
 so by specifying its index after those for the x-column and y-column like so:
 
 ```java
-// For just y error bars
+// For y error bars
 series.watch(results, xCol, yCol, eYCol);
 
 // For x and y
 series.watch(results, xCol, yCol, eXCol, eYCol);
-
-// For just x
-series.watch(results, xCol, yCol, eXCol, null);
 ```
 
 For instance, let's say we have the following:
