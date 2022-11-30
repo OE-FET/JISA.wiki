@@ -407,8 +407,8 @@ All of these will result in:
 > standard units (including, in this case, Watts) that it can use SI prefixes in
 > front of. Hence, why the y-axis has changed to mW despite the `POWER` column
 > having units of W. That is, JISA plots can automatically scale columns with SI
-> prefixes for the following units: {m, s, K, g, N, Pa, V, A, W, Ohm, Ω, Hz, V/K,
-> F, H, J, eV}._
+> prefixes for the following units: {m, s, K, g, N, Pa, V, A, W, Ohm, Ω, Hz,
+> V/K, F, H, J, eV}._
 
 ### Two Columns with Error Bars
 
@@ -432,17 +432,17 @@ val TIME    = Column.ofDecimals("Time", "s")
 val VOLTAGE = Column.ofDecimals("Voltage", "V")
 val CURRENT = Column.ofDecimals("Current", "A")
 val POWER   = Column.ofDecimals("Power", "W")
-val ERROR   = Column.ofDecimals("Voltage Error", "V")
+val ERROR   = Column.ofDecimals("Power Error", "W")
 
 val results = ResultList(TIME, VOLTAGE, CURRENT, ERROR)
 val plot    = Plot("Plot Title")
 ```
 
-then we could plot "Voltage" vs "Time" with error bars defined by "Error" like
+then we could plot "Power" vs "Time" with error bars defined by "Error" like
 so:
 
 ```kotlin
-plot.createSeries().watch(results, TIME, VOLTAGE, ERROR)
+plot.createSeries().watch(results, TIME, POWER, ERROR)
 ```
 
 which would look something like:
