@@ -404,7 +404,7 @@ All of these will result in:
 
 > _Notice how the plot has automatically adopted the name and units of the
 > plotted columns. JISA plots are programmed to recognise a certain set of
-> standard units (include, in this case, Watts) that it can use SI prefixes in
+> standard units (including, in this case, Watts) that it can use SI prefixes in
 > front of. Hence, why the y-axis has changed to mW despite the `POWER` column
 > having units of W. That is, JISA plots can automatically scale columns with SI
 > prefixes for the following units: {m, s, K, g, N, P, V, A, W, Ohm, Ω, Hz, V/K,
