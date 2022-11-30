@@ -27,7 +27,7 @@ This offers a straight-forward means of creating, managing and displaying plots.
   - [Line Visibility and Width](#line-visibility-and-width)
 - [Chaining Series Methods](#chaining-series-methods)
 - [Fitted Lines](#fitted-lines)
-  - [Point Ordering](#point-ordering)
+- [Point Ordering](#point-ordering)
 - [Working with Large Data Sets](#working-with-large-data-sets)
 - [Controlling Plots](#controlling-plots)
   - [Axis Limits](#axis-limits)
@@ -907,7 +907,7 @@ Which results in:
 
 <p align="center"><img src="https://i.imgur.com/cR0gGoe.png"/></p>
 
-### Point Ordering
+## Point Ordering
 
 <p align="right"><a href="#contents">Top ↑</a></p>
 
