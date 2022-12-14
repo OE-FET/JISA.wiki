@@ -105,7 +105,7 @@ k2200 = K2200(SerialAddress("COM4"))
 
 ## Instrument Classes
 
-For reference, all supported instruments and their corresponding classes are listed below:
+For reference, some of the supported instruments in `JISA` and their corresponding classes are listed below:
 
 | [](<>)                 | Model        | Type                        | Class     |
 | ---------------------- | ------------ | --------------------------- | --------- |
