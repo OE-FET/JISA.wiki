@@ -408,8 +408,8 @@ fun main() {
   val channelB = smu.getChannel(1)
 
   // Set them both to source 0 volts and amps respectively
-  channelA.setVoltage(0.0)
-  channelB.setCurrent(0.0)
+  channelA.voltage = 0.0
+  channelB.current = 0.0
 
   // Use auto ranging on both channels
   channelA.useAutoRanges()
@@ -423,14 +423,14 @@ fun main() {
   for (voltage in Range.linear(0, 60, 61)) {
 
     // Source voltage on channel A
-    channelA.setVoltage(voltage)
+    channelA.voltage = voltage
 
     // Wait 0.5 seconds (delay time)
     Util.sleep(500)
 
     // Measure current on channel A and voltage on channel B
-    val current = channelA.getCurrent()
-    val voltage = channelB.getVoltage()
+    val current = channelA.current
+    val voltage = channelB.voltage
 
     // Output values to the terminal
     println("I = %e A, V = %e V".format(current, voltage))
