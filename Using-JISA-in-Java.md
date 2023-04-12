@@ -623,7 +623,9 @@ import jisa.Util;
 public class Main {
 
   public static SMU         smu;
-  public static ResultTable results = new ResultList("Voltage", "Current");
+  public static Column<Double> VOLT = Column.ofDecimals("Voltage", "V");
+  public static Column<Double> CURR = Column.ofDecimals("Current", "A")
+  public static ResultTable results = new ResultList(VOLT, CURR);
 
   public static void main(String[] args) throws Exception {
 
@@ -654,18 +656,18 @@ public class Main {
     // Clear out any previous results
     results.clear();
 
-    // Generate array of voltage values to set
-    double[] voltages = Util.makeLinearArray(0, 60, 61);
-
     smu.turnOn();
 
-    for (double voltage : voltages) {
+    for (double voltage : Range.step(0, 60, 1)) {
 
       // Set each voltage, wait 0.5 s then take readings
       smu.setVoltage(voltage);
       Util.sleep(500);
 
-      results.addData(smu.getVoltage(), smu.getCurrent());
+      results.addRow(row -> {
+        row.set(VOLT, smu.getVoltage());
+        row.set(CURR, smu.getCurrent());
+      });
 
     }
 
