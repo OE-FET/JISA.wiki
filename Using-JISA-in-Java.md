@@ -622,10 +622,10 @@ import jisa.Util;
 
 public class Main {
 
-  public static SMU         smu;
-  public static Column<Double> VOLT = Column.ofDecimals("Voltage", "V");
-  public static Column<Double> CURR = Column.ofDecimals("Current", "A")
-  public static ResultTable results = new ResultList(VOLT, CURR);
+  public static SMU            smu;
+  public static Column<Double> VOLT    = Column.ofDecimals("Voltage", "V");
+  public static Column<Double> CURR    = Column.ofDecimals("Current", "A")
+  public static ResultTable    results = new ResultList(VOLT, CURR);
 
   public static void main(String[] args) throws Exception {
 
