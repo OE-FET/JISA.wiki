@@ -81,7 +81,7 @@ What variables and functions an object has is defined by its type, called "class
 Essentially then, a class is the blue-prints of an object. It is in the class definition where we specify what variables and functions objects of that type have. For instance, if we created the `OfficeChair` class in Java it would look like:
 
 ```java
-class OfficeChair {
+public class OfficeChair {
 
   private int x;
   private int y;
