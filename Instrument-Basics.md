@@ -402,17 +402,17 @@ SMU   channelA = mcsmu.getChannel(0);
 SMU   channelB = mcsmu.getChannel(1);
 ```
 
-This can also be done with multi-output temperature controllers, splitting each
-PID output controller into individual `TC` objects and for `MSTC` and `MSMOTC`
-objects you can extract each temperature sensor as a `TMeter` object.
+This is a generalised concept. For instance, it also applies to `PIC` and `TC`
+instruments, which contain sub-instruments representing their individual inputs
+(thermometers), outputs (heaters), and loops.
 
 ```java
-MSMOTC  tc     = new LS336(new SerialAddress(6));
-TC      base   = tc.getOutput(0);
-TC      stage  = tc.getOutput(1);
+TC      tc     = new LS336(new SerialAddress(6));
+TC.Loop base   = tc.getLoop(0);
+TC.Loop stage  = tc.getLoop(1);
 
-TMeter  sample = tc.getSensor(2);
-TMeter  arm    = tc.getSensor(3);
+TMeter  sample = tc.getThermometer(2);
+TMeter  arm    = tc.getThermometer(3);
 ```
 
 This lets you generalise your program so that it can be used with whatever combination of SMU channels the user wants. (ie two separate SMUs can be swapped out for a single 2-channel SMU and your code won't need to change).

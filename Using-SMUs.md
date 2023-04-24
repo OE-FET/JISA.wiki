@@ -6,20 +6,22 @@ The standard functionality of SMUs in `JISA` is defined by the `SMU` interface. 
 This page serves to give a guide on what these are and how best to use them.
 
 ### Contents
-1. [Connecting](#connecting)
-2. [Basics](#basics)
-3. [Multiple Channels](#multiple-channels)
-4. [Range Configuration](#range-configuration)
-5. [Compliance/Limit Configuration](#compliancelimit-configuration)
-6. [Integration Time](#integration-time)
-7. [Four-Probe/Four-Wire Measurements](#four-probefour-wire-measurements)
-8. [Front/Rear Terminal Selection](#frontrear-terminal-selection)
-9. [Averaging/Filtering](#averagingfiltering)
-10. [Use as Voltmeter or Ammeter](#use-as-voltmeter-or-ammeter)
-11. [Example](#example)
-    * [Java](#java)
-    * [Kotlin](#kotlin)
-    * [Python](#python)
+- [Using SMUs](#using-smus)
+    - [Contents](#contents)
+  - [Connecting](#connecting)
+  - [Basics](#basics)
+  - [Multiple Channels](#multiple-channels)
+  - [Range Configuration](#range-configuration)
+  - [Compliance/Limit Configuration](#compliancelimit-configuration)
+  - [Integration Time](#integration-time)
+  - [Four-Probe/Four-Wire Measurements](#four-probefour-wire-measurements)
+  - [Front/Rear Terminal Selection](#frontrear-terminal-selection)
+  - [Averaging/Filtering](#averagingfiltering)
+  - [Use as Voltmeter or Ammeter](#use-as-voltmeter-or-ammeter)
+  - [Example](#example)
+    - [Java](#java)
+    - [Kotlin](#kotlin)
+    - [Python](#python)
 
 ## Connecting
 
@@ -133,21 +135,37 @@ double voltage = channelB.getVoltage();
 double current = channelA.getCurrent();
 ```
 
-Alternatively you can use the original `smu` object and specify the channel number as the first argument when you call a method like so:
+Alternatively, you can use the generic `MultiInstrument` interface that `MCSMU`
+implements to extract individual channels, like so:
+
+**Java**
 
 ```java
-smu.setVoltage(0, 5.0);   // 0 = first channel
-smu.setCurrent(1, 15e-3); // 1 = second channel
-
-smu.turnOn(0);
-smu.turnOn(1);
-
-double voltage = smu.getVoltage(1);
-double current = smu.getCurrent(0);
+// Check that this indeed does contain SMU channel sub-instruments
+if (smu.contains(SMU.class)) {
+  SMU channelA = smu.get(SMU.class, 0); // First sub-instrument that counts as an SMU
+  SMU channelB = smu.get(SMU.class, 1); // Second sub-instrument that counts as an SMU
+}
 ```
 
-However, it is recommended you use the former method of splitting into separate `SMU` objects as this will ensure maximum interchangeability of different SMU configurations in your program.
+**Kotlin**
 
+```kotlin
+// Check that this indeed does contain SMU channel sub-instruments
+if (SMU::class in smu) {
+  val channelA = smu[SMU::class, 0] // First sub-instrument that counts as an SMU
+  val channelB = smu[SMU::class, 1] // Second sub-instrument that counts as an SMU
+}
+```
+
+**Python**
+
+```python
+# Check that this indeed does contain SMU channel sub-instruments
+if smu.contains(SMU):
+  channelA = smu.get(SMU, 0) # First sub-instrument that counts as an SMU
+  channelB = smu.get(SMU, 1) # Second sub-instrument that counts as an SMU
+```
 ## Range Configuration
 
 You can configure the range that an SMU uses for both voltage and current by use of the `setVoltageRange(...)` and `setCurrentRange(...)` methods like so:
