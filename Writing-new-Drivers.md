@@ -254,32 +254,39 @@ However, it also provides specific config methods to remove the need to specify
 classes, like so:
 
 ```java
-configGPIB(con -> {
+configGPIB(gpib -> {
     /* code to run if GPIB */
 });
 
-configSerial(con -> {
+configSerial(serial -> {
     /* code to run if series */
 });
 
-configUSB(con -> {
+configUSB(usb -> {
     /* code to run if USB */
 });
 
-configTCPIP(con -> {
+configTCPIP(tcpip -> {
     /* code to run if TCP-IP */
 });
 
-configLXI(con -> {
+configLXI(lxi -> {
     /* code to run if LXI/VX-11 */
 });
 ```
 
-Within these blocks you can also bring any other previously mentioned
-configuration methods if they should only apply for specific connection types
-too. For instance, if in our example so far, the line terminators and
-io-frequency limit are only needed when communicating over serial, with EOI
-being used when over GPIB to terminate messages, then we could write:
+These methods each take a lambda expression, with an argument representing the
+connection object in the instance of the connection type matching. For instance,
+in `configGPIB(...)` the argument of the lambda is of type `GPIBConnection`,
+thus it will contain the connection-type-specific methods for GPIB connections.
+As such, this lambda is only run if the connection type matches, thus you can
+also add any other configuration method calls within this lambda so that they
+will only be called for that specific connection type.
+
+For instance, if in our example so far, the line terminators and io-frequency
+limit are only needed when communicating over serial (parameters: baud 9600, 8
+data bits), with EOI being used instead when over GPIB to terminate messages,
+then we could write:
 
 ```java
 public class MyInstrument extends VISADevice {
@@ -288,13 +295,13 @@ public class MyInstrument extends VISADevice {
 
         super(address);
 
-        configForGPIB(connection -> {
-            connection.setEOIEnabled(true);
+        configForGPIB(gpib -> {
+            gpib.setEOIEnabled(true);
         });
 
-        configForSerial(connection -> {
+        configForSerial(serial -> {
 
-            connection.setSerialParameters(9600, 8);
+            serial.setSerialParameters(9600, 8);
 
             setWriteTerminator("\n"); 
             setReadTerminator("\n");
@@ -316,7 +323,13 @@ Here's a list of all the connection-type-specific methods:
 
 ```java
 configGPIB(gpib -> {
-    gpib.setEOIEnabled(boolean enabled); // Instructs whether to use the EOI line
+
+    // Instructs whether to use the EOI line
+    gpib.setEOIEnabled(boolean enabled); 
+
+    // Checks whether the EOI line is enabled
+    boolean eoi = gpib.isEOIEnabled();
+
 });
 
 configSerial(serial -> {
@@ -337,12 +350,18 @@ configSerial(serial -> {
 
 configTCPIP(tcpip -> {
 
-    // Sets whether the TCP-IP connection should periodically send a "keep alive"
+    // Sets whether the TCP-IP connection should periodically send a "keep-alive"
     // message to ensure the connection doesn't automatically close
     tcpip.setKeepAliveEnabled(boolean enabled);
 
+    // Checks whether the keep-alive feature is enabled
+    boolean ka = tcpip.isKeepAliveEnabled();
+
 });
 ```
+
+These seem to be the most important connection-type-specific options, although
+there are doubtless others that may get implemented over time.
 
 ## Write, Read and Query
 
@@ -371,6 +390,10 @@ device.write("SET VOLTAGE %e", voltageValue);
 ```
 
 For both `read()` and `query()` we have extra methods that convert the returned string into either an integer or double.
+
+Therefore, within a class that `extends VISADevice`, one can call the various
+`write(...)`, `read()`, and `query(...)` methods to implement required
+functionality.
 
 ## Checking Instrument Make/Model
 
@@ -446,7 +469,7 @@ This will then require you to implement the standard `DCPower` methods. If you a
 public class MyInstrument extends VISADevice implements DCPower {
 
     public MyInstrument(Address address) throws IOException, DeviceException {
-    ...
+        ...
     }
 
     @Override
@@ -565,10 +588,13 @@ public class IB12345 extends VISADevice implements DCPower {
 
         });
 
+        // Regardless of connection type, we want to remove any trailing LF/CR characters
         addAutoRemove("\n", "\r");
 
+        // Ask instrument for identification
         String idn = query("*IDN?");
 
+        // Check that the returned identification is as expected
         if (!idn.contains("Instrumentblurg Model 12345")) {
             throw new DeviceException("This is not a model 12345!");
         }
