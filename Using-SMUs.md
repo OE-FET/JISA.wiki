@@ -143,8 +143,10 @@ implements to extract individual channels, like so:
 ```java
 // Check that this indeed does contain SMU channel sub-instruments
 if (smu.contains(SMU.class)) {
+
   SMU channelA = smu.get(SMU.class, 0); // First sub-instrument that counts as an SMU
   SMU channelB = smu.get(SMU.class, 1); // Second sub-instrument that counts as an SMU
+
 }
 ```
 
@@ -153,8 +155,10 @@ if (smu.contains(SMU.class)) {
 ```kotlin
 // Check that this indeed does contain SMU channel sub-instruments
 if (SMU::class in smu) {
+
   val channelA = smu[SMU::class, 0] // First sub-instrument that counts as an SMU
   val channelB = smu[SMU::class, 1] // Second sub-instrument that counts as an SMU
+
 }
 ```
 
@@ -163,8 +167,10 @@ if (SMU::class in smu) {
 ```python
 # Check that this indeed does contain SMU channel sub-instruments
 if smu.contains(SMU):
+
   channelA = smu.get(SMU, 0) # First sub-instrument that counts as an SMU
   channelB = smu.get(SMU, 1) # Second sub-instrument that counts as an SMU
+  
 ```
 ## Range Configuration
 
