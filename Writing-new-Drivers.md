@@ -559,7 +559,7 @@ public class IB12345 extends VISADevice implements DCPower {
         // Config options for when connection is over TCPIP
         configTCPIP(tcpip -> {
 
-            tcpip.setKeepAlive(true);
+            tcpip.setKeepAliveEnabled(true);
             setWriteTerminator("\n");
             setReadTerminator("\n");
 
