@@ -43,13 +43,15 @@ tc.useAutoHeater();
 
 ### Contents
 
-1.  [Connection Examples](#connection-examples)
-2.  [Instrument Classes](#instrument-classes)
-3.  [Instrument Addresses](#instrument-addresses)
-4.  [Basic Instrument Functionality](#basic-instrument-functionality)
-5.  [Exceptions when Connecting](#exceptions-when-connecting)
-6.  [Instrument Interfaces](#instrument-interfaces)
-7.  [Channels as Virtual Instruments](#channels-as-virtual-instruments)
+- [Instruments](#instruments)
+    - [Contents](#contents)
+  - [Connection Examples](#connection-examples)
+  - [Instrument Classes](#instrument-classes)
+  - [Instrument Addresses](#instrument-addresses)
+  - [Basic Instrument Functionality](#basic-instrument-functionality)
+  - [Exceptions when Connecting](#exceptions-when-connecting)
+  - [Instrument Interfaces](#instrument-interfaces)
+  - [Channels as Virtual Instruments](#channels-as-virtual-instruments)
 
 ## Connection Examples
 
@@ -330,7 +332,69 @@ Likewise, temperature controllers are considered to be thermometers with extra f
 
 ## Channels as Virtual Instruments
 
-To further this theme of interchangeability, multi-channel interfaces (like `MCSMU`, `MSTMeter`, `MSTC` etc) can be considered to be collections of their single-sensor counterparts. For example, an `MCSMU` with 2 channels can be considered to be a collection of 2 single-channel `SMU` objects. This is how you generally should treat multiple channels in `JISA`. For instance, if we take the Keithley 2600B SMU (which has 2 channels), we can extract each as its own `SMU` object like so:
+To further this theme of interchangeability, instruments can also be considered
+to be collections of sub-instruments by implementing the `MultiInstrument`
+interface. For example, an `MCSMU` with 2 channels can be considered to be a
+collection of 2 single-channel `SMU` objects. This can by checked by use of the
+`contains(...)` method:
+
+**Java**
+
+```java
+if(instrument.contains(SMU.class)) {
+  // Contains an SMU
+}
+```
+
+**Kotlin**
+
+```kotlin
+if (SMU::class in instrument) {
+  // Contains an SMU
+}
+```
+
+**Python**
+
+```python
+if instrument.contains(SMU):
+  # Contains an SMU
+```
+
+Then, you can extract either all sub-instruments of a given type, or the nth
+instrument of a given type by use of `get(..)` like so:
+
+**Java**
+
+```java
+List<SMU> subSMUs = instrument.get(SMU.class);
+SMU       subSMU  = instrument.get(SMU.class, n);
+```
+
+**Kotlin**
+```kotlin
+val subSMUs = instrument[SMU::class]
+val subSMU  = instrument[SMU::class, n]
+```
+
+**Python**
+
+```python
+subSMUs = instrument.get(SMU)
+subSMU  = instrument.get(SMU, n)
+```
+
+Specifically, for `MCMSU` objects, you can directly call `getChannel(n)` to
+return the nth `SMU` channel:
+
+```java
+SMU smuA = smu.getChannel(0);
+SMU smuB = smu.getChannel(1);
+```
+
+This is how you generally should treat multiple channels in `JISA`. For
+instance, if we take the Keithley 2600B SMU (which has 2 channels), we can
+extract each as its own `SMU` object like so:
 
 ```java
 MCSMU mcsmu    = new K2600B(new TCPIPAddress("192.168.0.2"));
@@ -338,7 +402,9 @@ SMU   channelA = mcsmu.getChannel(0);
 SMU   channelB = mcsmu.getChannel(1);
 ```
 
-This can also be done with multi-output temperature controllers, splitting each PID output controller into individual `TC` objects and for `MSTC` and `MSMOTC` objects you can extract each temperature sensor as a `TMeter` object.
+This can also be done with multi-output temperature controllers, splitting each
+PID output controller into individual `TC` objects and for `MSTC` and `MSMOTC`
+objects you can extract each temperature sensor as a `TMeter` object.
 
 ```java
 MSMOTC  tc     = new LS336(new SerialAddress(6));
@@ -349,22 +415,6 @@ TMeter  sample = tc.getSensor(2);
 TMeter  arm    = tc.getSensor(3);
 ```
 
-These individual virtual instruments will now control their respective channel as if you were giving the relevant channel-specific commands to the multi-channel instrument object itself.
-
-For example:
-
-```java
-channelA.setVoltage(15.5);
-channelB.setCurrent(50e-3);
-
-// == is the same as ==
-
-mcsmu.setVoltage(0, 15.5);
-mcmsu.setCurrent(1, 50e-3);
-```
-
 This lets you generalise your program so that it can be used with whatever combination of SMU channels the user wants. (ie two separate SMUs can be swapped out for a single 2-channel SMU and your code won't need to change).
-
-**It is recommended that you always interact with multi-channel instruments this way.** Not only does it make your code more readable, but it also makes it easier to swap out instruments further down the road.
 
 More specific information about this can be found on the relevant instrument type page.

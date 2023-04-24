@@ -431,25 +431,25 @@ To make sure your driver is compliant with these standards (thus allowing it to 
 
 Below is a list of all the interfaces currently available:
 
-| Instrument Type                                     | Interface  |
-| --------------------------------------------------- | ---------- |
-| Voltmeter                                           | `VMeter`   |
-| Ammeter                                             | `IMeter`   |
-| Multimeter                                          | `IVMeter`  |
-| Voltage Source                                      | `VSource`  |
-| Current Source                                      | `ISource`  |
-| Multi Source                                        | `IVSource` |
-| DC Power Supply                                     | `DCPower`  |
-| SMU (single channel)                                | `SMU`      |
-| SMU (multi channel)                                 | `MCSMU`    |
-| Thermometer (single sensor)                         | `TMeter`   |
-| Thermometer (multi sensor)                          | `MSTMeter` |
-| Temperature Controller (single sensor)              | `TC`       |
-| Temperature Controller (multi sensor)               | `MSTC`     |
-| Temperature Controller (multi sensor, multi output) | `MSMOTC`   |
-| Lock-In Amplifier                                   | `LockIn`   |
-| Dual-Phase Lock-In                                  | `DPLockIn` |
-| Voltage Pre-Amplifier                               | `VPreAmp`  |
+| Instrument Type                                     | Interface         |
+| --------------------------------------------------- | ----------------- |
+| Voltmeter                                           | `VMeter`          |
+| Ammeter                                             | `IMeter`          |
+| Multimeter                                          | `IVMeter`         |
+| Voltage Source                                      | `VSource`         |
+| Current Source                                      | `ISource`         |
+| Multi Source                                        | `IVSource`        |
+| DC Power Supply                                     | `DCPower`         |
+| SMU (single channel)                                | `SMU`             |
+| SMU (multi channel)                                 | `MCSMU`           |
+| Thermometer (single sensor)                         | `TMeter`          |
+| Thermometer (multi sensor)                          | `MSTMeter`        |
+| General PID Controller                              | `PID`             |
+| Temperature PID Controller                          | `TC`              |
+| Lock-In Amplifier                                   | `LockIn`          |
+| Dual-Phase Lock-In                                  | `DPLockIn`        |
+| Voltage Pre-Amplifier                               | `VPreAmp`         |
+| Container of multiple other instruments             | `MultiInstrument` |
 
 When you have chosen the most appropriate interface(s) you should then make your class implement them by adding `implements ...`. For example, if our instrument was a DC power supply:
 
@@ -509,6 +509,116 @@ public class MyInstrument extends VISADevice implements DCPower {
 
 }
 ```
+
+### Multi-Instruments
+
+Most multi-channel instrument types already implement the `MultiInstrument`
+interface, and simply require you to implement specific methods for their
+specific cases. However, if you find yourself needing to implement some
+instrument that contains multiple sub-instruments that doesn't already have a
+pre-defined interface, such as `MCSMU` for multi-channel SMUs, then you will
+need to implement the `MultiChannel` interface yourself.
+
+To do this, you define your class as implementing `MultiInterface`. Then, you
+will be required to an extra method: `getSubInstruments()`.
+
+```java
+public class MyInstrument implements MultiInstrument {
+
+    public List<Instrument> getSubInstruments() {
+        return List.of(...);
+    }
+
+}
+```
+
+For instance, if our instrument had 8 channels, 4 of them SMU channels, 2 of
+them voltmeters, and 2 of them voltage sources:
+
+```java
+public class MyInstrument implements MultiInstrument, Instrument {
+
+    // Hold sub-instruments as properties of the object
+    public final VSource VSU1 = ...;
+    public final VSource VSU2 = ...;
+    public final VMeter  VMU1 = ...;
+    public final VMeter  VMU2 = ...;
+    public final SMU     SMU1 = ...;
+    public final SMU     SMU2 = ...;
+    public final SMU     SMU3 = ...;
+    public final SMU     SMU4 = ...;
+
+    // Return list of all sub-instruments
+    public List<Instrument> getSubInstruments() {
+        List.of(VSU1, VSU2, VMU1, VMU2, SMU1, SMU2, SMU3, SMU4);
+    }
+
+}
+```
+
+This should return a `List` of all `Instrument` objects representing the
+sub-instruments of your instrument. This will then allow for your instrument to
+be programmatically checked for sub-instruments, for instance by `Configurator`
+objects to allow for a user to use one of your instruments sub-instruments for a
+given purpose. Specifically, these methods are used internally by the object to
+allow you to query `MultiInstrument` objects by use of `contains(...)` (or the
+`in` keyword in Kotlin) and to extract sub-instruments by use of `get(...)` (or
+by `[...]` accessors in Kotlin).
+
+For instance, if we had a `MultiInstrument` and were hoping to either use it, or
+one of its sub-instruments as an ammeter (`IMeter`):
+
+**Java**
+
+```java
+MultiInstrument inst = ...;
+
+if (inst instanceof IMeter) {
+
+    /* The instrument itself can be used as an ammeter */
+
+} else if (inst.contains(IMeter.class)) {
+
+    /* The instrument contains at least one ammeter as a sub-instrument */
+
+    // List of all ammeters
+    List<IMeter> meters  = inst.get(IMeter.class);    // List of all ammeter sub-instruments
+    IMeter       ammeter = inst.get(IMeter.class, n); // Returns nth ammeter sub-instrument   
+
+} else {
+
+    /* Cannot use any part of this instrument as an ammeter */
+
+}
+```
+
+**Kotlin**
+
+```kotlin
+val inst: MultiInstrument = ...
+
+if (inst is IMeter) {
+
+    /* The instrument itself can be used as an ammeter */
+
+} else if (IMeter::class in inst) { 
+
+    /* The instrument contains at least one ammeter as a sub-instrument */
+
+    val meters  = inst[IMeter::class]     // List of all ammeter sub-instruments
+    val ammeter = inst[IMeter::class, n]  // Returns nth ammeter sub-instrument
+
+} else {
+
+    /* Cannot use any part of this instrument as an ammeter */
+
+}
+```
+
+If this instrument happened to be of the type we defined above, then the above
+code would find the `SMU` channels in the instrument, as they would be the only
+ones that could be used to perform current measurements (i.e., the only ones
+that could be cast as `IMeter` objects).
 
 ## Exception Types
 
