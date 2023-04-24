@@ -31,9 +31,9 @@ instrument.write("OUTPUT:ENABLED 1");
 The idea then is to extend `VISADevice`, adding methods that use these basic I/O methods to perform pre-defined actions, for instance:
 
 ```java
-  public double getVoltage() throws IOException {
+public double getVoltage() throws IOException {
     return queryDouble("MEASURE:VOLTAGE?");
-  }
+}
 ```
 
 First things first, we need create our class. By extending `VISADevice` you will be required to implement a constructor that passes an `Address` object onto the `super`/parent constructor:
@@ -41,85 +41,307 @@ First things first, we need create our class. By extending `VISADevice` you will
 ```java
 public class MyInstrument extends VISADevice {
 
-  public MyInstrument(Address address) throws IOException {
-    super(address);
-  }
+    public MyInstrument(Address address) throws IOException {
+        super(address);
+    }
 
 }
 ```
 
-Now, often you will find that simply connecting to an instrument is not enough, you also need to configure various communication parameters. If, for example, you can connect to your instrument using serial you will need to specify what the serial parameters are (ie baud rate etc) and you will likely need to specify message terminators etc.
+### Setting Read and Write Terminators
 
-This is done using a set of built-in methods from `VISADevice`. The best idea is to put these configuration calls in the constructor after our `super()` call, so that everything that is done with the object happens after it's already been correctly configured.
+Normally, you will find that simply connecting to an instrument is not enough,
+you also need to configure various communication parameters. For instance, both
+your computer an the instrument you are trying to control require a means of
+known when the other has finished "talking". Over some types of connection there
+are in-built protocols for communicating this, such as the EOI line for GPIB. In
+other situations you will likely need to rely on so-called termination
+characters or "terminators". These are special characters that get added to the
+end of messages to indicate that the message has ended. The two most common are
+the "line-feed" (LF), and "carriage-return" (CR) characters. These are normally
+represented in code as `\n` and `\r` respectively. It is therefore important
+that you read the instruction manual for your instrument to understand what
+termination procedure it requires.
+
+For instance, if your instrument requires all messages sent to and from it to be
+terminated with LF characters, you will need to configure your `VISADevice`
+object to use them in its constructor, like so:
 
 ```java
 public class MyInstrument extends VISADevice {
 
-  public MyInstrument(Address address) throws IOException {
+    public MyInstrument(Address address) throws IOException, DeviceException {
 
-    super(address);
+        super(address);
 
-    // Set serial port parameters
-    setSerialParameters(
-      9600,                     // Baud rate
-      8,                        // Data bits
-      Connection.Parity.NONE,   // Parity check
-      Connection.StopBits.ONE,  // Stop bits
-      Connection.Flow.NONE      // Flow control
-    );
+        // Adds \n to the end of all outgoing messages
+        setWriteTerminator("\n"); 
+        
+        // Tells JISA to look for \n when reading incoming messages
+        setReadTerminator("\n");
 
-    // Automatically append \n to all messages sent since the instrument
-    // expects us to do this to indicate the end of a message
-    setWriteTerminator("\n");
 
-    // Consider \n to mean the end of a response from the instrument
-    setReadTerminator("\n");
-
-    // Remove any "\n" from responses after reading
-    addAutoRemove("\n");
-
-  }
+    }
 
 }
 ```
 
 This is important because if, say, the read termination character was not set correctly then all `read()` and `query()` methods will time-out waiting for a response from the instrument (ie they will assume the instrument is still transmitting its message if they don't see the read termination character).
 
-Below is listed all of these types of methods:
+### Auto-Removing Unwanted Characters
+
+Sometimes, when using line terminators, said terminators can mess with the logic
+of your driver, since said line terminators will still be present in the message
+after it is received. For instance, if your instrument used a full-stop `.` to
+terminate messages, then it could cause issues when trying to parse a response
+into a number. For this reason, `VISADevice` provides the `addAutoRemove(...)`
+method. You can use this method to specify as many different characters and
+phrases as you want to be automatically removed from any received message.
+
+In our previous example, we said that our instrument used a line-feed character
+`\n` to terminate messages. It may also be the case that our instrument
+sometimes adds a carriage-return character as well (`\r`). Therefore, if we want
+to clean said characters from incoming messages so that they do not interfere,
+we can add the following line:
 
 ```java
-// Append this to all messages sent to instrument
-setWriteTerminator(String terminator);
+public class MyInstrument extends VISADevice {
 
-// Sets which character means "end of message" from the instrument
-// read() will keep trying to read data from the instrument until this is found
-// so if this is incorrect then all read() operations will timeout.
-setReadTerminator(String character);
+    public MyInstrument(Address address) throws IOException, DeviceException {
 
-// Same as above, but the character is a numerical ascii code because reasons
-setReadTerminator(long characterCode);
+        super(address);
 
-// Remove all instances of this from messages received (normally used to remove
-// termination characters after the message has been read)
-addAutoRemove(String toRemove);
+        setWriteTerminator("\n"); 
+        setReadTerminator("\n");
 
-// Sets how long JISA should wait for a response before giving up (in milliseconds)
-setTimeout(int milliseconds);
+        addAutoRemove("\n", "\r"); // Auto remove any LF or CR characters
 
-// Sets how many times a read should be automatically re-attempted before giving up
+
+    }
+
+}
+```
+
+This removal is done after the message is received (i.e. after detecting the
+terminator), but before any conversion to `int` or `double` etc is performed.
+
+### I/O Frequency Limits
+
+Some instruments have limits on how frequently they can be written to or read from. If this is the case for your instrument, you can instruct `VISADevice` to limit the rate at which it does this automatically by use of `setIOLimit(...)`:
+
+```java
+setIOLimit(int minMS, boolean read, boolean write);
+```
+
+In this method, `minMS` is the minimum interval between read/writes in
+milliseconds, `read`  should be set to `true` if you want this limit to apply to
+read operations, and `write` should be set to `true` if you want it to apply to
+write operations. For instance, if our example instrument requires a minimum
+interval of 25 ms between all reads and writes, then we can add a
+`setIOLimit(...)` call to our constructor like so:
+
+```java
+public class MyInstrument extends VISADevice {
+
+    public MyInstrument(Address address) throws IOException, DeviceException {
+
+        super(address);
+
+        setWriteTerminator("\n"); 
+        setReadTerminator("\n");
+        addAutoRemove("\n", "\r");
+
+        setIOLimit(25, true, true);
+
+    }
+
+}
+```
+
+### Timeout and Retry Count
+
+To configure how long a `VISADevice` should wait for a properly terminated
+message when requested before giving up (i.e. the "timeout"), you can call
+`setTimeout(...)`:
+
+```java
+setTimeOut(int timeoutMS);
+```
+
+where you must specify the desired timeout in milliseconds. Furthermore, you can
+also specify the number of attempts at reading the `VISADevice` should try
+before finally giving up by use of `setRetryCount(...)` (a value of `n` means
+`n` total attempts):
+
+```java
 setRetryCount(int attempts);
+```
 
-// Sets whether to use the GPIB EOI line (GPIB only, no effect otherwise)
-setEOI(boolean useEOI);
+Therefore, if we wanted our instrument to be connected with a timeout of 500 ms
+and for it to only attempt each read once, we would add:
 
-// Sets which serial parameters to use (Serial only, no effect otherwise)
-setSerialParameters(
-  int baud,
-  int dataBits,
-  Connection.Parity parity,
-  Connection.StopBits stopBits,
-  Connection.Flow flowControl
-)
+```java
+public class MyInstrument extends VISADevice {
+
+    public MyInstrument(Address address) throws IOException, DeviceException {
+
+        super(address);
+
+        setWriteTerminator("\n"); 
+        setReadTerminator("\n");
+        addAutoRemove("\n", "\r");
+        setIOLimit(25, true, true);
+
+        setTimeout(500);
+        setRetryCount(1);
+
+    }
+
+}
+```
+
+### Connection-Type-Specific Configurations
+
+Some types of connection require specific configurations. For instance, serial
+connections require the baud rate etc of the connection to be specified, while
+GPIB connections often require their "End-or-Identify" (EOI) line to be enabled
+or disabled. These sorts of options are accessed through a `Connection` object
+that the `VISADevice` holds on to. To access this object, we call
+`getConnection()`:
+
+```java
+Connection connection = getConnection();
+```
+
+This would allow us to check what kind of connection we have by checking which
+`Connection` class the connection object actually is, by use of the `instanceof`
+operator:
+
+```java
+if (connection instanceof GPIBConnection) {
+    /* it is a GPIB connection */
+}
+
+if (connection instanceof SerialConnection) {
+    /* it is a serial connection */
+}
+```
+
+In theory, we could then cast our connection object to its specific class and
+call its connection-specific configuration methods, for instance to enable EOI
+on a GPIB connection:
+
+```java
+if (connection instanceof GPIBConnection) {
+    ((GPIBConnection) connection).setEOIEnabled(true);
+}
+```
+
+However, this is a bit clumsy. Therefore, `VISADevice` provides the
+`config(...)` method:
+
+```java
+config(ConnectionType.class, con -> {
+    /* code to run if the connection type matches that specified */
+});
+```
+
+which allows you to interact with a (pre-cast) connection object `con` in code
+that is only run if the connection object of the connection matches the
+specified class.
+
+However, it also provides specific config methods to remove the need to specify
+classes, like so:
+
+```java
+configGPIB(con -> {
+    /* code to run if GPIB */
+});
+
+configSerial(con -> {
+    /* code to run if series */
+});
+
+configUSB(con -> {
+    /* code to run if USB */
+});
+
+configTCPIP(con -> {
+    /* code to run if TCP-IP */
+});
+
+configLXI(con -> {
+    /* code to run if LXI/VX-11 */
+});
+```
+
+Within these blocks you can also bring any other previously mentioned
+configuration methods if they should only apply for specific connection types
+too. For instance, if in our example so far, the line terminators and
+io-frequency limit are only needed when communicating over serial, with EOI
+being used when over GPIB to terminate messages, then we could write:
+
+```java
+public class MyInstrument extends VISADevice {
+
+    public MyInstrument(Address address) throws IOException, DeviceException {
+
+        super(address);
+
+        configForGPIB(connection -> {
+            connection.setEOIEnabled(true);
+        });
+
+        configForSerial(connection -> {
+
+            connection.setSerialParameters(9600, 8);
+
+            setWriteTerminator("\n"); 
+            setReadTerminator("\n");
+            setIOLimit(25, true, true);
+
+        });
+
+        addAutoRemove("\n", "\r");
+
+        setTimeout(500);
+        setRetryCount(1);
+
+    }
+
+}
+```
+
+Here's a list of all the connection-type-specific methods:
+
+```java
+configGPIB(gpib -> {
+    gpib.setEOIEnabled(boolean enabled); // Instructs whether to use the EOI line
+});
+
+configSerial(serial -> {
+
+    // Sets the parameters of the serial connection
+    serial.setSerialParameters(
+        int            baudRate, 
+        int            dataBits, 
+        Parity         party, 
+        double         stopBits, 
+        FlowControl... flowControls // Specify as many as needed (vararg)
+    );
+
+    // Same as above but assumes no parity, stopBits = 1.0, and no flow control options
+    serial.setSerialParameters(int baudRate, int dataBits);
+
+});
+
+configTCPIP(tcpip -> {
+
+    // Sets whether the TCP-IP connection should periodically send a "keep alive"
+    // message to ensure the connection doesn't automatically close
+    tcpip.setKeepAliveEnabled(boolean enabled);
+
+});
 ```
 
 ## Write, Read and Query
@@ -163,11 +385,7 @@ public class MyInstrument extends VISADevice {
 
     super(address);
 
-    setSerialParameters(...);
-
-    setWriteTerminator("\n");
-    setReadTerminator("\n");
-    addAutoRemove("\n");
+    /* configuration methods from before go here */
 
     String idn = query("*IDN?");
 
@@ -215,9 +433,9 @@ When you have chosen the most appropriate interface(s) you should then make your
 ```java
 public class MyInstrument extends VISADevice implements DCPower {
 
-  public MyInstrument(Address address) throws IOException, DeviceException {
-    ...
-  }
+    public MyInstrument(Address address) throws IOException, DeviceException {
+        ...
+    }
 
 }
 ```
@@ -227,44 +445,44 @@ This will then require you to implement the standard `DCPower` methods. If you a
 ```java
 public class MyInstrument extends VISADevice implements DCPower {
 
-  public MyInstrument(Address address) throws IOException, DeviceException {
+    public MyInstrument(Address address) throws IOException, DeviceException {
     ...
-  }
+    }
 
-  @Override
-  public void turnOn() throws IOException {
+    @Override
+    public void turnOn() throws IOException {
 
-  }
+    }
 
-  @Override
-  public void turnOff() throws IOException {
+    @Override
+    public void turnOff() throws IOException {
 
-  }
+    }
 
-  @Override
-  public boolean isOn() throws IOException {
-    return false;
-  }
+    @Override
+    public boolean isOn() throws IOException {
+        return false;
+    }
 
-  @Override
-  public void setVoltage(double voltage) throws IOException {
+    @Override
+    public void setVoltage(double voltage) throws IOException {
 
-  }
+    }
 
-  @Override
-  public void setCurrent(double current) throws IOException {
+    @Override
+    public void setCurrent(double current) throws IOException {
 
-  }
+    }
 
-  @Override
-  public double getVoltage() throws IOException {
-    return 0;
-  }
+    @Override
+    public double getVoltage() throws IOException {
+        return 0;
+    }
 
-  @Override
-  public double getCurrent() throws IOException {
-    return 0;
-  }
+    @Override
+    public double getCurrent() throws IOException {
+        return 0;
+    }
 
 }
 ```
@@ -276,20 +494,20 @@ Generally, your driver should only every throw either an `IOException` or a `Dev
 ```java
 public boolean isOn() throws IOException {
 
-  int response = queryInt("OUTPUT:ENABLED?");
+    int response = queryInt("OUTPUT:ENABLED?");
 
-  switch (response) {
+    switch (response) {
 
-    case 0:
-      return false;
+        case 0:
+            return false;
 
-    case 1:
-      return true;
+        case 1:
+            return true;
 
-    default:
-      throw new IOException("Invalid response from instrument.");
+        default:
+            throw new IOException("Invalid response from instrument.");
 
-  }
+    }
 
 }
 ```
@@ -299,11 +517,11 @@ You should throw a `DeviceException` if the user has tried to perform an action 
 ```java
 public void setVoltage(double voltage) throws IOException, DeviceException {
 
-  if (!Util.isBetween(voltage, -100, +100)) {
-    throw new DeviceException("Voltage values must be between -100 and +100 Volts");
-  }
+    if (!Util.isBetween(voltage, -100, +100)) {
+        throw new DeviceException("Voltage values must be between -100 and +100 Volts");
+    }
 
-  write("SOURCE:VOLTAGE %e", voltage);
+    write("SOURCE:VOLTAGE %e", voltage);
 
 }
 ```
@@ -316,91 +534,108 @@ public void setVoltage(double voltage) throws IOException, DeviceException {
  */
 public class IB12345 extends VISADevice implements DCPower {
 
-  public IB12345(Address address) throws IOException {
+    public IB12345(Address address) throws IOException, DeviceException {
 
-    super(address);
+        super(address);
 
-    setSerialParameters(
-      9600,                     // Baud rate
-      8,                        // Data bits
-      Connection.Parity.NONE,   // Parity check
-      Connection.StopBits.ONE,  // Stop bits
-      Connection.Flow.NONE      // Flow control
-    );
+        // Config options for when connection is over serial
+        configSerial(serial -> {
 
-    setWriteTerminator("\n");
-    setReadTerminator("\n");
-    addAutoRemove("\n");
+            serial.setSerialParameters(9600, 8);
+            setWriteTerminator("\n");
+            setReadTerminator("\n");
+            setIOLimit(25, true, true);
 
-    String idn = query("*IDN?");
+        });
 
-    if (!idn.contains("Instrumentblurg Model 12345")) {
-      throw new DeviceException("This is not a model 12345!");
-    }
+        // Config options for when connection is over GPIB
+        configGPIB(gpib -> {
 
-  }
+            gpib.setEOIEnabled(true);
+            setIOLimit(10, true, true);
 
-  @Override
-  public void turnOn() throws IOException {
-    write("OUTPUT:ENABLED 1");
-  }
+        });
 
-  @Override
-  public void turnOff() throws IOException {
-    write("OUTPUT:ENABLED 0");
-  }
+        // Config options for when connection is over TCPIP
+        configTCPIP(tcpip -> {
 
-  @Override
-  public boolean isOn() throws IOException {
+            tcpip.setKeepAlive(true);
+            setWriteTerminator("\n");
+            setReadTerminator("\n");
 
-    int response = queryInt("OUTPUT:ENABLED?");
+        });
 
-    switch (response) {
+        addAutoRemove("\n", "\r");
 
-      case 0:
-        return false;
+        String idn = query("*IDN?");
 
-      case 1:
-        return true;
-
-      default:
-        throw new IOException("Invalid response from IB12345.");
+        if (!idn.contains("Instrumentblurg Model 12345")) {
+            throw new DeviceException("This is not a model 12345!");
+        }
 
     }
 
-  }
-
-  @Override
-  public void setVoltage(double voltage) throws IOException, DeviceExeption {
-
-    if (!Util.isBetween(voltage, -100, +100)) {
-      throw new DeviceException("Voltage values must be between -/+100 V");
+    @Override
+    public void turnOn() throws IOException {
+        write("OUTPUT:ENABLED 1");
     }
 
-    write("SOURCE:VOLTAGE %e", voltage);
-
-  }
-
-  @Override
-  public void setCurrent(double current) throws IOException, DeviceExeption {
-
-    if (!Util.isBetween(current, -1, +1)) {
-      throw new DeviceException("Current values must be between -/+1 A");
+    @Override
+    public void turnOff() throws IOException {
+        write("OUTPUT:ENABLED 0");
     }
 
-    write("SOURCE:CURRENT %e", current);
+    @Override
+    public boolean isOn() throws IOException {
 
-  }
+        int response = queryInt("OUTPUT:ENABLED?");
 
-  @Override
-  public double getVoltage() throws IOException {
-    return queryDouble("MEASURE:VOLTAGE?");
-  }
+        switch (response) {
 
-  @Override
-  public double getCurrent() throws IOException {
-    return queryDouble("MEASURE:CURRENT?");
-  }
+            case 0:
+                return false;
+
+            case 1:
+                return true;
+
+            default:
+                throw new IOException("Invalid response from IB12345.");
+
+        }
+
+    }
+
+    @Override
+    public void setVoltage(double voltage) throws IOException, DeviceExeption {
+
+        if (!Util.isBetween(voltage, -100, +100)) {
+            throw new DeviceException("Voltage values must be between -/+100 V");
+        }
+
+        write("SOURCE:VOLTAGE %e", voltage);
+
+    }
+
+    @Override
+    public void setCurrent(double current) throws IOException, DeviceExeption {
+
+        if (!Util.isBetween(current, -1, +1)) {
+            throw new DeviceException("Current values must be between -/+1 A");
+        }
+
+        write("SOURCE:CURRENT %e", current);
+
+    }
+
+    @Override
+    public double getVoltage() throws IOException {
+        return queryDouble("MEASURE:VOLTAGE?");
+    }
+
+    @Override
+    public double getCurrent() throws IOException {
+        return queryDouble("MEASURE:CURRENT?");
+    }
 
 }
 ```
