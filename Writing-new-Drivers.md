@@ -550,7 +550,7 @@ public class MyInstrument implements MultiInstrument, Instrument {
 
     // Return list of all sub-instruments
     public List<Instrument> getSubInstruments() {
-        List.of(VSU1, VSU2, VMU1, VMU2, SMU1, SMU2, SMU3, SMU4);
+        return List.of(VSU1, VSU2, VMU1, VMU2, SMU1, SMU2, SMU3, SMU4);
     }
 
 }
