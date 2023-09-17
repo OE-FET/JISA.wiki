@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/heK1lyu.png"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/OE-FET/JISA/master/logo-no-text.svg"/></p>
 
 # JISA Wiki
 Welcome to the wiki for `JISA`!
