@@ -3,7 +3,7 @@
 # JISA Wiki
 Welcome to the wiki for `JISA`!
 
-`JISA` is a library written in Java, intended to be used as a means of creating experimental control systems for common laboratory instrumentation. Whilst it is written in Java, it can be used in any language that can run on the JVM (which is just about anything). For example:
+`JISA` is a library written in Java, intended to be used as a means of creating experimental control systems for common laboratory instrumentation. Whilst it is written in Java, it can be used in any language that can run on or use the JVM (which is just about anything). For example:
 
 Language|How
 --------|---
