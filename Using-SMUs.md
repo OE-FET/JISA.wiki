@@ -477,8 +477,8 @@ def main():
   smu = K2612B(TCPIPAddress("192.168.0.2"))
 
   # Get both channels from it
-  channelA = smu.get[SMU, 0]
-  channelB = smu.get[SMU, 1]
+  channelA = smu.get(SMU, 0)
+  channelB = smu.get(SMU, 1)
 
   # Set them both to source 0 volts and amps respectively
   channelA.setVoltage(0.0)
