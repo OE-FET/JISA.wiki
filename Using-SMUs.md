@@ -374,11 +374,11 @@ public class Main {
   public static void main(String[] args) throws Exception {
 
     // Connect to the SMU
-    K2600B smu = new K2612B(new TCPIPAddress("192.168.0.2"));
+    K2612B keithley = new K2612B(new TCPIPAddress("192.168.0.2"));
 
     // Get both channels from it
-    SMU channelA = smu.get(SMU.class, 0);
-    SMU channelB = smu.get(SMU.class, 1);
+    SMU channelA = keithley.get(SMU.class, 0);
+    SMU channelB = keithley.get(SMU.class, 1);
 
     // Set them both to source 0 volts and amps respectively
     channelA.setVoltage(0.0);
@@ -425,11 +425,11 @@ public class Main {
 fun main() {
 
   // Connect to the SMU
-  val smu = K2612B(TCPIPAddress("192.168.0.2"))
+  val keithley = K2612B(TCPIPAddress("192.168.0.2"))
 
   // Get both channels from it
-  val channelA = smu[SMU::class, 0]
-  val channelB = smu[SMU::class, 1]
+  val channelA = keithley[SMU::class, 0]
+  val channelB = keithley[SMU::class, 1]
 
   // Set them both to source 0 volts and amps respectively
   channelA.voltage = 0.0
@@ -474,11 +474,11 @@ fun main() {
 def main():
 
   # Connect to the SMU
-  smu = K2612B(TCPIPAddress("192.168.0.2"))
+  keithley = K2612B(TCPIPAddress("192.168.0.2"))
 
   # Get both channels from it
-  channelA = smu.get(SMU, 0)
-  channelB = smu.get(SMU, 1)
+  channelA = keithley.get(SMU, 0)
+  channelB = keithley.get(SMU, 1)
 
   # Set them both to source 0 volts and amps respectively
   channelA.setVoltage(0.0)
