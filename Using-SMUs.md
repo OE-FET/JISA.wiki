@@ -364,7 +364,7 @@ This will configure the SMU accordingly and return itself as a `VMeter` or `IMet
 
 ## Example
 
-In this example, we want to sweep voltage on channel A of a Keithley 2600B series SMU (which has two channels). At each step we want to record the current being supplied by channel A and the voltage picked up by channel B.
+In this example, we want to sweep voltage on channel A of a Keithley K2612B SMU (which has two channels). At each step we want to record the current being supplied by channel A and the voltage picked up by channel B.
 
 ### Java
 
@@ -374,11 +374,11 @@ public class Main {
   public static void main(String[] args) throws Exception {
 
     // Connect to the SMU
-    K2600B smu = new K2600B(new TCPIPAddress("192.168.0.2"));
+    K2600B smu = new K2612B(new TCPIPAddress("192.168.0.2"));
 
     // Get both channels from it
-    SMU channelA = smu.getChannel(0);
-    SMU channelB = smu.getChannel(1);
+    SMU channelA = smu.get(SMU.class, 0);
+    SMU channelB = smu.get(SMU.class, 1);
 
     // Set them both to source 0 volts and amps respectively
     channelA.setVoltage(0.0);
@@ -425,11 +425,11 @@ public class Main {
 fun main() {
 
   // Connect to the SMU
-  val smu = K2600B(TCPIPAddress("192.168.0.2"))
+  val smu = K2612B(TCPIPAddress("192.168.0.2"))
 
   // Get both channels from it
-  val channelA = smu.getChannel(0)
-  val channelB = smu.getChannel(1)
+  val channelA = smu[SMU::class, 0]
+  val channelB = smu[SMU::class, 1]
 
   // Set them both to source 0 volts and amps respectively
   channelA.voltage = 0.0
@@ -474,11 +474,11 @@ fun main() {
 def main():
 
   # Connect to the SMU
-  smu = K2600B(TCPIPAddress("192.168.0.2"))
+  smu = K2612B(TCPIPAddress("192.168.0.2"))
 
   # Get both channels from it
-  channelA = smu.getChannel(0)
-  channelB = smu.getChannel(1)
+  channelA = smu.get[SMU, 0]
+  channelB = smu.get[SMU, 1]
 
   # Set them both to source 0 volts and amps respectively
   channelA.setVoltage(0.0)
