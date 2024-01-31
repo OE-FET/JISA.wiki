@@ -99,27 +99,27 @@ current = smu.getCurrent()
 
 ## Multiple Channels
 
-If the SMU you are using has multiple channels, you can extract each channel out as its own `SMU` object by use of `getChannel(...)` like so:
+If the SMU you are using has multiple channels, you can extract each channel out as its own `SMU` object by use of `getSMUChannel(...)` like so:
 
 **Java**
 
 ```java
-SMU channelA = smu.getChannel(0);
-SMU channelB = smu.getChannel(1);
+SMU channelA = smu.getSMUChannel(0);
+SMU channelB = smu.getSMUChannel(1);
 ```
 
 **Kotlin**
 
 ```kotlin
-val channelA = smu.getChannel(0)
-val channelB = smu.getChannel(1)
+val channelA = smu.getSMUChannel(0)
+val channelB = smu.getSMUChannel(1)
 ```
 
 **Python**
 
 ```python
-channelA = smu.getChannel(0)
-channelB = smu.getChannel(1)
+channelA = smu.getSMUChannel(0)
+channelB = smu.getSMUChannel(1)
 ```
 
 You can now use all the standard SMU methods on these individual SMU objects to control their respective channel as if they were separate SMUs.
