@@ -165,8 +165,8 @@ To represent this, `JISA` uses `Address` objects. For each type of connection th
 | _Example_        | `ModbusAddress("COM3", 12)`             | COM Port 3, Unit 12       |
 | _Example_        | `ModbusAddress("/dev/ttyS3", 12)`       | tty Port 3, Unit 12       |
 | [](<>)           | [](<>)                                  | [](<>)                    |
-| **VISA ID**      | `Address::parse(visaString)`            | Convert from VISA address |
-| _Example_        | `Address::parse("GPIB0::12::INSTR")`    | GPIB board 0, address 12  |
+| **VISA ID**      | `Address.parse(visaString)`             | Convert from VISA address |
+| _Example_        | `Address.parse("GPIB0::12::INSTR")`     | GPIB board 0, address 12  |
 
 ## Basic Instrument Functionality
 
