@@ -402,7 +402,7 @@ SMU   channelA = mcsmu.getChannel(0);
 SMU   channelB = mcsmu.getChannel(1);
 ```
 
-This is a generalised concept. For instance, it also applies to `PIC` and `TC`
+This is a generalised concept. For instance, it also applies to `PID` and `TC`
 instruments, which contain sub-instruments representing their individual inputs
 (thermometers), outputs (heaters), and loops.
 
