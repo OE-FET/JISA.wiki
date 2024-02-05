@@ -200,7 +200,7 @@ try {
 } catch (Exception e) {
 
   // If it fails, show an error message and exit
-  GUI.errorAlert("Connection Error", e.getMessage());
+  GUI.showException(e);
   System.exit(1);
 
 }
@@ -217,8 +217,8 @@ try {
 
 } catch (e: Exception) {
 
-  GUI.errorAlert("Connection Error", e.message);
-  exitProcess(1);
+  GUI.showException(e)
+  exitProcess(1)
 
 }
 ```
@@ -230,7 +230,7 @@ try:
   keithley = K2450(GPIBAddress(0, 20))
 
 except Exception as e:
-  GUI.errorAlert("Connection Error", e.getMessage())
+  GUI.showException(e)
   quit()
 ```
 
