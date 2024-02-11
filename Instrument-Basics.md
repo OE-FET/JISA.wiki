@@ -286,12 +286,12 @@ SMU smu2 = new K236(new GPIBAddress(20));
 doMeasurement(smu1, smu2);
 ```
 
-or if we wanted to run it using the two channels on a Keithley 2600B instead (more on this in the next section):
+or if we wanted to run it using the two channels on a Keithley K2612B instead (more on this in the next section):
 
 ```java
-MCMSU smu  = new K2600B(new TCPIPAddress("192.168.0.5"));
-SMU   smu1 = smu.getChannel(0);
-SMU   smu2 = smu.getChannel(1);
+MCMSU smu  = new K2612B(new TCPIPAddress("192.168.0.5"));
+SMU   smu1 = smu.getSMU(0);
+SMU   smu2 = smu.getSMU(1);
 
 doMeasurement(smu1, smu2);
 ```
