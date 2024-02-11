@@ -1,3 +1,6 @@
+
+<p align="center"><img src="pid.svg"/></p>
+
 <!-- omit in toc -->
 # PID and Temperature Controllers
 
