@@ -2,7 +2,7 @@
 <p align="center"><img src="smu1.svg"/></p>
 
 # Using SMUs
-The standard functionality of SMUs in `JISA` is defined by the `SMU` interface. That is, every make/model of SMU in `JISA` (like `K2450`, `K2600B` etc) is considered to be an `SMU` with a standard set of functions that you can use on it.
+The standard functionality of SMUs in `JISA` is defined by the `SMU` interface. That is, every make/model of SMU in `JISA` (like `K2450`, `K2612B` etc) is considered to be an `SMU` with a standard set of functions that you can use on it.
 
 This page serves to give a guide on what these are and how best to use them.
 
