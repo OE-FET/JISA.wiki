@@ -104,8 +104,8 @@ If the SMU you are using has multiple channels, you can extract each channel out
 **Java**
 
 ```java
-SMU channelA = smu.getSMUChannel(0);
-SMU channelB = smu.getSMUChannel(1);
+SMU channelA = smu.getSMU(0);
+SMU channelB = smu.getSMU(1);
 ```
 
 **Kotlin**
