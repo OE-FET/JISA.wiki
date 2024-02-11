@@ -111,15 +111,15 @@ SMU channelB = smu.getSMUChannel(1);
 **Kotlin**
 
 ```kotlin
-val channelA = smu.getSMUChannel(0)
-val channelB = smu.getSMUChannel(1)
+val channelA = smu.getSMU(0)
+val channelB = smu.getSMU(1)
 ```
 
 **Python**
 
 ```python
-channelA = smu.getSMUChannel(0)
-channelB = smu.getSMUChannel(1)
+channelA = smu.getSMU(0)
+channelB = smu.getSMU(1)
 ```
 
 You can now use all the standard SMU methods on these individual SMU objects to control their respective channel as if they were separate SMUs.
