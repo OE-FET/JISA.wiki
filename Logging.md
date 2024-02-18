@@ -4,8 +4,6 @@ Often you will want to create some sort of logging feature for your experiment. 
 ### Contents
 1. [Streaming Results](#streaming-results)
 2. [Repeated Tasks](#repeated-tasks)
-3. [Plot Limits](#plot-limits)
-4. [Full Example with GUI](#full-example-with-gui)
 
 ## Streaming Results
 <p align="right"><a href="#logging">Top ↑</a></p>
