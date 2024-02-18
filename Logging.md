@@ -13,7 +13,6 @@ The first problem you might imagine when taking a large number of data-points is
 Using a `ResultStream` is easy as it is almost identical to a `ResultList`, the only difference is you need to specify where to save the file when you create it:
 
 ***
-***
 
 **Java**
 
@@ -35,7 +34,6 @@ stream = ResultStream("file.csv", TIME, TEMP, HEAT)
 ```
 
 ***
-***
 
 Now you will only be limited by how much space you have on your hard-drive, which is likely to be vastly more than you have available in RAM.
 
@@ -54,7 +52,6 @@ To take a measurement periodically, what we essentially want is a piece of code 
 
 To create an `RTask` you do the following:
 
-***
 ***
 
 **Java**
@@ -87,7 +84,6 @@ def onTask(t: RTask):
 task = RTask(interval, onTask)
 ```
 
-***
 ***
 
 where `interval` is the interval in milliseconds.
@@ -123,7 +119,6 @@ the `t` argument provided (i.e., in our above examples, `t` is of type `RTask`).
 
 Now let's look at a complete example:
 
-***
 ***
 
 **Java**
@@ -241,7 +236,6 @@ def stopLog():
     logger.stop()
 ```
 
-***
 ***
 
 In the above example, when `Main.startLog()` is called, the code inside the `RTask` will be run every 5 seconds (5000 milliseconds). Each time this happens we log the temperature (`tc.getTemperature()`) and heater power (`tc.getHeaterPower()`) being reported by the temperature controller `tc` along with the number of seconds since the log was started by use of `logger.getSecFromStart()`.
