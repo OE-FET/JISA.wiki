@@ -14,21 +14,40 @@ The first problem you might imagine when taking a large number of data-points is
 
 Using a `ResultStream` is easy as it is almost identical to a `ResultList`, the only difference is you need to specify where to save the file when you create it:
 
+***
+***
+
 **Java**
+
 ```java
-ResultTable stream = new ResultStream("file.csv", "Time", "Temperature", "Heater");
+Column<Double> TIME   = Column.ofDoubles("Time", "s");
+Column<Double> TEMP   = Column.ofDoubles("Temperature", "K");
+Column<Double> HEAT   = Column.ofDoubles("Heater", "%");
+ResultTable    stream = new ResultStream("file.csv", TIME, TEMP, HEAT);
 ```
+
+***
+
 **Python**
 ```python
-stream = ResultStream("file.csv", ["Time", "Temperature", "Heater"])
+TIME   = Column.ofDoubles("Time", "s")
+TEMP   = Column.ofDoubles("Temperature", "K")
+HEAT   = Column.ofDoubles("Heater", "%")
+stream = ResultStream("file.csv", TIME, TEMP, HEAT)
 ```
+
+***
+***
+
 Now you will only be limited by how much space you have on your hard-drive, which is likely to be vastly more than you have available in RAM.
 
 When you are finished making additions and changes to the `ResultStream` you can release any resources it's holding open (ie the file) by using:
+
 ```java
-stream.finalise();
+stream.close();
 ```
-Calling `finalise()` on a `ResultTable` object causes it to become read-only and cannot be undone.
+
+Calling `close()` on a `ResultStream` object causes it to become read-only and cannot be undone.
 
 ## Repeated Tasks
 <p align="right"><a href="#logging">Top ↑</a></p>
@@ -36,54 +55,108 @@ Calling `finalise()` on a `ResultTable` object causes it to become read-only and
 To take a measurement periodically, what we essentially want is a piece of code to be run periodically independently of the rest of the code. To achieve this, `JISA` provides the `RTask` class. `RTask` works very similarly to `Thread` in that you provide it code to run and then start it, but differs in the fact that you also need to specify how often you want it to run.
 
 To create an `RTask` you do the following:
+
+***
+***
+
+**Java**
+
 ```java
-RTask task = new RTask(interval, () -> {
+RTask task = new RTask(interval, t -> {
     // Code to run periodically goes here
 });
 ```
-where `interval` is the interval in milli-seconds. After creating the `RTask` you can set it going by use of:
+
+***
+
+**Kotlin**
+
+```kotlin
+val task = RTask(interval) { t -> 
+    // Code to run periodically goes here
+}
+```
+
+***
+
+**Python**
+
+```python
+def onTask(t: RTask):
+    # Code to run periodically goes here
+    ...
+
+task = RTask(interval, onTask)
+```
+
+***
+***
+
+where `interval` is the interval in milliseconds.
+
+After creating the `RTask` you can set it going by use of:
+
 ```java
 task.start();
 ```
-or stop it with:
+
+and stop it with:
+
 ```java
 task.stop();
 ```
+
 You can check whether it is currently running or not:
+
 ```java
 boolean running = task.isRunning();
 ```
+
 and get how much time has passed since it was started in milliseconds or seconds:
+
 ```java
+int    count        = task.getCount();
 long   milliSeconds = task.getMSecFromStart();
 double seconds      = task.getSecFromStart();
 ```
 
+These are all also available from inside the repeating task lambda itself via
+the `t` argument provided (i.e., in our above examples, `t` is of type `RTask`).
+
 Now let's look at a complete example:
+
+***
+***
+
+**Java**
+
 ```java
 public class Main {
 
-    private static TController  tc;
-    private static ResultStream stream;
-    private static RTask        logger;
+    private final static Column<Double> TIME = Column.ofDoubles("Time", "s");
+    private final static Column<Double> TEMP = Column.ofDoubles("Temperature", "K");
+    private final static Column<Double> HEAT = Column.ofDoubles("Heater", "%");
+
+    private static RTask logger;
 
     public static void main(String[] args) throws Exception {
 
         // Connect to temperature controller
-        tc     = new ITC503(new GPIBAddress(0, 20));
+        TC        tc     = new ITC503(new GPIBAddress(0, 20));
+        TC.TMeter sensor = tc.getThermometers().get(0);
+        TC.Heater heater = tc.getHeaters().get(0);
 
-        // Create log
-        stream = new ResultStream("log.csv", "Time", "Temperature", "Heater");
-        stream.setUnits("s", "K", "%");
+        // Create results storage
+        stream = new ResultStream("file.csv", TIME, TEMP, HEAT);
 
         // Create the repeat-task, but don't start it yet
-        logger = new RTask(5000, () -> {
+        logger = new RTask(5000, t -> {
 
-            stream.addData(
-                logger.getSecFromStart(),
-                tc.getTemperature(),
-                tc.getHeaterPower()
-            );
+            stream.addRow(row -> {
+                row.set(TIME, t.getSecFromStart());
+                row.set(TEMP, sensor.getTemperature());
+                row.set(HEAT, heater.getPower());
+            });
 
         });
 
@@ -99,160 +172,78 @@ public class Main {
 
 }
 ```
-In the above example, when `Main.startLog()` is called, the code inside the `RTask` will be run every 5 seconds (5000 milliseconds). Each time this happens we log the temperature (`tc.getTemperature()`) and heater power (`tc.getHeaterPower()`) being reported by the temperature controller `tc` along with the number of seconds since the log was started by use of `logger.getSecFromStart()`.
 
-## Plot Limits
-<p align="right"><a href="#logging">Top ↑</a></p>
+***
 
-As discussed on the [Plots](./Plots#working-with-large-data-sets) page, you can set a plot `Series` to limit the number of data-points it displays on-screen (and thus holds in memory). You can get it to do this by either:
-* Intelligently reduce the number of points to a given value when exceeding a given count whilst retaining shape
-* Removing points that are further away from the greatest point than a given range
-or a combination of both.
+**Kotlin**
 
-```java
-Series data = ...;
+```kotlin
+val TIME = Column.ofDoubles("Time", "s");
+val TEMP = Column.ofDoubles("Temperature", "K");
+val HEAT = Column.ofDoubles("Heater", "%");
 
-// Reduce to 40points every time we hit 80 points or more
-data.setAutoReduction(40, 80)
+val stream = ResultStream("file.csv", TIME, TEMP, HEAT);
+val tc     = ITC503(new GPIBAddress(0, 20))
+val sensor = loop.thermometers[0]
+val heater = loop.heaters[0]
 
-// Remove points that are 50.0 away on the x-axis from the
-// greatest x-value
-data.setXAutoRemove(50.0);
-```
+val logger = RTask(5000) { t -> 
 
-![](https://i.imgur.com/6UvXhgp.png)
-
-## Full Example with GUI
-<p align="right"><a href="#logging">Top ↑</a></p>
-
-Now, using what we've covered, let's create a full example of a temperature logger using GUI components.
-
-**Java**
-```java
-public class Main extends GUI {
-
-    private static TController  tc;
-    private static ResultStream stream;
-    private static RTask        logger;
-
-    public static void main(String[] args) throws Exception {
-
-        // Connect to temperature controller
-        tc     = new ITC503(new GPIBAddress(0, 20));
-
-        // Create log
-        stream = new ResultStream("log.csv", "Time", "Temperature", "Heater");
-        stream.setUnits("s", "K", "%");
-
-        // Create the repeat-task, but don't start it yet
-        logger = new RTask(5000, () -> {
-
-            stream.addData(
-                logger.getSecFromStart(),
-                tc.getTemperature(),
-                tc.getHeaterPower()
-            );
-
-        });
-
-        // Create plots
-        Plot tempPlot = new Plot("Temperature", "Time [s]", "Temperature [K]");
-        Plot heatPlot = new Plot("Heater", "Time [s]", "Heater [%]");
-
-        Series tSeries = tempPlot.watchList(stream, 0, 1, "Data", Color.RED);
-        Series hSeries = heatPlot.watchList(stream, 0, 2, "Data", Color.RED);
-
-        // Put plots in grid
-        Grid grid     = new Grid("Log", tempPlot, heatPlot);
-
-        // Set range to 24 hours for both, hide markers
-        tSeries.setXAutoRemove(24 * 60 * 60);
-        hSeries.setXAutoRemove(24 * 60 * 60);
-        tSeries.showMarkers(false);
-        hSeries.showMarkers(false);
-
-        // Add toolbar buttons to start and stop the logger
-        grid.addToolbarButton("Start", Main::startLog);
-        grid.addToolbarButton("Stop", Main::stopLog);
-
-        // Show the grid
-        grid.show();
-
-    }
-
-    public static void startLog() {
-        // Clear the log before starting
-        stream.clear();
-        logger.start();
-    }
-
-    public static void stopLog() {
-        logger.stop();
+    stream.addRow {
+        row[TIME] = t.secFromStart
+        row[TEMP] = sensor.temperature
+        row[HEAT] = heater.power
     }
 
 }
+
+fun startLog() {
+    logger.start();
+}
+
+fun stopLog() {
+    logger.stop();
+}
+
+fun main() {
+    ...
+}
 ```
+
+***
+
 **Python**
-```python
-tc     = None;
-stream = None;
-logger = None;
 
-def doLog():
-    stream.addData([
-        logger.getSecFromStart(),
-        tc.getTemperature(),
-        tc.getHeaterPower()
-    ])
+```python
+TIME = Column.ofDoubles("Time", "s");
+TEMP = Column.ofDoubles("Temperature", "K");
+HEAT = Column.ofDoubles("Heater", "%");
+
+stream = ResultStream("file.csv", TIME, TEMP, HEAT);
+tc     = ITC503(new GPIBAddress(0, 20))
+sensor = loop.getThermometers()[0]
+heater = loop.getHeaters()[0]
+
+def log(t: RTask):
+
+    stream.mapRow({
+        TIME: t.getSecFromStart()
+        TEMP: sensor.getTemperature()
+        HEAT: heater.getPower()
+    })
+
+
+logger = RTask(5000, log)
 
 def startLog():
     logger.start()
 
+
 def stopLog():
     logger.stop()
-
-def main():
-    
-    global tc
-    global stream
-    global logger
-
-    GUI.startGUI()
-
-    tc     = ITC503(GPIBAddress(0,20))
-    stream = ResultStream("log.csv", ["Time", "Temperature", "Heater"])
-    stream.setUnits(["s", "K", "%"])
-    logger = RTask(5000, doLog)
-
-    tempPlot = Plot("Temperature", "Time [s]", "Temperature [K]")
-    heatPlot = Plot("Heater", "Time [s]", "Heater [%]")
-
-    tSeries = tempPlot.watchList(stream, 0, 1, "Data", Color.RED)
-    hSeries = heatPlot.watchList(stream, 0, 2, "Data", Color.RED)
-
-    # Put plots in grid
-    grid     = Grid("Log", [tempPlot, heatPlot])
-
-    # Set range to 24 hours for both, hide markers
-    tSeries.setXAutoRemove(24 * 60 * 60)
-    hSeries.setXAutoRemove(24 * 60 * 60)
-    tSeries.showMarkers(False)
-    hSeries.showMarkers(False)
-
-    # Add toolbar buttons to start and stop the logger
-    grid.addToolbarButton("Start", startLog)
-    grid.addToolbarButton("Stop", stopLog)
-
-    # Show the grid
-    grid.setExitOnClose(True)
-    grid.show()
-
-main()
 ```
-This will result in a GUI that looks like this:
 
-[![](https://i.imgur.com/OnoFHts.png)](https://i.imgur.com/OnoFHts.png)
+***
+***
 
-After clicking "Start":
-
-[![](https://i.imgur.com/Mfe96EP.png)](https://i.imgur.com/Mfe96EP.png)
+In the above example, when `Main.startLog()` is called, the code inside the `RTask` will be run every 5 seconds (5000 milliseconds). Each time this happens we log the temperature (`tc.getTemperature()`) and heater power (`tc.getHeaterPower()`) being reported by the temperature controller `tc` along with the number of seconds since the log was started by use of `logger.getSecFromStart()`.
