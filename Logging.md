@@ -220,8 +220,8 @@ heater = loop.getHeaters()[0]
 def log(t: RTask):
 
     stream.mapRow({
-        TIME: t.getSecFromStart()
-        TEMP: sensor.getTemperature()
+        TIME: t.getSecFromStart(),
+        TEMP: sensor.getTemperature(),
         HEAT: heater.getPower()
     })
 
