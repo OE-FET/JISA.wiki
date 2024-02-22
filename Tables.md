@@ -296,8 +296,8 @@ def main():
     P = Column.ofDoubles("Power", "W")
     R = Column.ofDoubles("Resistance", "Ohm")
 
-    results = new ResultList(V, I, P, R)
-    table   = new Table("Results", results)
+    results = ResultList(V, I, P, R)
+    table   = Table("Results", results)
 
     table.setExitOnClose(True)
     table.show()
