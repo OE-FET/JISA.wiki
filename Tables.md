@@ -6,9 +6,12 @@ One of the most obvious ways to display data is in the form of a table. `JISA` p
 
 ### Contents
 
-1. [Creating a Table](#creating-a-table)
-2. [Adding Data to a Table](#adding-data-to-a-table)
-3. [Full Example](#full-example)
+- [Creating a Table](#creating-a-table)
+- [Adding Data to a Table](#adding-data-to-a-table)
+- [Full Example](#full-example)
+  - [Java](#java)
+  - [Kotlin](#kotlin)
+  - [Python](#python)
 
 ## Creating a Table
 
@@ -53,32 +56,40 @@ this is because the table has no contents
 The `Table` element is designed to display the contents of a `ResultTable` object. Thus, after creating a table you can make it show this data by use of:
 
 ``` java
-ResultTable results = new ResultList("Voltage", "Current");
+ResultTable results = new ResultList(...);
 table.watchList(results);
 ```
 
 or by specifying the `ResultTable` upon instantiation like so:
 
+***
+
 **Java**
 
 ``` java
-ResultTable results = new ResultList("Voltage", "Current");
+ResultTable results = new ResultList(...);
 Table       table   = new Table("Title", results);
 ```
+
+***
 
 **Kotlin**
 
 ```kotlin
-val results = ResultList("Voltage", "Current")
+val results = ResultList(...)
 val table   = Table("Title", results)
 ```
+
+***
 
 **Python**
 
 ```kotlin
-results = ResultList("Voltage", "Current")
+results = ResultList(...)
 table   = Table("Title", results)
 ```
+
+***
 
 this will result in the table's columns now being visible:
 
@@ -87,6 +98,8 @@ this will result in the table's columns now being visible:
 Now the `Table` will show the live contents of the `ResultTable` object, automatically updating every time new data is added.
 
 For example:
+
+***
 
 **Java**
 
@@ -100,6 +113,8 @@ for (double x : Range.linear(0, 10)) {
     tData.addData(x, 10.0*x);
 }
 ```
+
+***
 
 **Kotlin**
 
@@ -115,6 +130,8 @@ for (x in Range.linear(0, 10)) {
 
 ```
 
+***
+
 **Python**
 
 ``` python
@@ -128,6 +145,8 @@ for x in Range.linear(0, 10):
 
 ```
 
+***
+
 will result in:
 
 <p align="center"><img src="https://i.imgur.com/cSMGMan.png"/></p>
@@ -136,49 +155,51 @@ will result in:
 
 <p align="right"><a href="#tables">Top ↑</a></p>
 
-**Java**
+### Java
 
 ``` java
 import jisa.gui.GUI;
 import jisa.gui.Table;
-import jisa.experiment.ResultList;
+import jisa.results.*;
 import jisa.addresses.USBAddress;
-import jisa.devices.K2450;
+import jisa.devices.smu.K2450;
 import jisa.maths.Range;
 import jisa.Util;
+import java.lang.Exception;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        ResultList results = new ResultList(
-            new Col("Voltage", "V"), 
-            new Col("Current", "A"), 
-            new Col("Power", "W"), 
-            new Col("Resistance", "Ohm")
-        );
-    
- 
-        Table table = new Table("Results", results);
-        table.setExitOnClose(true);
+        Column<Double> V = Column.ofDoubles("Voltage", "V");
+        Column<Double> I = Column.ofDoubles("Current", "A");
+        Column<Double> P = Column.ofDoubles("Power", "W");
+        Column<Double> R = Column.ofDoubles("Resistance", "Ohm");
 
+        ResultList results = new ResultList(V, I, P, R);
+        Table      table   = new Table("Results", results);
+
+        table.setExitOnClose(true);
         table.show();
 
         try {
             
             K2450 smu = new K2450(new USBAddress(0x05E6, 0x2450, "57463"));
+
             smu.turnOn();
             
             for (double v : Range.linear(0, 60)) {
 
                 smu.setVoltage(v);
+
                 Util.sleep(500);
-                results.addData(
-                    smu.getVoltage(),
-                    smu.getCurrent(),
-                    smu.getVoltage() * smu.getCurrent(),
-                    smu.getVoltage() / smu.getCurrent()
-                );
+
+                results.addRow(() -> {
+                    row.set(V, smu.getVoltage());
+                    row.set(I, smu.getCurrent());
+                    row.set(P, smu.getVoltage() * smu.getCurrent());
+                    row.set(R, smu.getVoltage() / smu.getCurrent());
+                });
 
             }
             
@@ -186,7 +207,7 @@ public class Main {
 
         } catch (Exception e) {
 
-            GUI.errorAlert(e.getMessage());
+            GUI.showException(e);
             System.exit(0);
 
         }
@@ -197,36 +218,36 @@ public class Main {
 }
 ```
 
-**Kotlin**
+### Kotlin
 
 ```kotlin
 import jisa.gui.GUI
 import jisa.gui.Table
-import jisa.experiment.ResultList
+import jisa.results.*
 import jisa.addresses.USBAddress
-import jisa.devices.K2450
+import jisa.devices.smu.K2450
 import jisa.maths.Range
 import jisa.Util
-import kotlin.system.exitProcess
+import java.lang.Exception
 
 fun main() {
 
-    val results = ResultList(
-        Col("Voltage", "V"), 
-        Col("Current", "A"), 
-        Col("Power", "W"), 
-        Col("Resistance", "Ohm")
-    )
-    
-    val table = Table("Results", results)
-    table.setExitOnClose(true)
+    val V = Column.ofDoubles("Voltage", "V")
+    val I = Column.ofDoubles("Current", "A")
+    val P = Column.ofDoubles("Power", "W")
+    val R = Column.ofDoubles("Resistance", "Ohm")
 
+    val results = new ResultList(V, I, P, R)
+    val table   = new Table("Results", results)
+
+    table.setExitOnClose(true)
     table.show()
 
     try {
             
-        val smu = K2450(USBAddress(0x05E6, 0x2450, "57463"));
-        smu.turnOn();
+        val smu = K2450(USBAddress(0x05E6, 0x2450, "57463"))
+
+        smu.turnOn()
         
         for (v in Range.linear(0, 60)) {
 
@@ -234,20 +255,20 @@ fun main() {
 
             Util.sleep(500)
 
-            results.addData(
-                smu.voltage,
-                smu.current,
-                smu.voltage * smu.current,
-                smu.voltage / smu.current
-            );
+            results.addRow {
+                it[V] = smu.voltage,
+                it[I] = smu.current,
+                it[P] = smu.voltage * smu.current,
+                it[R] = smu.voltage / smu.current
+            }
 
         }
         
-        smu.turnOff();
+        smu.turnOff()
 
     } catch (e: Exception) {
 
-        GUI.errorAlert(e.message)
+        GUI.showException(e)
         exitProcess(0)
 
     }
@@ -255,54 +276,59 @@ fun main() {
 }
 ```
 
-**Python**
+### Python
 
 ``` python
-import pyjisa
-pyjisa.load()
+import pyjisa; pyjisa.load();
 
 from jisa.gui import GUI, Table
-from jisa.experiment import ResultList, Col
+from jisa.results import ResultList, Column
 from jisa.addresses import USBAddress
-from jisa.devices import K2450
+from jisa.devices.smu import K2450
 from jisa.maths import Range
 from jisa import Util
 from java.lang import Exception
 
 def main():
     
-    results = ResultList(
-        Col("Voltage", "V"), 
-        Col("Current", "A"), 
-        Col("Power", "W"), 
-        Col("Resistance", "Ohm")
-    )
-    
-    table = Table("Results", results)
-    table.setExitOnClose(True)
+    V = Column.ofDoubles("Voltage", "V")
+    I = Column.ofDoubles("Current", "A")
+    P = Column.ofDoubles("Power", "W")
+    R = Column.ofDoubles("Resistance", "Ohm")
 
+    results = new ResultList(V, I, P, R)
+    table   = new Table("Results", results)
+
+    table.setExitOnClose(True)
     table.show()
 
     try:
-
+            
         smu = K2450(USBAddress(0x05E6, 0x2450, "57463"))
-        smu.turnOn()
 
+        smu.turnOn()
+        
         for v in Range.linear(0, 60):
+
             smu.setVoltage(v)
+
             Util.sleep(500)
-            results.addData(
-                smu.getVoltage(),
-                smu.getCurrent(),
-                smu.getVoltage() * smu.getCurrent(),
-                smu.getVoltage() / smu.getCurrent()
-            )
+
+            results.mapRow({
+                V: smu.getVoltage(),
+                I: smu.getCurrent(),
+                P: smu.getVoltage() * smu.getCurrent(),
+                R: smu.getVoltage() / smu.getCurrent()
+            })
+
         
         smu.turnOff()
 
     except Exception as e:
-        GUI.errorAlert(e.getMessage())
-        quit()
+
+        GUI.showException(e)
+        exit()
+
 
 
 main()
