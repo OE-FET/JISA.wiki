@@ -28,11 +28,15 @@ This page serves to give a guide on what these are and how best to use them.
 
 As with any other instrument in `JISA`, you first need to connect to it before you can control it. As described on the "instrument basics" page, this is done by creating the relevant driver and supplying any address information it needs. For example, let's take a Keithley 2450 connected over GPIB on address 20:
 
+***
+
 **Java**
 
 ```java
 K2450 smu = new K2450(new GPIBAddress(0, 20));
 ```
+
+***
 
 **Kotlin**
 
@@ -40,11 +44,15 @@ K2450 smu = new K2450(new GPIBAddress(0, 20));
 val smu = K2450(GPIBAddress(0, 20))
 ```
 
+***
+
 **Python**
 
 ```python
 smu = K2450(GPIBAddress(0, 20))
 ```
+
+***
 
 From this point onwards, we will assume we have connected to an `SMU` and have assigned it to the variable `smu`.
 
@@ -73,9 +81,18 @@ This will both change it to voltage-sourcing mode and set the source value to 5 
 ```java
 smu.setCurrent(500e-3); // Source 500 mA
 ```
+Or, if using Kotlin, one can use Kotlin property-access syntax like so:
+
+```kotlin
+smu.voltage = 5.0
+smu.current = 500e-3
+```
+
 If the channel is on this will change immediately. If it is off, then this value will only be output when turned on.
 
 You can then request a measurement of either voltage or current by use of the `getVoltage()` and `getCurrent()` methods respectively:
+
+***
 
 **Java**
 
@@ -84,12 +101,21 @@ double voltage = smu.getVoltage();
 double current = smu.getCurrent();
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
 val voltage = smu.getVoltage()
 val current = smu.getCurrent()
+
+// or, using Kotlin property access syntax
+
+val voltage = smu.voltage
+val current = smu.current
 ```
+
+***
 
 **Python**
 
@@ -98,9 +124,13 @@ voltage = smu.getVoltage()
 current = smu.getCurrent()
 ```
 
+***
+
 ## Multiple Channels
 
 If the SMU you are using has multiple channels, you can extract each channel out as its own `SMU` object by use of `getSMUChannel(...)` like so:
+
+***
 
 **Java**
 
@@ -109,6 +139,8 @@ SMU channelA = smu.getSMU(0);
 SMU channelB = smu.getSMU(1);
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
@@ -116,12 +148,16 @@ val channelA = smu.getSMU(0)
 val channelB = smu.getSMU(1)
 ```
 
+***
+
 **Python**
 
 ```python
 channelA = smu.getSMU(0)
 channelB = smu.getSMU(1)
 ```
+
+***
 
 You can now use all the standard SMU methods on these individual SMU objects to control their respective channel as if they were separate SMUs.
 
@@ -139,6 +175,8 @@ double current = channelA.getCurrent();
 Alternatively, you can use the generic `MultiInstrument` interface that `MCSMU`
 implements to extract individual channels, like so:
 
+***
+
 **Java**
 
 ```java
@@ -150,6 +188,8 @@ if (smu.contains(SMU.class)) {
 
 }
 ```
+
+***
 
 **Kotlin**
 
@@ -163,6 +203,8 @@ if (SMU::class in smu) {
 }
 ```
 
+***
+
 **Python**
 
 ```python
@@ -173,6 +215,9 @@ if smu.contains(SMU):
   channelB = smu.get(SMU, 1) # Second sub-instrument that counts as an SMU
   
 ```
+
+***
+
 ## Range Configuration
 
 You can configure the range that an SMU uses for both voltage and current by use of the `setVoltageRange(...)` and `setCurrentRange(...)` methods like so:
