@@ -161,7 +161,7 @@ will result in:
 import jisa.gui.GUI;
 import jisa.gui.Table;
 import jisa.results.*;
-import jisa.addresses.USBAddress;
+import jisa.addresses.USBTMCAddress;
 import jisa.devices.smu.K2450;
 import jisa.maths.Range;
 import jisa.Util;
@@ -184,7 +184,7 @@ public class Main {
 
         try {
             
-            K2450 smu = new K2450(new USBAddress(0x05E6, 0x2450, "57463"));
+            K2450 smu = new K2450(new USBTMCAddress(0x05E6, 0x2450, "57463"));
 
             smu.turnOn();
             
@@ -224,7 +224,7 @@ public class Main {
 import jisa.gui.GUI
 import jisa.gui.Table
 import jisa.results.*
-import jisa.addresses.USBAddress
+import jisa.addresses.USBTMCAddress
 import jisa.devices.smu.K2450
 import jisa.maths.Range
 import jisa.Util
@@ -245,7 +245,7 @@ fun main() {
 
     try {
             
-        val smu = K2450(USBAddress(0x05E6, 0x2450, "57463"))
+        val smu = K2450(USBTMCAddress(0x05E6, 0x2450, "57463"))
 
         smu.turnOn()
         
@@ -283,7 +283,7 @@ import pyjisa; pyjisa.load();
 
 from jisa.gui import GUI, Table
 from jisa.results import ResultList, Column
-from jisa.addresses import USBAddress
+from jisa.addresses import USBTMCAddress
 from jisa.devices.smu import K2450
 from jisa.maths import Range
 from jisa import Util
@@ -304,7 +304,7 @@ def main():
 
     try:
             
-        smu = K2450(USBAddress(0x05E6, 0x2450, "57463"))
+        smu = K2450(USBTMCAddress(0x05E6, 0x2450, "57463"))
 
         smu.turnOn()
         
