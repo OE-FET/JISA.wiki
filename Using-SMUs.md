@@ -35,6 +35,8 @@ For example, let's take a Keithley 2450 connected over GPIB on address 20:
 
 ***
 
+***
+
 **Java**
 
 ```java
@@ -59,8 +61,12 @@ smu = K2450(GPIBAddress(0, 20))
 
 ***
 
+<<<<<<< HEAD
 From this point onwards, we will assume we have connected to an `SMU` and have
 assigned it to the variable `smu`.
+=======
+From this point onwards, we will assume we have connected to an `SMU` and have assigned it to the variable `smu`.
+>>>>>>> c66262ba89b2128efb6a72f82ce5cd61cacf3d33
 
 ## Basics
 
@@ -91,11 +97,24 @@ Volts. Likewise for current (500 mA):
 ```java
 smu.setCurrent(500e-3); // Source 500 mA
 ```
+<<<<<<< HEAD
 If the channel is on this will change immediately. If it is off, then this value
 will only be output when turned on.
+=======
+Or, if using Kotlin, one can use Kotlin property-access syntax like so:
+
+```kotlin
+smu.voltage = 5.0
+smu.current = 500e-3
+```
+
+If the channel is on this will change immediately. If it is off, then this value will only be output when turned on.
+>>>>>>> c66262ba89b2128efb6a72f82ce5cd61cacf3d33
 
 You can then request a measurement of either voltage or current by use of the
 `getVoltage()` and `getCurrent()` methods respectively:
+
+***
 
 ***
 
@@ -113,6 +132,11 @@ double current = smu.getCurrent();
 ```kotlin
 val voltage = smu.getVoltage()
 val current = smu.getCurrent()
+
+// or, using Kotlin property access syntax
+
+val voltage = smu.voltage
+val current = smu.current
 ```
 
 ***
@@ -130,6 +154,8 @@ current = smu.getCurrent()
 
 If the SMU you are using has multiple channels, you can extract each channel out
 as its own `SMU` object by use of `getSMU(...)` like so:
+
+***
 
 ***
 
@@ -160,8 +186,12 @@ channelB = smu.getSMU(1)
 
 ***
 
+<<<<<<< HEAD
 You can now use all the standard SMU methods on these individual SMU objects to
 control their respective channel as if they were separate SMUs.
+=======
+You can now use all the standard SMU methods on these individual SMU objects to control their respective channel as if they were separate SMUs.
+>>>>>>> c66262ba89b2128efb6a72f82ce5cd61cacf3d33
 
 ```java
 channelA.setVoltage(5.0);
