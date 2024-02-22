@@ -1,32 +1,39 @@
 <!-- <p align="center"><img src="https://i.imgur.com/fKRrqHx.png"/></p> -->
 <p align="center"><img src="smu1.svg"/></p>
 
+<!-- omit from toc -->
 # Using SMUs
-The standard functionality of SMUs in `JISA` is defined by the `SMU` interface. That is, every make/model of SMU in `JISA` (like `K2450`, `K2612B` etc) is considered to be an `SMU` with a standard set of functions that you can use on it.
+The standard functionality of SMUs in `JISA` is defined by the `SMU` interface.
+That is, every make/model of SMU in `JISA` (like `K2450`, `K2612B` etc) is
+considered to be an `SMU` with a standard set of functions that you can use on
+it.
 
 This page serves to give a guide on what these are and how best to use them.
 
 ### Contents
-- [Using SMUs](#using-smus)
-    - [Contents](#contents)
-  - [Connecting](#connecting)
-  - [Basics](#basics)
-  - [Multiple Channels](#multiple-channels)
-  - [Range Configuration](#range-configuration)
-  - [Compliance/Limit Configuration](#compliancelimit-configuration)
-  - [Integration Time](#integration-time)
-  - [Four-Probe/Four-Wire Measurements](#four-probefour-wire-measurements)
-  - [Front/Rear Terminal Selection](#frontrear-terminal-selection)
-  - [Averaging/Filtering](#averagingfiltering)
-  - [Use as Voltmeter or Ammeter](#use-as-voltmeter-or-ammeter)
-  - [Example](#example)
-    - [Java](#java)
-    - [Kotlin](#kotlin)
-    - [Python](#python)
+- [Connecting](#connecting)
+- [Basics](#basics)
+- [Multiple Channels](#multiple-channels)
+- [Range Configuration](#range-configuration)
+- [Compliance/Limit Configuration](#compliancelimit-configuration)
+- [Integration Time](#integration-time)
+- [Four-Probe/Four-Wire Measurements](#four-probefour-wire-measurements)
+- [Front/Rear Terminal Selection](#frontrear-terminal-selection)
+- [Averaging/Filtering](#averagingfiltering)
+- [Use as Voltmeter or Ammeter](#use-as-voltmeter-or-ammeter)
+- [Example](#example)
+  - [Java](#java)
+  - [Kotlin](#kotlin)
+  - [Python](#python)
 
 ## Connecting
 
-As with any other instrument in `JISA`, you first need to connect to it before you can control it. As described on the "instrument basics" page, this is done by creating the relevant driver and supplying any address information it needs. For example, let's take a Keithley 2450 connected over GPIB on address 20:
+As with any other instrument in `JISA`, you first need to connect to it before
+you can control it. As described on the "instrument basics" page, this is done
+by creating the relevant driver and supplying any address information it needs.
+For example, let's take a Keithley 2450 connected over GPIB on address 20:
+
+***
 
 **Java**
 
@@ -34,11 +41,15 @@ As with any other instrument in `JISA`, you first need to connect to it before y
 K2450 smu = new K2450(new GPIBAddress(0, 20));
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
 val smu = K2450(GPIBAddress(0, 20))
 ```
+
+***
 
 **Python**
 
@@ -46,11 +57,16 @@ val smu = K2450(GPIBAddress(0, 20))
 smu = K2450(GPIBAddress(0, 20))
 ```
 
-From this point onwards, we will assume we have connected to an `SMU` and have assigned it to the variable `smu`.
+***
+
+From this point onwards, we will assume we have connected to an `SMU` and have
+assigned it to the variable `smu`.
 
 ## Basics
 
-SMU channels typically have an on/off switch. That is you can configure them to output a value but they won't actually output it until the channel has been turned on. You can control this in `JISA` by use of:
+SMU channels typically have an on/off switch. That is you can configure them to
+output a value but they won't actually output it until the channel has been
+turned on. You can control this in `JISA` by use of:
 
 ```java
 smu.turnOn();   // Enable output
@@ -62,20 +78,26 @@ SMUs typically have two modes:
 * Source voltage (and measure current)
 * Source current (and measure voltage)
 
-To configure an SMU to source some amount of voltage, simply call `setVoltage()`:
+To configure an SMU to source some amount of voltage, simply call
+`setVoltage()`:
 
 ```java
 smu.setVoltage(5.0); // Source 5 V
 ```
 
-This will both change it to voltage-sourcing mode and set the source value to 5 Volts. Likewise for current (500 mA):
+This will both change it to voltage-sourcing mode and set the source value to 5
+Volts. Likewise for current (500 mA):
 
 ```java
 smu.setCurrent(500e-3); // Source 500 mA
 ```
-If the channel is on this will change immediately. If it is off, then this value will only be output when turned on.
+If the channel is on this will change immediately. If it is off, then this value
+will only be output when turned on.
 
-You can then request a measurement of either voltage or current by use of the `getVoltage()` and `getCurrent()` methods respectively:
+You can then request a measurement of either voltage or current by use of the
+`getVoltage()` and `getCurrent()` methods respectively:
+
+***
 
 **Java**
 
@@ -84,12 +106,16 @@ double voltage = smu.getVoltage();
 double current = smu.getCurrent();
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
 val voltage = smu.getVoltage()
 val current = smu.getCurrent()
 ```
+
+***
 
 **Python**
 
@@ -98,9 +124,14 @@ voltage = smu.getVoltage()
 current = smu.getCurrent()
 ```
 
+***
+
 ## Multiple Channels
 
-If the SMU you are using has multiple channels, you can extract each channel out as its own `SMU` object by use of `getSMUChannel(...)` like so:
+If the SMU you are using has multiple channels, you can extract each channel out
+as its own `SMU` object by use of `getSMU(...)` like so:
+
+***
 
 **Java**
 
@@ -109,12 +140,16 @@ SMU channelA = smu.getSMU(0);
 SMU channelB = smu.getSMU(1);
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
 val channelA = smu.getSMU(0)
 val channelB = smu.getSMU(1)
 ```
+
+***
 
 **Python**
 
@@ -123,7 +158,10 @@ channelA = smu.getSMU(0)
 channelB = smu.getSMU(1)
 ```
 
-You can now use all the standard SMU methods on these individual SMU objects to control their respective channel as if they were separate SMUs.
+***
+
+You can now use all the standard SMU methods on these individual SMU objects to
+control their respective channel as if they were separate SMUs.
 
 ```java
 channelA.setVoltage(5.0);
@@ -139,6 +177,8 @@ double current = channelA.getCurrent();
 Alternatively, you can use the generic `MultiInstrument` interface that `MCSMU`
 implements to extract individual channels, like so:
 
+***
+
 **Java**
 
 ```java
@@ -150,6 +190,8 @@ if (smu.contains(SMU.class)) {
 
 }
 ```
+
+***
 
 **Kotlin**
 
@@ -163,6 +205,8 @@ if (SMU::class in smu) {
 }
 ```
 
+***
+
 **Python**
 
 ```python
@@ -173,16 +217,21 @@ if smu.contains(SMU):
   channelB = smu.get(SMU, 1) # Second sub-instrument that counts as an SMU
   
 ```
+
+***
+
 ## Range Configuration
 
-You can configure the range that an SMU uses for both voltage and current by use of the `setVoltageRange(...)` and `setCurrentRange(...)` methods like so:
+You can configure the range that an SMU uses for both voltage and current by use
+of the `setVoltageRange(...)` and `setCurrentRange(...)` methods like so:
 
 ```java
 smu.setVoltageRange(20.0);   // 20 V range
 smu.setCurrentRange(200e-3); // 200 mA range
 ```
 
-This will pick the smallest range that contains the value you specify when only discrete options are available. You can configure both in one go by use of:
+This will pick the smallest range that contains the value you specify when only
+discrete options are available. You can configure both in one go by use of:
 
 ```java
 smu.setRanges(20.0, 200e-3);
@@ -195,7 +244,8 @@ double voltageRange = smu.getVoltageRange();
 double currentRange = smu.getCurrentRange();
 ```
 
-If you want the SMU to decide automatically which range to use, then enable auto-ranging like so:
+If you want the SMU to decide automatically which range to use, then enable
+auto-ranging like so:
 
 ```java
 smu.useAutoVoltageRange();
@@ -217,7 +267,10 @@ boolean currentAuto = smu.isCurrentRangeAuto(); // true or false
 
 ## Compliance/Limit Configuration
 
-SMUs provide a means of protection when sourcing voltage or current in the form of a "compliance limit". This is a limit placed on the uncontrolled quantity. For example, if sourcing voltage then the uncontrolled quantity is current. This is essntially designed to stop you frying your device under test.
+SMUs provide a means of protection when sourcing voltage or current in the form
+of a "compliance limit". This is a limit placed on the uncontrolled quantity.
+For example, if sourcing voltage then the uncontrolled quantity is current. This
+is essntially designed to stop you frying your device under test.
 
 To set a compliance limit, use the following methods:
 
@@ -241,7 +294,10 @@ double currentLimit = smu.getCurrentLimit();
 
 ## Integration Time
 
-Another parameter that you may want to tune on your SMU is the integration time. This is essentially the amount of time over which the SMU performs a measurement. Longer integration times lead to more precise measurements since they effectively average over any random noise but, obviously, take longer.
+Another parameter that you may want to tune on your SMU is the integration time.
+This is essentially the amount of time over which the SMU performs a
+measurement. Longer integration times lead to more precise measurements since
+they effectively average over any random noise but, obviously, take longer.
 
 To set the integration time, in seconds, use:
 
@@ -259,7 +315,9 @@ double integrationTime = smu.getIntegrationTime();
 
 ## Four-Probe/Four-Wire Measurements
 
-An SMU provides you with two sets of terminals: "force" and "sense". This allows you to source with one whilst measuring with the other, allowing you to perform four-probe measurements. To enable or disable this functionality use:
+An SMU provides you with two sets of terminals: "force" and "sense". This allows
+you to source with one whilst measuring with the other, allowing you to perform
+four-probe measurements. To enable or disable this functionality use:
 
 ```java
 smu.setFourProbeEnabled(true);  // Use four-wire measurements
@@ -274,7 +332,8 @@ boolean fourProbe = smu.isFourProbeEnabled();
 
 ## Front/Rear Terminal Selection
 
-Some SMUs have terminals both on the front and on the back. To select which set to use, call the following:
+Some SMUs have terminals both on the front and on the back. To select which set
+to use, call the following:
 
 ```java
 smu.setTerminals(Terminals.FRONT) // Front
@@ -287,7 +346,8 @@ To check which terminals the SMU is using:
 Terminals used = smu.getTerminals();
 ```
 
-You can check what type of terminals are on the front and back (if any) by use of:
+You can check what type of terminals are on the front and back (if any) by use
+of:
 
 ```java
 TType typeFront = smu.getTerminalType(Terminals.FRONT);
@@ -306,9 +366,14 @@ TType.NONE    // Terminals do not exist
 
 ## Averaging/Filtering
 
-Most SMUs offer some means of averaging over a certain sample number per measurement. In Keithley units this is often referred to as filtering. When averaging there are two parameters to consider: the average type and the average count.
+Most SMUs offer some means of averaging over a certain sample number per
+measurement. In Keithley units this is often referred to as filtering. When
+averaging there are two parameters to consider: the average type and the average
+count.
 
-For type all SMU drivers will allow you to specify either a regular mean or median or a moving mean or median, or no averaging. This can be chosen by use of:
+For type all SMU drivers will allow you to specify either a regular mean or
+median or a moving mean or median, or no averaging. This can be chosen by use
+of:
 
 ```java
 smu.setAverageMode(AMode.NONE);
@@ -324,7 +389,9 @@ You can also check which mode is being used by use of:
 AMode mode = smu.getAverageMode();
 ```
 
-The averaging count is how many samples are used per measurement using the averaging mode (if the mode is set to `AMode.NONE` then no averaging will occur and only 1 sample will be used regardless). This can be set by use of:
+The averaging count is how many samples are used per measurement using the
+averaging mode (if the mode is set to `AMode.NONE` then no averaging will occur
+and only 1 sample will be used regardless). This can be set by use of:
 
 ```java
 smu.setAverageCount(15); // Average over 15 measurements
@@ -345,7 +412,9 @@ smu.setAveraging(AMode.MEAN_REPEAT, 15);
 
 ## Use as Voltmeter or Ammeter
 
-You can use an SMU as simply a voltmeter or ammeter by setting it to source 0 of the opposite quantity. For example, to measure voltage, set the SMU to source 0 Amps:
+You can use an SMU as simply a voltmeter or ammeter by setting it to source 0 of
+the opposite quantity. For example, to measure voltage, set the SMU to source 0
+Amps:
 
 ```java
 smu.setCurrent(0.0);
@@ -361,11 +430,18 @@ VMeter meter = smu.asVMeter();
 IMeter meter = smu.asIMeter();
 ```
 
-This will configure the SMU accordingly and return itself as a `VMeter` or `IMeter` object, so your code now only considers it to be a voltmeter or ammeter respectively (ie the returned `meter` object will only be able to measure voltage or current respectively).
+This will configure the SMU accordingly and return itself as a `VMeter` or
+`IMeter` object, so your code now only considers it to be a voltmeter or ammeter
+respectively (ie the returned `meter` object will only be able to measure
+voltage or current respectively).
 
 ## Example
 
-In this example, we want to sweep voltage on channel A of a Keithley K2612B SMU (which has two channels). At each step we want to record the current being supplied by channel A and the voltage picked up by channel B.
+In this example, we want to sweep voltage on channel A of a Keithley K2612B SMU
+(which has two channels). At each step we want to record the current being
+supplied by channel A and the voltage picked up by channel B.
+
+***
 
 ### Java
 
@@ -394,7 +470,7 @@ public class Main {
     channelB.turnOn();
 
     // Loop through generated list of voltages
-    for (double voltage : Range.linear(0, 60, 61)) {
+    for (double voltage : Range.linear(0, 60)) {
 
       // Source voltage on channel A
       channelA.setVoltage(voltage);
@@ -407,7 +483,7 @@ public class Main {
       double voltage = channelB.getVoltage();
 
       // Output values to the terminal
-      System.out.printf("I = %e A, V = %e V\n", current, voltage);
+      System.out.printf("I = %e A, V = %e V%n", current, voltage);
 
     }
 
@@ -420,6 +496,8 @@ public class Main {
 }
 ```
 
+***
+
 ### Kotlin
 
 ```kotlin
@@ -429,8 +507,8 @@ fun main() {
   val keithley = K2612B(TCPIPAddress("192.168.0.2"))
 
   // Get both channels from it
-  val channelA = keithley[SMU::class, 0]
-  val channelB = keithley[SMU::class, 1]
+  val channelA = keithley.getSMU(0)
+  val channelB = keithley.getSMU(1)
 
   // Set them both to source 0 volts and amps respectively
   channelA.voltage = 0.0
@@ -445,7 +523,7 @@ fun main() {
   channelB.turnOn()
 
   // Loop through generated list of voltages
-  for (voltage in Range.linear(0, 60, 61)) {
+  for (voltage in Range.linear(0, 60)) {
 
     // Source voltage on channel A
     channelA.voltage = voltage
@@ -469,6 +547,8 @@ fun main() {
 }
 ```
 
+***
+
 ### Python
 
 ```python
@@ -478,8 +558,8 @@ def main():
   keithley = K2612B(TCPIPAddress("192.168.0.2"))
 
   # Get both channels from it
-  channelA = keithley.get(SMU, 0)
-  channelB = keithley.get(SMU, 1)
+  channelA = keithley.getSMU(0)
+  channelB = keithley.getSMU(1)
 
   # Set them both to source 0 volts and amps respectively
   channelA.setVoltage(0.0)
@@ -494,7 +574,7 @@ def main():
   channelB.turnOn()
 
   # Loop through generated list of voltages
-  for voltage in Range.linear(0, 60, 61):
+  for voltage in Range.linear(0, 60):
 
     # Source voltage on channel A
     channelA.setVoltage(voltage)
@@ -517,3 +597,5 @@ def main():
 
 main()
 ```
+
+***

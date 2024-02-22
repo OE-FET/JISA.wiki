@@ -31,73 +31,75 @@ and after running the sweep by pressing the "Run Sweep" button:
 **Java**
 
 ```java
+// Import JISA classes
 import jisa.Util;
 import jisa.maths.Range;
 import jisa.addresses.GPIBAddress;
-import jisa.devices.K2450;
-import jisa.devices.SMU;
-import jisa.experiment.Col;
-import jisa.experiment.ResultList;
+import jisa.devices.smu.K2450;
+import jisa.devices.interfaces.SMU;
+import jisa.results.Column;
+import jisa.results.ResultList;
 import jisa.gui.*;
 
 public class Main {
 
-    private static ResultList results = new ResultList(
-            new Col("Voltage", "V"),
-            new Col("Current", "A")
-    );
+    // Define results structure
+    public static Column<Double> VOLTAGE = Column.ofDoubles("Voltage", "V");
+    public static Column<Double> CURRENT = Column.ofDoubles("Current", "A");
+    public static ResultList     results = new ResultList(VOLTAGE, CURRENT);
 
     public static void main(String[] args) {
 
+        // Create user interface elements
         Table table      = new Table("Table of Results", results);
-        Plot  plot       = new Plot("Plot of Results", results, 0, 1);
+        Plot  plot       = new Plot("Plot of Results", results);
         Grid  mainWindow = new Grid("Voltage Sweep", table, plot);
 
+        // Add button to toolbar to call run() method when clicked
         mainWindow.addToolbarButton("Run Sweep", Main::run);
+
+        // We want the program to terminate if the window is closed
         mainWindow.setExitOnClose(true);
         mainWindow.show();
 
     }
 
-    private static void run() throws Exception {
+    public static void run() {
 
-        SMU smu;
+        SMU smu = GUI.connectTo(K2450.class, new GPIBAddress(25));
 
-        try {
-
-            smu = new K2450(new GPIBAddress(25));
-
-        } catch (Exception e) {
-
-            GUI.errorAlert("Could not connect to SMU: " + e.getMessage());
+        if (smu == null) {
             return;
-
         }
 
         try {
 
+            // Clear out old results and turn on the SMU
             results.clear();
-
             smu.turnOn();
 
             for (double v : Range.linear(0, 60)) {
 
                 smu.setVoltage(v);
+
                 Util.sleep(500);
 
-                double voltage = smu.getVoltage();
-                double current = smu.getCurrent();
-
-                results.addData(voltage, current);
+                // Take measurements and record to results as new row
+                results.addRow(row -> {
+                    row.set(VOLTAGE, smu.getVoltage());
+                    row.set(CURRENT, smu.getCurrent());
+                });
 
             }
 
         } catch (Exception e) {
 
-            GUI.errorAlert(e.getMessage());
+            // If anything goes wrong, show error message
+            GUI.showException(e);
 
         } finally {
 
+            // Turn SMU off and disconnect, regardless of success
             smu.turnOff();
             smu.close();
 
@@ -114,21 +116,20 @@ public class Main {
 import jisa.Util
 import jisa.maths.Range
 import jisa.addresses.GPIBAddress
-import jisa.devices.K2450
-import jisa.devices.SMU
-import jisa.experiment.Col
-import jisa.experiment.ResultList
+import jisa.devices.smu.K2450
+import jisa.devices.interfaces.SMU
+import jisa.results.Column
+import jisa.results.ResultList
 import jisa.gui.*
 
-val results = ResultList(
-    Col("Voltage", "V"),
-    Col("Current", "A")
-)
+val VOLTAGE = Column.ofDoubles("Voltage", "V")
+val CURRENT = Column.ofDoubles("Current", "A")
+val results = ResultList(VOLTAGE, CURRENT)
 
 fun main() {
 
     val table      = Table("Table of Results", results)
-    val plot       = Plot("Plot of Results", results, 0, 1)
+    val plot       = Plot("Plot of Results", results)
     val mainWindow = Grid("Voltage Sweep", table, plot)
 
     mainWindow.addToolbarButton("Run Sweep", ::run)
@@ -142,20 +143,15 @@ fun run() {
     val smu: SMU
 
     try {
-
         smu = K2450(GPIBAddress(25))
-
     } catch (e: Exception) {
-
-        GUI.errorAlert("Could not connect to SMU: " + e.message)
+        GUI.showException(e)
         return
-
     }
 
     try {
 
         results.clear()
-
         smu.turnOn()
 
         for (v in Range.linear(0, 60)) {
@@ -163,16 +159,16 @@ fun run() {
             smu.voltage = v
             Util.sleep(500)
 
-            val voltage = smu.voltage
-            val current = smu.current
-
-            results.addData(voltage, current)
+            results.addRow {
+                it[VOLTAGE] = smu.voltage
+                it[CURRENT] = smu.current
+            }
 
         }
 
     } catch (e: Exception) {
 
-        GUI.errorAlert(e.message)
+        GUI.showException(e)
 
     } finally {
 
@@ -187,46 +183,56 @@ fun run() {
 **Python**
 
 ```python
+# Import and startup PyJISA
+import pyjisa; pyjisa.load();
+
+# Import JISA classes
 from jisa import Util
 from jisa.maths import Range
 from jisa.addresses import GPIBAddress
-from jisa.devices import K2450
-from jisa.experiment import ResultList, Col
+from jisa.devices.smu import K2450
+from jisa.results import ResultList, Column
 from jisa.gui import GUI, Table, Plot, Grid
 from java.lang import Exception
 
-results = ResultList([
-    Col("Voltage", "V"),
-    Col("Current", "A")
-])
+# Define results structure
+VOLTAGE = Column.ofDoubles("Voltage", "V")
+CURRENT = Column.ofDoubles("Current", "A")
+results = ResultList(VOLTAGE, CURRENT)
 
 
 def main():
 
+    # Create GUI elements
     table      = Table("Table of Results", results)
-    plot       = Plot("Plot of Results", results, 0, 1)
-    mainWindow = Grid("Voltage Sweep", [table, plot])
+    plot       = Plot("Plot of Results", results)
+    mainWindow = Grid("Voltage Sweep", table, plot)
 
+    # Add button to toolbar to call run() when clicked
     mainWindow.addToolbarButton("Run Sweep", run)
+
+    # We want the program to end when the window is closed
     mainWindow.setExitOnClose(True)
     mainWindow.show()
+
+    # Tell python to wait until exit() is called
+    GUI.waitForExit()
 
 
 def run():
 
+    # Attempt to connect to SMU
     try:
-
         smu = K2450(GPIBAddress(25))
-
     except Exception as e:
-
-        GUI.errorAlert("Could not connect to SMU " + e.getMessage())
+        GUI.showException(e)
         return
 
+
+    # Run the measurement routine
     try:
 
         results.clear()
-
         smu.turnOn()
 
         for v in Range.linear(0, 60):
@@ -234,16 +240,16 @@ def run():
             smu.setVoltage(v)
             Util.sleep(500)
 
-            voltage = smu.getVoltage()
-            current = smu.getCurrent()
-
-            results.addData(voltage, current)
+            results.mapRow({
+                VOLTAGE: smu.getVoltage(),
+                CURRENT: smu.getCurrent()
+            })
 
 
 
     except Exception as e:
 
-        GUI.errorAlert(e.getMessage())
+        GUI.showException(e)
 
     finally:
 

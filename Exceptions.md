@@ -9,14 +9,18 @@ Instrument objects from `JISA` can throw exceptions when something goes wrong. F
 Understanding and being able to deal with exceptions is important for creating robust code.
 
 ### Contents
-1. [Try-Catch Blocks](#try-catch-blocks)
-2. [Scope](#scope)
-3. [Finally Block](#finally-block)
-4. [Throwing Exceptions](#throwing-exceptions)
+- [Exceptions](#exceptions)
+    - [Contents](#contents)
+  - [Try-Catch Blocks](#try-catch-blocks)
+  - [Scope](#scope)
+  - [Finally Block](#finally-block)
+  - [Throwing Exceptions](#throwing-exceptions)
 
 ## Try-Catch Blocks
 
 The most important part of this is understanding how to catch an exception and deal with it. As an example, let's attempt to connect to a Keithley 2600B over TCP-IP and take a voltage measurement:
+
+***
 
 **Java**
 
@@ -30,6 +34,8 @@ smu.turnOff();
 smu.close();
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
@@ -41,6 +47,8 @@ val voltage = smu.getVoltage()
 smu.turnOff()
 smu.close()
 ```
+
+***
 
 **Python**
 
@@ -54,7 +62,11 @@ smu.turnOff()
 smu.close()
 ```
 
+***
+
 Calling the `K2600B()` constructor like this can throw an exception if the connection fails or is lost during the measurement. To be able to catch such an exception, we must put this code inside a `try ... catch` (or `try ... except` in Python) block:
+
+***
 
 **Java**
 
@@ -76,6 +88,8 @@ try {
 }
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
@@ -95,6 +109,8 @@ try {
 
 }
 ```
+
+***
 
 **Python**
 
@@ -116,9 +132,13 @@ except Exception as e:
 
 ```
 
+***
+
 What this structure does is it tries to run what is inside the `try { }` block and if an exception is thrown it will look for a corresponding `catch (...)` (or `except`) block that matches the type of exception thrown and run that instead.
 
 In our case, we have one `catch` block designed to catch exceptions of type `Exception`. As it happens, all exception types extend from `Exception` so this block will catch all exceptions. However, we could be more specific. Instruments in `JISA` can throws an `IOException` if something goes wrong with communications or a `DeviceException` if there some sort of compatibility issue. Therefore, we can add multiple `catch` blocks to catch each different type of exception to produce a more specific error message, as well as leaving an `Exception` `catch` block to catch anything else that isn't one of our expected types:
+
+***
 
 **Java**
 
@@ -134,6 +154,8 @@ try {
 }
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
@@ -147,6 +169,8 @@ try {
     GUI.errorAlert("Error", e.message)
 }
 ```
+
+***
 
 **Python**
 
@@ -162,9 +186,13 @@ except Exception as e:
 
 ```
 
+***
+
 ## Scope
 
 For Java and Kotlin it is important to remember the scope of your variable. Specifically, if we were to put a `try ... catch` block around connecting to our SMU like so:
+
+***
 
 ```java
 try {
@@ -177,6 +205,8 @@ try {
 smu.turnOn();
 ```
 
+***
+
 ```kotlin
 try {
   val smu = K2600B(TCPIPAddress("192.168.0.5"));
@@ -188,7 +218,11 @@ try {
 smu.turnOn()
 ```
 
+***
+
 then we cannot access the variable `smu` from outside that `try` block since we declared it inside it. Instead, we must declare `smu` first, outside the block like so:
+
+***
 
 **Java**
 
@@ -205,6 +239,8 @@ try {
 smu.turnOn();
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
@@ -220,7 +256,13 @@ try {
 smu.turnOn()
 ```
 
+***
+
 Because Python does not let you declare variables properly (instead only letting you assign them), it has no proper concept of scope. Therefore you would be fine writing:
+
+***
+
+**Python**
 
 ```python
 try:
@@ -230,6 +272,8 @@ except Exception as e:
 
 smu.turnOn()
 ```
+
+***
 
 The code in your `catch`/`except` block in this case should do something that stops the programming continuing on to the `smu.turnOn()` line (such as `return`) since the connection failed and `smu` will not be initialised.
 
@@ -259,6 +303,8 @@ This is often useful to make sure an instrument is properly turned off/disconnec
 
 For example:
 
+***
+
 **Java**
 
 ```java
@@ -280,6 +326,8 @@ try {
 
 }
 ```
+
+***
 
 **Kotlin**
 
@@ -303,6 +351,8 @@ try {
 }
 ```
 
+***
+
 **Python**
 
 ```python
@@ -324,6 +374,8 @@ finally:
 
 ```
 
+***
+
 In the above example, we make sure that `smu.turnOff()` is called at the end regardless of whether the code in the `try` block completed successfully or not.
 
 ## Throwing Exceptions
@@ -331,6 +383,8 @@ In the above example, we make sure that `smu.turnOff()` is called at the end reg
 If you wish to throw your own exceptions, you need only use the `throw` keyword (or `raise` in Python). For instance, if we make a function that returns the result of dividing two numbers, we will want it to throw an exception if the denominator is zero (ie cannot divide by zero).
 
 You can do this by creating an `Exception` object, then give it to `throw`/`raise`. In Java, if your method can throw an exception you need to state which exceptions it can throw in its declaration by adding `throws ...` to the end.
+
+***
 
 **Java**
 
@@ -346,6 +400,8 @@ double divide(double numerator, double denominator) throws Exception {
 }
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
@@ -360,6 +416,8 @@ fun divide(numerator: Double, denominator: Double) : Double {
 }
 ```
 
+***
+
 **Python**
 
 ```python
@@ -372,3 +430,5 @@ def divide(numerator, denominator):
 
 
 ```
+
+***
