@@ -57,7 +57,9 @@ This is why the instrument control is called "standardised": the way you use the
 ## Data Handling
 Storing and using experimental data is a must for any experimental control system. To this end, `JISA` provides the `ResultList` and `ResultTable` classes. For example:
 ```kotlin
-val results = ResultList("Voltage [V]", "Current [A]")
+val VOLTAGE = Column.ofDoubles("Voltage", "V")
+val CURRENT = Column.ofDoubles("Current", "A")
+val results = ResultList(VOLTAGE, CURRENT)
 ```
 will define a "table of results" with two columns: "Voltage [V]" and "Current [A]", like so:
 
@@ -69,7 +71,10 @@ Voltage [V] | Current [A]
 
 We can then add data to it, one row at a time, like so:
 ```kotlin
-results.addData(voltageValue, currentValue)
+results.mapRow(
+    VOLTAGE to voltageValue, 
+    CURRENT to currentValue
+)
 ```
 For example, if we were to sweep voltage on an SMU:
 ```kotlin
