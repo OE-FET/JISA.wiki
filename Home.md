@@ -78,14 +78,25 @@ results.mapRow(
 ```
 For example, if we were to sweep voltage on an SMU:
 ```kotlin
-val smu     = K2400(GPIBAddress(0,12))
-val results = ResultList("Voltage [V]", "Current [A]")
+val smu = K2400(GPIBAddress(0,12))
+
+val VOLTAGE = Column.ofDoubles("Voltage", "V")
+val CURRENT = Column.ofDoubles("Current", "A")
+val results = ResultList(VOLTAGE, CURRENT)
 
 smu.turnOn()
+
 for (v in 0..60) {
+
     smu.setVoltage(v)
-    results.addData(smu.getVoltage(), smu.getCurrent())
+
+    results.mapRow(
+        VOLTAGE to smu.getVoltage(),
+        CURRENT to smu.getCurrent()
+    )
+
 }
+
 smu.turnOff()
 
 results.output("data.csv");
