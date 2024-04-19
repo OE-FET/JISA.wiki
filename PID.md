@@ -238,7 +238,7 @@ loop1.setPIDEnabled(true);
 
 ```kotlin
 // Accessing individual input/output components
-val tc          = Driver(Address(...));
+val tc          = Driver(Address(...))
 val heater1     = tc.heaters[0]
 val sensor1     = tc.thermometers[0]
 val temperature = sensor1.temperature
@@ -259,4 +259,29 @@ loop1.D      = 0.0
 // Go to 150.0 K
 loop1.temperature  = 150.0
 loop1.isPIDEnabled = true
+```
+
+**Python**
+
+```python
+# Accessing individual input/output components
+tc          = Driver(Address(...))
+heater1     = tc.getHeaters()[0]
+sensor1     = tc.getThermometers()[0]
+temperature = sensor1.getTemperature()
+power       = heater1.getPower()
+
+# Accessing first loop and first useable thermometer and heater
+loop1       = tc.getLoops()[0]
+thermometer = loop1.getAvailableThermometers()[0]
+heater      = loop1.getAvailableHeaters()[0]
+
+# Configuring loop
+loop1.setInput(thermometer)
+loop1.setOutput(heater)
+loop1.setPIDValues(70.0, 30.0, 0.0)
+
+# Go to 150.0 K
+loop1.setTemperature(150.0)
+loop1.setPIDEnabled(True)
 ```
