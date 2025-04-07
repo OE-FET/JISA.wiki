@@ -35,7 +35,8 @@ data is completely different.
   - [ASCII Tables](#ascii-tables)
   - [`Table` GUI Element](#table-gui-element)
   - [CSV Format](#csv-format)
-- [Loading from CSV Files](#loading-from-csv-files)
+  - [Compressed Binary Format](#compressed-binary-format)
+- [Loading from File](#loading-from-file)
 - [Finding Columns](#finding-columns)
 - [Extracting Lists](#extracting-lists)
 - [Extracting Matrices](#extracting-matrices)
@@ -718,10 +719,10 @@ as its own stand-alone window.
 
 ### CSV Format
 
-To output the data in CSV format we use the `output()` method like so:
+To output the data in CSV format we use the `outputCSV()` method like so:
 
 ```java
-resultTable.output();
+resultTable.outputCSV();
 ```
 
 this will result in the following being printed to the terminal:
@@ -741,10 +742,10 @@ To output this to a file instead, just specify the path as an argument:
 
 ```java
 // Linux/Mac
-resultTable.output("/path/to/file.csv");
+resultTable.outputCSV("/path/to/file.csv");
 
 // Windows
-resultTable.output("C:\\path\\to\\file.csv");
+resultTable.outputCSV("C:\\path\\to\\file.csv");
 ```
 
 You may have noticed the "`% Attributes: {}`" line. This is where any attributes
@@ -770,11 +771,34 @@ then the CSV output would instead look like this:
 6.0, 0.006, "None"
 ```
 
-## Loading from CSV Files
+### Compressed Binary Format
 
-You can load data (and attributes) previously written to a CSV file back into
-either a `ResultList` or `ResultStream` object by using
-`ResultList.loadFile(...)` or `ResultStream.loadFile(...)` respectively.
+As well as outputting a `ResultTable` in a CSV format, JISA lets you write it to
+a compressed binary format by use of the `outputBinary(...)` method.
+
+```java
+// Unix/Linux/Mac
+resultTable.outputBinary("path/to/file.jdf");
+
+// Windows
+resultTable.outputBinary("C:\\path\\to\\file.jdf");
+```
+
+This will output the data (including attributes) to a file in an exact binary
+representation (using a format called JDF or "JISA Data Format") that JISA can
+read back in later. For large datasets, this is a significantly more
+space-efficient way of storing data.
+
+The downside to this is that the data is no-longer human readable in the file,
+and the compression/decompression required when saving/loading can slow things
+down.
+
+## Loading from File
+
+You can load data (and attributes) previously written to a CSV or binary file
+back into a a `ResultList` or `ResultStream` object by using
+`ResultList.loadFile(...)`. Alternatively, a CSV file can be opened as a
+`ResultStream` by using `ResultStream.loadFile(...)`.
 
 Loading as a `ResultList` will load the data back into memory whereas loading as
 a `ResultStream` will simply create a `ResultStream` object that uses the
@@ -786,7 +810,8 @@ specified file as its backing file -- meaning any changes made to the
 **Java**
 
 ```java
-ResultTable list   = ResultList.loadFile("/path/to/file.csv");
+ResultTable list1  = ResultList.loadFile("/path/to/file.csv");
+ResultTable list2  = ResultList.loadFile("/path/to/file.jdf");
 ResultTable stream = ResultStream.loadFile("/path/to/file.csv");
 ```
 
@@ -795,7 +820,8 @@ ResultTable stream = ResultStream.loadFile("/path/to/file.csv");
 **Kotlin**
 
 ```kotlin
-val list   = ResultList.loadFile("/path/to/file.csv")
+val list1  = ResultList.loadFile("/path/to/file.csv")
+val list2  = ResultList.loadFile("/path/to/file.jdf")
 val stream = ResultStream.loadFile("/path/to/file.csv")
 ```
 
@@ -804,8 +830,9 @@ val stream = ResultStream.loadFile("/path/to/file.csv")
 **Python**
 
 ```python
-lst = ResultList.loadFile("/path/to/file.csv")
-stm = ResultStream.loadFile("/path/to/file.csv")
+lst1 = ResultList.loadFile("/path/to/file.csv")
+lst2 = ResultList.loadFile("/path/to/file.jdf")
+strm = ResultStream.loadFile("/path/to/file.csv")
 ```
 
 ***
