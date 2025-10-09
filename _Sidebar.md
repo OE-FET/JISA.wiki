@@ -16,9 +16,10 @@
 3. [Thermometers (and old TCs)](./Using-Temperature-Controllers)
 4. [PID and Temperature Controllers](./PID)
 5. [Lock-Ins](./Using-Lock-In-Amplifiers)
-6. Power Supplies
-7. Pre-Amplifiers
-8. [Writing New Drivers](./Writing-new-Drivers)
+6. [Cameras](./Cameras.md)
+7. Power Supplies
+8. Pre-Amplifiers
+9. [Writing New Drivers](./Writing-new-Drivers)
 
 ## Data and Measurements
 

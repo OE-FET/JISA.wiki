@@ -7,8 +7,8 @@ In `JISA`, data can be recorded in structures each known as a `ResultTable`. In
 essence, a `ResultTable` object represents a "table of results". They are
 created with a fixed number of columns, each with its own title and unit to
 which data are added, row by row. They can then be used to quickly output your
-recorded data in CSV format or be given to various GUI elements to graphically
-live-display your data.
+recorded data in CSV format, compressed binary files, or be given to various GUI
+elements to graphically live-display your data.
 
 The name `ResultTable` is an umbrella term that covers all the different types
 of objects that behave in this way. Current in `JISA` there are two types of
@@ -38,6 +38,7 @@ data is completely different.
   - [Compressed Binary Format](#compressed-binary-format)
 - [Loading from File](#loading-from-file)
 - [Finding Columns](#finding-columns)
+- [Grouping Tables into a Single File (`ResultGroup`)](#grouping-tables-into-a-single-file-resultgroup)
 - [Extracting Lists](#extracting-lists)
 - [Extracting Matrices](#extracting-matrices)
 - [Filtering](#filtering)
@@ -795,14 +796,14 @@ down.
 
 ## Loading from File
 
-You can load data (and attributes) previously written to a CSV or binary file
-back into a a `ResultList` or `ResultStream` object by using
-`ResultList.loadFile(...)`. Alternatively, a CSV file can be opened as a
-`ResultStream` by using `ResultStream.loadFile(...)`.
+You can load data (and attributes) previously written to a CSV or JDF file back
+into a `ResultList` object by using `ResultList.loadFile(...)`. Alternatively,
+CSV files can be opened as a `ResultStream` by using
+`ResultStream.loadFile(...)`.
 
-Loading as a `ResultList` will load the data back into memory whereas loading as
-a `ResultStream` will simply create a `ResultStream` object that uses the
-specified file as its backing file -- meaning any changes made to the
+Loading into a `ResultList` will load the data into memory whereas opening as a
+`ResultStream` will simply create a `ResultStream` object that uses the
+specified file as its backing file &mdash; meaning any changes made to the
 `ResultStream` will be written directly to the file.
 
 ***
@@ -837,8 +838,10 @@ strm = ResultStream.loadFile("/path/to/file.csv")
 
 ***
 
-As mentioned, this will also load in any attributes that were saved with the
-files, allowing you to retrieve them with `getAttribute(...)` calls.
+The `ResultList.loadFile(...)` method will automatically detect if the file is a
+CSV or JDF file based on its contents. As mentioned, these methods will also load in any
+attributes that were saved with the files, allowing you to retrieve them with
+`getAttribute(...)` calls.
 
 ## Finding Columns
 
@@ -902,12 +905,40 @@ Column<Type> other  = ...;
 Column<Type> column = resultTable.findColumn(otherColumn);
 ```
 
+## Grouping Tables into a Single File (`ResultGroup`)
+
+To combine multiple tables into a single data structure, one can employ the
+`ResultGroup` class. These can contain multiple tables, as well as other
+`ResultGroup` objects, allowing one to create a directory-like structure.
+
+```java
+ResultGroup root   = new ResultGroup();
+ResultTable tableA = ...;
+ResultTable tableB = ...;
+ResultGroup inner  = new ResultGroup();
+ResultTable tableC = ...;
+
+root.addTable("Table A", tableA);
+root.addTable("Table B", tableB);
+root.addGroup("Inner", inner);
+inner.addTable("Table C", tableC);
+
+root.outputCSV("dataCSV.tar.gz");
+root.outputBinary("dataJDF.tar.gz");
+```
+
+The output format for these group objects is a compressed tarball (i.e.,
+gzipped) within which each table is stored as either a CSV or JDF file
+(depending on which `output...` method was called).
+
 ## Extracting Lists
 
 You can extract any column, or any value determined by an operation performed on
-each row, as a `List<>` object by use of `toList(...)`. For instance, let's say
+each row, as a `List<>` object by use of `get(...)`. For instance, let's say
 we have a `ResultTable` and we want to extract one of its columns as a list of
 doubles:
+
+***
 
 **Java**
 
@@ -915,20 +946,36 @@ doubles:
 List<Double> values = resultTable.toList(column);
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
 val values = resultTable.toList(column)
 ```
 
+***
+
+**Python**
+
+```python
+values = resultTable.toList(column)
+```
+
+***
+
 If, for example, we instead wanted to return a list that is the product of two
 columns we could supply a `(Row) → Double` lambda expression instead like so:
+
+***
 
 **Java**
 
 ```java
-List<Double> values = resultTable.toList(row -> row.get(column1) * row.get(column2));
+List<Double> values = resultTable.toList(r -> r.get(column1) * r.get(column2));
 ```
+
+***
 
 **Kotlin**
 
@@ -936,77 +983,44 @@ List<Double> values = resultTable.toList(row -> row.get(column1) * row.get(colum
 val values = resultTable.toList { it[column1] * it[column2] }
 ```
 
+***
 
+**Python**
 
+```python
+values = resultTable.toList(lambda r: r.get(column1) * r.get(column2))
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+***
 
 In fact, you can think about our first example of retrieving the values of a
 single column as just being shorthand for:
 
+***
+
 **Java**
 
 ```java
-List<Double> values = resultList.toList(row -> row.get(column));
+List<Double> values = resultList.get(r -> r.get(column));
 ```
+
+***
 
 **Kotlin**
 
 ```kotlin
 val values = resultTable.toList { it[column] }
 ```
+
+***
+
+**Python**
+
+```python
+values = resultTable.toList(lambda r: r.get(column))
+```
+
+***
 
 ## Extracting Matrices
 
@@ -1034,11 +1048,15 @@ for (...) {
 Then we can extract both the `voltage` and `current` columns (since they're both
 numbers) as a `RealMatrix` like so:
 
+***
+
 **Java**
 
 ```java
 RealMatrix matrix = table.toMatrix(voltage, current);
 ```
+
+***
 
 **Kotlin**
 
@@ -1046,16 +1064,30 @@ RealMatrix matrix = table.toMatrix(voltage, current);
 val matrix = table.toMatrix(voltage, current)
 ```
 
+***
+
+**Python**
+
+```python
+matrix = table.toMatrix(voltage, current)
+```
+
+***
+
 The result is a matrix with two columns, the first being the values of `voltage`
 and the second being those of `current`. Just as before, we can instead supply
 expressions for each matrix column. For instance, we could achieve the same
 result by writing:
+
+***
 
 **Java**
 
 ```java
 RealMatrix matrix = table.toMatrix(r -> r.get(voltage), r -> r.get(current));
 ```
+
+***
 
 **Kotlin**
 
@@ -1067,9 +1099,21 @@ val matrix = table.toMatrix({ r -> r[voltage] }, { r -> r[current] })
 val matrix = table.toMatrix({ it[voltage] }, { it[current] })
 ```
 
+***
+
+**Python**
+
+```python
+matrix = table.toMatrix(lambda r: r.get(voltage), lambda r: r.get(current))
+```
+
+***
+
 This lets us retrieve values that are derived from those in the table. For
 instance, if we wanted a single column matrix of power (i.e. `voltage *
 current`):
+
+***
 
 **Java**
 
@@ -1077,11 +1121,23 @@ current`):
 RealMatrix matrix = table.toMatrix(r -> r.get(voltage) * r.get(current));
 ```
 
+***
+
 **Kotlin**
 
 ```kotlin
 val matrix = table.toMatrix { it[voltage] * it[current] }
 ```
+
+***
+
+**Python**
+
+```python
+matrix = table.toMatrix(lambda r: r.get(voltage) * r.get(current))
+```
+
+***
 
 ## Filtering
 

@@ -3,7 +3,10 @@
 # JISA Wiki
 Welcome to the wiki for `JISA`!
 
-`JISA` is a library written in Java, intended to be used as a means of creating experimental control systems for common laboratory instrumentation. Whilst it is written in Java, it can be used in any language that can run on or use the JVM (which is just about anything). For example:
+`JISA` is a library written in Java, intended to be used as a means of creating
+experimental control systems for common laboratory instrumentation. Whilst it is
+written in Java, it can be used in any language that can run on or use the JVM
+(which is just about anything). For example:
 
 Language|How
 --------|---
@@ -16,7 +19,10 @@ C++     | Can be compiled to java byte-code by use of gcc-bridge
 
 
 ## GUI Building
-`JISA` provides a suite of pre-made GUI elements that you can piece together to create simple GUIs to control your experiment. They are easy to use for simple tasks but also allow you to do more complex things with them, offering a scale of simplicity and complexity to suit both your needs and ability.
+`JISA` provides a suite of pre-made GUI elements that you can piece together to
+create simple GUIs to control your experiment. They are easy to use for simple
+tasks but also allow you to do more complex things with them, offering a scale
+of simplicity and complexity to suit both your needs and ability.
 
 ![https://i.imgur.com/EV394pd.png](https://i.imgur.com/EV394pd.png)
 
@@ -28,11 +34,14 @@ Connecting to instruments is easy with `JISA`. All you need to know is:
 1. The name of the driver class for your instrument
 2. How your instrument is connected
 
-For example, if we have a Keithley 2400 connected via GPIB (board 0, address 12), then the driver class is `K2400` and the address is `GPIBAddress(0,12)`. Thus, in Kotlin, we would write:
+For example, if we have a Keithley 2400 connected via GPIB (board 0, address
+12), then the driver class is `K2400` and the address is `GPIBAddress(0,12)`.
+Thus, in Kotlin, we would write:
 ```kotlin
 val smu = K2400(GPIBAddress(0,12))
 ```
-Now, the variable `smu` is an object that represents our connection to the Keithley 2400, letting us do things like:
+Now, the variable `smu` is an object that represents our connection to the
+Keithley 2400, letting us do things like:
 ```kotlin
 smu.setVoltage(5.0)          // Set to source 5 V
 smu.setIntegrationTime(0.2)  // Set integration time to 0.2 s
@@ -40,7 +49,8 @@ smu.setCurrentLimit(30e-3)   // Limit current to 30 mA
 smu.useAutoRanges()          // Use auto-ranging for voltage and current
 smu.turnOn()                 // Enable output
 ```
-If we were to use a different SMU, the code remains the same. All that changes is which driver class we use. For example if we use a Keithley 236 instead:
+If we were to use a different SMU, the code remains the same. All that changes
+is which driver class we use. For example if we use a Keithley 236 instead:
 ```kotlin
 val smu = K236(GPIBAddress(0,12))
 
@@ -50,18 +60,23 @@ smu.setCurrentLimit(30e-3)   // Limit current to 30 mA
 smu.useAutoRanges()          // Use auto-ranging for voltage and current
 smu.turnOn()                 // Enable output
 ```
-This is why the instrument control is called "standardised": the way you use the same "type" of instrument is the same regardless of make and/or model (despite what actually has to happen "under the hood" being completely different).
+This is why the instrument control is called "standardised": the way you use the
+same "type" of instrument is the same regardless of make and/or model (despite
+what actually has to happen "under the hood" being completely different).
 
 [See More](./Instrument-Basics)
 
 ## Data Handling
-Storing and using experimental data is a must for any experimental control system. To this end, `JISA` provides the `ResultList` and `ResultTable` classes. For example:
+Storing and using experimental data is a must for any experimental control
+system. To this end, `JISA` provides the `ResultList` and `ResultTable` classes.
+For example:
 ```kotlin
 val VOLTAGE = Column.ofDoubles("Voltage", "V")
 val CURRENT = Column.ofDoubles("Current", "A")
 val results = ResultList(VOLTAGE, CURRENT)
 ```
-will define a "table of results" with two columns: "Voltage [V]" and "Current [A]", like so:
+will define a "table of results" with two columns: "Voltage [V]" and "Current
+[A]", like so:
 
 Voltage [V] | Current [A]
 ------------|------------
@@ -101,6 +116,7 @@ smu.turnOff()
 
 results.output("data.csv");
 ```
-Then as we can see, this can be easily output as a CSV file by use of `results.output(...)`.
+Then as we can see, this can be easily output as a CSV file by use of
+`results.output(...)`.
 
 [See More](./Result-Handling)
