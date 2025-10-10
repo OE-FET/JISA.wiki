@@ -537,7 +537,7 @@ iDisp  = ImageDisplay("Live View")
 iDisp.addToolbarButton("Start", camera.startAcquisition)
 iDisp.addToolbarButton("Stop", camera.stopAcquisition)
 
-camera.addFrameListener(iDisp::.)
+camera.addFrameListener(iDisp.drawFrame)
 
 iDisp.setExitOnClose(True)
 iDisp.show()
