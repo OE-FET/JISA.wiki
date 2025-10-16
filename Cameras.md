@@ -100,6 +100,8 @@ The type of frame this method returns is set by the camera driver you are using
 specifically return `U16Frame` objects, where each pixel is represented as an
 unsigned 16-bit integer (hence the name).
 
+**If the camera is currently acquiring frames continuously, this method will simply wait for the next frame to come in and return a copy of it**. This prevents synchronous calls such as this from disrupting continuous acquisition and vice versa.
+
 ### Taking a Series of Frames
 
 Further to this, one can acquire a series of frames by use of the
@@ -125,6 +127,8 @@ frames = camera.getFrameSeries(10)
 
 This will take 10 frames (or whatever number you give it), and then return them
 all in a list.
+
+**If the camera is currently acquiring frames continuously, this method will simply wait for the next n frames to come in and return copies of those**. This prevents synchronous calls such as this from disrupting continuous acquisition and vice versa.
 
 ## Continuous Acquisition
 
