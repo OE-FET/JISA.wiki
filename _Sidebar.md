@@ -1,7 +1,7 @@
 ## General
 
 1. [Getting Started](./Getting-Started)
-2. [Developing JISA](./Developing-JISA.md)
+2. [Developing JISA](./Developing-JISA)
 3. [Object Orientation](./OO)
 4. [Choosing a Language](./Choosing-a-Language)
 5. [Using JISA in Java](./Using-JISA-in-Java)
