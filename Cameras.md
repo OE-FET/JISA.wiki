@@ -3,7 +3,7 @@
 
 JISA provides a unified interface for scientific cameras in the form of
 `Camera<F>`. This takes the generic parameter `F` which specifies the class used
-to represent individual frames returned by the camera. Watever `F` is it must
+to represent individual frames returned by the camera. Whatever `F` is it must
 extend from (implement) `Frame`. Therefore, all frame objects hold some common
 functionality.
 
@@ -39,7 +39,7 @@ the `Andor3` class.
 Most cameras are controlled through a native library (i.e., a dll/dylib/so
 file), and are addressed by specifying a numerical index or their serial number.
 Therefore, most camera classes will directly accept this as a constructor
-parameters, but so as to fit with the `Address` scheme that all instruments are
+parameter, but so as to fit with the `Address` scheme that all instruments are
 supposed to follow, this value can be specified wrapped in an `IDAddress`
 object.
 
@@ -51,7 +51,7 @@ Below is an example of connecting to an `Andor3` camera:
 ```java
 Andor3 camera = new Andor3(0);
 // or
-Andor3 camera = new Andor3(IDAddress("0"));
+Andor3 camera = new Andor3(new IDAddress("0"));
 ```
 
 **Kotlin**
